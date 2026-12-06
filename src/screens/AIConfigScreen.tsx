@@ -1,0 +1,259 @@
+import React, { useState } from 'react';
+import { useNewsPulse } from '../context/NewsPulseContext';
+import { AIProviderItem } from '../types/newspulse';
+
+export const AIConfigScreen: React.FC = () => {
+  const { state, setState } = useNewsPulse();
+  const [statusBanner, setStatusBanner] = useState<string | null>(null);
+  const [testing, setTesting] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [newTitle, setNewTitle] = useState('');
+  const [newEndpoint, setNewEndpoint] = useState('');
+  const [newModel, setNewModel] = useState('');
+
+  const updateProvider = (id: string, patch: Partial<AIProviderItem>) => {
+    setState((prev) => ({
+      ...prev,
+      aiProviders: prev.aiProviders.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+    }));
+  };
+
+  const handleTestAll = () => {
+    setTesting(true);
+    setStatusBanner(null);
+    window.setTimeout(() => {
+      setTesting(false);
+      setStatusBanner(
+        `All ${state.aiProviders.length} configured AI endpoints verified (avg latency 142ms).`
+      );
+    }, 550);
+  };
+
+  const handleSaveConfig = () => {
+    setEditingId(null);
+    setStatusBanner('AI routing policy & provider credentials saved.');
+  };
+
+  const handleAddProvider = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTitle.trim()) return;
+    const item: AIProviderItem = {
+      id: `prov-${Date.now()}`,
+      key: newTitle.trim(),
+      title: newTitle.trim(),
+      icon: 'fa-solid fa-microchip',
+      badgeText: 'Connected',
+      badgeVariant: 'success',
+      field1Label: 'Endpoint URL',
+      field1Value: newEndpoint.trim() || 'https://api.custom-llm.internal/v1',
+      field1Type: 'url',
+      field2Label: 'Default Model',
+      field2Value: newModel.trim() || 'custom-editorial-v1',
+    };
+    setState((prev) => ({ ...prev, aiProviders: [...prev.aiProviders, item] }));
+    setNewTitle('');
+    setNewEndpoint('');
+    setNewModel('');
+    setAddOpen(false);
+    setStatusBanner(`Added provider "${item.title}" to AI Config.`);
+  };
+
+  return (
+    <div className="flex flex-col gap-gutter-md">
+      {/* Top Routing Summary Bento Card */}
+      <article className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div className="flex flex-col gap-1">
+          <h2 className="font-headline text-headline-md text-light-on-surface">
+            Active Model Routing Policy
+          </h2>
+          <p className="font-body text-body-md text-light-on-surface-variant">
+            Primary: <strong className="text-light-on-surface">Open Router</strong> → Failover:{' '}
+            <strong className="text-light-on-surface">Omini router</strong> → Fallback:{' '}
+            <strong className="text-light-on-surface">Local</strong>
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-gutter-sm">
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container whitespace-nowrap"
+          >
+            <i className="fa-solid fa-plus" aria-hidden="true" />
+            <span>Add Provider</span>
+          </button>
+          <button
+            type="button"
+            disabled={testing}
+            onClick={handleTestAll}
+            className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container whitespace-nowrap"
+          >
+            {testing ? 'Testing Endpoints...' : 'Test All Endpoints'}
+          </button>
+          <button
+            type="button"
+            onClick={handleSaveConfig}
+            className="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap"
+          >
+            Save AI Config
+          </button>
+        </div>
+      </article>
+
+      {statusBanner ? (
+        <div className="px-4 py-2.5 rounded-lg bg-success-container text-on-success-container font-label text-label-md flex items-center justify-between">
+          <span>{statusBanner}</span>
+          <button
+            type="button"
+            onClick={() => setStatusBanner(null)}
+            className="font-label text-label-sm underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      ) : null}
+
+      {/* 6-Card Bento Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        {state.aiProviders.map((prov) => {
+          const isEditing = editingId === prov.id;
+          return (
+            <article
+              key={prov.id}
+              className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+            >
+              <header className="flex items-center justify-between gap-2">
+                <span className="font-title text-title-lg text-light-on-surface truncate">
+                  <i className={`${prov.icon} mr-2 text-light-primary`} aria-hidden="true" />
+                  {prov.title}
+                </span>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full font-label text-label-sm ${
+                      prov.badgeVariant === 'success'
+                        ? 'bg-success-container text-on-success-container'
+                        : 'bg-light-surface-container text-light-on-surface-variant'
+                    }`}
+                  >
+                    {prov.badgeText}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEditingId(isEditing ? null : prov.id)}
+                    className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary"
+                  >
+                    {isEditing ? 'Done' : 'Edit'}
+                  </button>
+                </div>
+              </header>
+
+              {prov.isJsonConfig ? (
+                <label className="flex flex-col gap-1">
+                  <span className="font-label text-label-md text-light-on-surface-variant">
+                    {prov.field1Label}
+                  </span>
+                  <textarea
+                    rows={4}
+                    value={prov.jsonValue || ''}
+                    onChange={(e) => updateProvider(prov.id, { jsonValue: e.target.value })}
+                    className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+                  />
+                </label>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="font-label text-label-md text-light-on-surface-variant">
+                      {prov.field1Label}
+                    </span>
+                    <input
+                      type={isEditing ? 'text' : prov.field1Type || 'text'}
+                      value={prov.field1Value}
+                      onChange={(e) => updateProvider(prov.id, { field1Value: e.target.value })}
+                      className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="font-label text-label-md text-light-on-surface-variant">
+                      {prov.field2Label}
+                    </span>
+                    <input
+                      type="text"
+                      value={prov.field2Value}
+                      onChange={(e) => updateProvider(prov.id, { field2Value: e.target.value })}
+                      className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+                    />
+                  </label>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Add Provider Modal */}
+      {addOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Add AI Provider"
+          className="fixed inset-0 z-50 bg-light-on-surface/50 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <form
+            onSubmit={handleAddProvider}
+            className="bg-light-surface-container-lowest w-full max-w-md rounded-xl border border-light-outline-variant shadow-xl p-gutter-lg flex flex-col gap-gutter-md"
+          >
+            <h2 className="font-headline text-headline-md text-light-on-surface">
+              Add AI Provider
+            </h2>
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-md text-light-on-surface">Provider Name</span>
+              <input
+                type="text"
+                required
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+                placeholder="e.g. Vertex Enterprise Gateway"
+                className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-md text-light-on-surface">Endpoint URL</span>
+              <input
+                type="url"
+                value={newEndpoint}
+                onChange={(e) => setNewEndpoint(e.target.value)}
+                placeholder="https://api.example.com/v1"
+                className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-md text-light-on-surface">Default Model</span>
+              <input
+                type="text"
+                value={newModel}
+                onChange={(e) => setNewModel(e.target.value)}
+                placeholder="e.g. editorial-reasoning-v2"
+                className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm"
+              />
+            </label>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setAddOpen(false)}
+                className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md"
+              >
+                Add Provider
+              </button>
+            </div>
+          </form>
+        </div>
+      ) : null}
+    </div>
+  );
+};

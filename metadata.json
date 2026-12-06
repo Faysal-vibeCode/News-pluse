@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "NewsPulse AI",
+  "description": "Editorial OS for AI-assisted newsroom publishing, multi-source verification, SEO/AEO/GEO/SXO optimization, Website CMS, ad monetization, and analytics.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
