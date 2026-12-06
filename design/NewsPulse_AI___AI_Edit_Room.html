@@ -1,0 +1,1016 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsPulse AI — AI Edit Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="22ee96b33f4e9dc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E6FF',
+        'light-on-secondary-container': '#1E294D',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#E0E6FF',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside id="sidebar" class="w-full lg:w-64 shrink-0 min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-md gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <i class="fa-solid fa-newspaper text-body-lg" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">NewsPulse AI</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Editorial OS</span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Dashboard sections" class="flex flex-col gap-2">
+          <a href="../dashboard/Dashboard.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Statistics</span>
+          </a>
+
+          <a href="../reports/Reports.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+
+          <a href="../analyze-report/AnalyzeReport.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze report</span>
+          </a>
+
+          <a href="AIEditRoom.html" aria-current="page" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-primary/90 backdrop-blur-md border border-light-primary-container/50 shadow-md text-light-on-primary text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-md bg-light-on-primary/15 border border-light-on-primary/25 inline-flex items-center justify-center text-light-on-primary shrink-0">
+                <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI &amp; News Room</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-on-primary/20 text-light-on-primary font-label text-label-sm">3</span>
+          </a>
+
+          <a href="../ai-config/AIConfig.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Config</span>
+          </a>
+
+          <a href="../social-share/SocialShareConfig.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Social Share Config</span>
+          </a>
+
+          <a href="../seo-ai/SEOAndAI.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">SEO &amp; AI</span>
+          </a>
+
+          <a href="../ads/Ads.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-rectangle-ad" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ads</span>
+          </a>
+
+          <a href="../website-cms/WebsiteCMS.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center"><i class="fa-solid fa-sitemap text-sm" aria-hidden="true"></i></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Website CMS</span>
+            </span>
+          </a>
+
+          <a href="../user-access/UserAndAccess.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">User &amp; Access</span>
+          </a>
+
+          <a href="../settings/Settings.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-gutter-md border-t border-light-outline-variant/60">
+        <a href="#visit-news-page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+          <i class="fa-solid fa-arrow-up-right-from-square w-4 text-center" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Visit News Page</span>
+        </a>
+        <a href="../dashboard/Dashboard.html#help" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+          <i class="fa-solid fa-circle-question w-4 text-center" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Help</span>
+        </a>
+        <button type="button" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-error-container/40 backdrop-blur-md border border-light-error/20 shadow-sm text-light-error hover:bg-light-error-container/70 text-left transition-colors duration-state-change">
+          <i class="fa-solid fa-right-from-bracket w-4 text-center" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface border-b border-light-outline-variant/50 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">AI Edit Room</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Write, fact-check, and generate all types of news articles with AI co-editing.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60">
+            <span class="text-light-primary text-body-md"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Font Awesome Ready</span>
+          </div>
+          <a href="../research-room/ResearchRoom.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <i class="fa-solid fa-flask text-sm" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Research Room</span>
+          </a>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAylc5UaGwvz0or6iM6Pugdnf6xFKohjle9Hu1Vj17MeXeDej91UDVnShe1GyUb8lauvhBWBsRYvwkl7ZJ4VgMTqYYli26KothdGpWdDxHionJSIu4i77j-jYhMkMdxxRKih5hhsa49-WH-hkDFeP5NL-mxWuMAjib5PbCdt4xZ5aiOxu_iz6SI-ShA1d3ionmgC3l0k6MMpVga9KmBSlN6-cMUq1KJbLw8hIOHDwsLxke1k11NIWwj" alt="Elena Vance, Managing Editor" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="b6014172812ec9f5===../../images/editor_avatar.jpg">
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-md">
+        <!-- Room Switcher + Select AI Control -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div role="tablist" aria-label="News Room Views" class="inline-flex items-center gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/60">
+              <a href="AIEditRoom.html" role="tab" aria-selected="true" class="px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-md">
+                <i class="fa-solid fa-feather-pointed mr-1.5" aria-hidden="true"></i>Edit Room
+              </a>
+              <a href="../all-post/AllPost.html" role="tab" aria-selected="false" class="px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                <i class="fa-solid fa-layer-group mr-1.5" aria-hidden="true"></i>All Post
+              </a>
+              <a href="../research-room/ResearchRoom.html" role="tab" aria-selected="false" class="px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+                <i class="fa-solid fa-flask mr-1.5" aria-hidden="true"></i>Research Room
+              </a>
+            </div>
+
+            <!-- Select AI Button between AI & Edit Room -->
+            <div class="relative">
+              <button id="select-ai-btn" type="button" aria-expanded="false" aria-controls="ai-selector-panel" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-primary/30 shadow-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+                <i class="fa-solid fa-microchip text-light-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-md">Select AI: <strong id="selected-ai-label" class="text-light-primary">Open Router</strong></span>
+                <i class="fa-solid fa-chevron-down text-light-on-surface-variant" aria-hidden="true"></i>
+              </button>
+
+              <div id="ai-selector-panel" class="hidden absolute left-0 mt-2 w-80 z-30 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-lg p-2 flex flex-col gap-1">
+                <div class="px-2.5 py-1.5 flex items-center justify-between border-b border-light-outline-variant/40">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide">Configured AI Providers</span>
+                  <a href="../ai-config/AIConfig.html" class="font-label text-label-sm text-light-primary hover:underline">Manage</a>
+                </div>
+                <button type="button" data-ai-name="Open Router" data-ai-model="anthropic/claude-3.7-sonnet" class="ai-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-md bg-light-secondary-container/60 text-left hover:bg-light-secondary-container transition-colors">
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface">Open Router</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">anthropic/claude-3.7-sonnet</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Primary</span>
+                </button>
+                <button type="button" data-ai-name="Omini router" data-ai-model="Cost + Latency Balanced" class="ai-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-md text-left hover:bg-light-surface-container-low transition-colors">
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface">Omini router</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">omini.router.internal/v2</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+                </button>
+                <button type="button" data-ai-name="API Key" data-ai-model="org_newspulse_prod" class="ai-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-md text-left hover:bg-light-surface-container-low transition-colors">
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface">API Key</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">org_newspulse_prod</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+                </button>
+                <button type="button" data-ai-name="Local" data-ai-model="llama-3.3-70b-instruct" class="ai-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-md text-left hover:bg-light-surface-container-low transition-colors">
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface">Local</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">llama-3.3-70b-instruct</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Standby</span>
+                </button>
+                <button type="button" data-ai-name="SSO Login" data-ai-model="sso.newspulse.internal" class="ai-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-md text-left hover:bg-light-surface-container-low transition-colors">
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface">SSO Login</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">sso.newspulse.internal</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+                </button>
+                <button type="button" data-ai-name="Custom config" data-ai-model="citation_strict: true" class="ai-option-btn w-full flex items-center justify-between px-2.5 py-2 rounded-md text-left hover:bg-light-surface-container-low transition-colors">
+                  <span class="flex flex-col">
+                    <span class="font-label text-label-md text-light-on-surface">Custom config</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">citation_strict: true</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">JSON</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="autosave-status" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Autosaved 12s ago</span>
+            <button id="btn-publish-news-top" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg shadow-sm transition-colors duration-state-change">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              <span>Publish News</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Grid Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+          <!-- Left 8-col: Article Composer -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-8 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Draft #409</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">614 words · 3 min read</span>
+              </div>
+              <select aria-label="News Type" class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">
+                <option>Breaking News</option>
+                <option>Investigative Feature</option>
+                <option>Tech &amp; AI Brief</option>
+                <option>Market Analysis</option>
+                <option>Opinion / Editorial</option>
+              </select>
+            </header>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="headline-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Headline</label>
+                <button id="btn-ai-headline" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <span>Write Headline with <span class="active-ai-text">Open Router</span></span>
+                </button>
+              </div>
+              <input id="headline-input" type="text" value="Global AI Compute Grid Reaches 40% Renewable Milestone" class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-headline text-headline-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="description-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Description &amp; Article Body</label>
+                <button id="btn-ai-description" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                  <i class="fa-solid fa-pen-fancy" aria-hidden="true"></i>
+                  <span>Write Description with <span class="active-ai-text">Open Router</span></span>
+                </button>
+              </div>
+              <textarea id="description-input" rows="8" class="w-full px-4 py-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">Datacenters across Northern Europe and the Pacific Northwest have crossed a major energy threshold this quarter, pairing liquid-cooled inference clusters with dedicated hydro and offshore wind contracts.
+
+Grid operators report that dynamic workload shifting between regional hubs reduced peak fossil-fuel draw by 18% during high-demand evening windows while keeping inference latency below 45 milliseconds.</textarea>
+            </div>
+
+            <!-- AI Generation Prompt Bar -->
+            <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 flex flex-wrap items-center gap-gutter-sm">
+              <i class="fa-solid fa-wand-magic-sparkles text-light-primary" aria-hidden="true"></i>
+              <input id="ai-prompt-input" type="text" placeholder="Ask selected AI to rewrite headline, expand description, or add quotes..." class="flex-1 min-w-[200px] bg-transparent border-0 font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-2 py-1">
+              <button id="btn-generate-section" type="button" class="px-3 py-1.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Generate Section</button>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>Preview Article
+              </button>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" class="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Save Draft</button>
+                <button id="btn-generate-story" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                  <span>Generate Story</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Right 4-col: AI Co-Writer & Quick SEO -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-2">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI Co-Writer</h2>
+                <span id="co-writer-ai-badge" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Open Router</span>
+              </header>
+              <div class="flex flex-col gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Editorial Tone</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" class="px-2 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Objective</button>
+                  <button type="button" class="px-2 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Analytical</button>
+                  <button type="button" class="px-2 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Urgent</button>
+                </div>
+              </div>
+              <div class="p-3 rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-primary">Fact-Check Confidence: 96%</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">3 grid operator filings matched. Ready to cite primary source.</p>
+              </div>
+              <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>Run Full Fact-Check
+              </button>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Banner &amp; Slug</h2>
+                <a href="../seo-ai/SEOAndAI.html" class="font-label text-label-md text-light-primary hover:underline">SEO &amp; AI</a>
+              </header>
+              <img id="active-news-banner" src="https://lh3.googleusercontent.com/aida/ALJJyrAXoOi0yh03gfeVRKChQe74jhcG6kuuLRSvNXoV64zqgwnOO8Gfzz2dnNgyAwMnANCwT-qsEZUX-hp3Qt_fYPpFxDqKpPHbN8c55SULm-B9dEcEM6POeiK6fnbcBQ2CLiFAmBIK357K8TtQ8giAn9puOpdFSYPC2tUNtmZljC54lhNbcuw4AJEczESipa5DTc4F2VJFL-2HGQdfpdPlYphvGNCnBf-TET7ygAESAeeYe3ecm2OJM-NByr0MJok" alt="Active Article Banner Preview" class="w-full h-32 object-cover rounded-md border border-light-outline-variant/60" data-stitch-original-src="af2df405977ddfe4===../../images/seo_banner_preview.jpg">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant truncate">/tech/global-ai-compute-grid</span>
+                <span id="active-banner-tag" class="px-2 py-0.5 rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant shrink-0">Default Banner</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Research Gate Box: Multi-Source News Discovery, Authenticity Check & Synthesis -->
+        <article id="research-gate-card" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                  <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                </span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Research Gate</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Find news across Google, Bing, Yahoo, or a custom source, verify authenticity across multiple outlets, and synthesize a researched news draft.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface-variant">
+              Powered by <strong class="active-ai-text text-light-primary">Open Router</strong>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Research Source</span>
+              <select id="rg-source-select" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                <option value="Google News">Google News</option>
+                <option value="Bing News">Bing News</option>
+                <option value="Yahoo News">Yahoo News</option>
+                <option value="Reuters Wire">Reuters Wire</option>
+                <option value="AP News">AP News</option>
+                <option value="Custom Source">Custom Source (Write URL / Name)</option>
+              </select>
+            </label>
+
+            <label class="md:col-span-5 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Topic Query or Custom Source URL</span>
+              <input id="rg-custom-input" type="text" value="Global AI compute grid renewable energy milestone" placeholder="Enter news topic or custom source URL (e.g. https://...)" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+
+            <div class="md:col-span-4 flex flex-wrap items-center gap-2">
+              <button id="rg-verify-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>Find &amp; Verify</span>
+              </button>
+              <button id="rg-create-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span>Research &amp; Create</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="rg-preview-box" class="p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="rg-source-badge" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Google News</span>
+                <span id="rg-auth-badge" class="inline-flex items-center gap-1 font-label text-label-sm text-on-success-container bg-success-container px-2.5 py-0.5 rounded-full">
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  <span id="rg-status-text">Authenticity: 96% Verified (4 Sources)</span>
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Cross-checked: Google, Bing, Reuters &amp; Official Filings</span>
+              </div>
+              <button id="rg-send-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Send to Edit Room
+              </button>
+            </div>
+            <h3 id="rg-extracted-headline" class="font-headline text-headline-md text-light-on-surface">European &amp; Pacific Datacenters Hit 40% Clean-Grid Milestone Ahead of 2027 Target</h3>
+            <p id="rg-extracted-summary" class="font-body text-body-md text-light-on-surface-variant">Synthesized from 4 verified sources via Open Router: Regional grid filings confirm liquid-cooled AI clusters shifted 18% of peak evening load onto hydro and offshore wind contracts with sub-45ms latency.</p>
+          </div>
+        </article>
+
+        <!-- AI Image Finder (Below Research Gate) -->
+        <article id="ai-image-finder-card" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                  <i class="fa-solid fa-images" aria-hidden="true"></i>
+                </span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Image Finder</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Generate or extract news posters in WebP or AVIF format (PNG is reserved for icons &amp; logos).</p>
+            </div>
+            <span id="img-finder-active-pill" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">4 Matching Posters · WebP</span>
+          </header>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="flex-1 min-w-[240px] flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <i class="fa-solid fa-magnifying-glass text-light-on-surface-variant" aria-hidden="true"></i>
+              <input id="img-finder-query" type="text" value="AI datacenter renewable energy offshore wind grid" class="flex-1 bg-transparent border-0 font-body text-body-md text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded px-1">
+            </div>
+            <label class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Poster Format</span>
+              <select id="ai-poster-format" aria-label="AI Poster Format" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-light-on-surface focus:ring-0">
+                <option value="WebP" selected>WebP (.webp)</option>
+                <option value="AVIF">AVIF (.avif)</option>
+              </select>
+            </label>
+            <button id="img-finder-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Generate Poster</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="image-candidate-card rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low overflow-hidden flex flex-col justify-between">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrB2sYXANezCak5nZk4XDdQi3vaemgeei2uNU23ccEj3xo4mCgFWfd9QVjRG8qDZ-Z7Z86FJjR97I43np8hf6kaWECO22sv54NczcPhnZQFF17vEH07MjKipB52i0FZwGg9ZTnjI9ClNmLOXIDV5rjGEbEhTc5v6ZQSAcuHzK35r4GI-bIWpU-bFeZsRiKT1lm58dHIEKLo1nXNLdnAy46C3lG_xUpeik1uWCLHwLfM7W6pUCEuxQc0jgCKkCOjg" alt="Liquid-cooled AI datacenter aisle" class="w-full h-36 object-cover" data-stitch-original-src="bca6f22bcce460cb===../../images/news_datacenter_grid.jpg">
+              <div class="p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-label text-label-md text-light-on-surface truncate">AI Datacenter Aisle</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">98%</span>
+                </div>
+                <button type="button" data-use-image="../../images/news_datacenter_grid.jpg" data-image-label="AI Datacenter Aisle" class="use-news-img-btn w-full px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors">Use as News Image</button>
+              </div>
+            </div>
+
+            <div class="image-candidate-card rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low overflow-hidden flex flex-col justify-between">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCc2Ga00loyQWi-ADCJWDbQG9kJjrQwkSDopDDOdvern-PmRqTClNAFKLchJtXhSTq2pOAIaodqk08W6Kjht52Vr3fHsUHNlx2aPGDrp44FDPMjj7d7xzKtAnJhQagLbOz4qvCKOWCvku9UyOb-HMO0k6LMWxpQaTKreoAFHV1zP2FACEj82KM8LglC3JnlZJEG1vNK2dvfpARhKkB0J3Z3ZIj7U54TlAN_BY0o6MHK_-I2iqkZyrEiBO8ML9g" alt="Offshore wind turbines in the North Sea" class="w-full h-36 object-cover" data-stitch-original-src="50596b6dbdb6fa45===../../images/news_offshore_wind.jpg">
+              <div class="p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-label text-label-md text-light-on-surface truncate">Offshore Wind Array</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">94%</span>
+                </div>
+                <button type="button" data-use-image="../../images/news_offshore_wind.jpg" data-image-label="Offshore Wind Array" class="use-news-img-btn w-full px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors">Use as News Image</button>
+              </div>
+            </div>
+
+            <div class="image-candidate-card rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low overflow-hidden flex flex-col justify-between">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAI7seAMJIC_eKkngTw4z0fuOeHmrrZQOeUsebxH1vjuEOVTAVgiASwlEXKSfQteAK6ugcv8w6MF6lDk7SagvQGntZFQdgTUtC8gYsaXMfIYO-SWUm-8PbvIahil0QRrul7p8frme4f5NB5J_YjQfTRgKQ-aX0Tb086EsjYJYKBczJbvrEBIFN7Taq2qxUxGHq3CbUt0lDY_hb3O154z74ZIZwyXygzOsdZ7yjNMcMu4qVFoTeGTOI11-BiiLDO" alt="Renewable grid operations center" class="w-full h-36 object-cover" data-stitch-original-src="d7790e8519af692a===../../images/news_energy_control.jpg">
+              <div class="p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-label text-label-md text-light-on-surface truncate">Grid Control Center</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">91%</span>
+                </div>
+                <button type="button" data-use-image="../../images/news_energy_control.jpg" data-image-label="Grid Control Center" class="use-news-img-btn w-full px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors">Use as News Image</button>
+              </div>
+            </div>
+
+            <div class="image-candidate-card rounded-lg border border-light-primary bg-light-surface-container-low overflow-hidden flex flex-col justify-between">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXoOi0yh03gfeVRKChQe74jhcG6kuuLRSvNXoV64zqgwnOO8Gfzz2dnNgyAwMnANCwT-qsEZUX-hp3Qt_fYPpFxDqKpPHbN8c55SULm-B9dEcEM6POeiK6fnbcBQ2CLiFAmBIK357K8TtQ8giAn9puOpdFSYPC2tUNtmZljC54lhNbcuw4AJEczESipa5DTc4F2VJFL-2HGQdfpdPlYphvGNCnBf-TET7ygAESAeeYe3ecm2OJM-NByr0MJok" alt="Editorial feature banner" class="w-full h-36 object-cover" data-stitch-original-src="af2df405977ddfe4===../../images/seo_banner_preview.jpg">
+              <div class="p-3 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-label text-label-md text-light-on-surface truncate">Editorial Feature Banner</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">88%</span>
+                </div>
+                <button type="button" data-use-image="../../images/seo_banner_preview.jpg" data-image-label="Default Banner" class="use-news-img-btn w-full px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">Selected for News</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI Auto-Generated Taxonomy, Slug & SEO Meta -->
+        <article id="ai-seo-meta-card" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                  <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                </span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Taxonomy &amp; SEO Meta</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Auto-generate URL slug, tags, categories, catalog placement, SEO meta title, and meta description.</p>
+            </div>
+            <button id="btn-ai-auto-meta" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Auto-Generate All with <span class="active-ai-text">Open Router</span></span>
+            </button>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
+            <label class="md:col-span-6 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">URL Slug</span>
+              <input id="meta-slug-input" type="text" value="/tech/global-ai-compute-grid-renewable-milestone" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Category</span>
+              <select id="meta-category-select" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                <option value="Tech &amp; AI">Tech &amp; AI</option>
+                <option value="World &amp; Policy">World &amp; Policy</option>
+                <option value="Markets &amp; Energy">Markets &amp; Energy</option>
+                <option value="Climate &amp; Infrastructure">Climate &amp; Infrastructure</option>
+              </select>
+            </label>
+
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Catalog</span>
+              <select id="meta-catalog-select" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                <option value="Top Breaking">Top Breaking</option>
+                <option value="Morning Dispatch">Morning Dispatch</option>
+                <option value="AI &amp; Future Tech">AI &amp; Future Tech</option>
+                <option value="Deep Dive Archive">Deep Dive Archive</option>
+              </select>
+            </label>
+
+            <label class="md:col-span-6 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Tags (comma-separated)</span>
+              <input id="meta-tags-input" type="text" value="#AI-Compute, #RenewableGrid, #CleanEnergy, #Datacenters" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+
+            <label class="md:col-span-6 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">SEO / Meta Title</span>
+                <span id="meta-title-count" class="font-mono text-mono-sm text-on-success-container tabular-nums">56 / 60 chars</span>
+              </div>
+              <input id="meta-title-input" type="text" value="Global AI Compute Grid Reaches 40% Renewable Milestone" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+
+            <label class="md:col-span-12 flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Meta Description</span>
+                <span id="meta-desc-count" class="font-mono text-mono-sm text-on-success-container tabular-nums">146 / 160 chars</span>
+              </div>
+              <textarea id="meta-desc-input" rows="2" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">AI datacenters across Northern Europe and the Pacific Northwest hit 40% renewable energy, cutting peak fossil-fuel draw by 18% with sub-45ms latency.</textarea>
+            </label>
+          </div>
+        </article>
+
+        <!-- Interactive Schedule / Timetable Section -->
+        <article id="schedule-timetable-card" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                  <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                </span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Publishing Schedule &amp; Timetable</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">Assign publish slots, filter by day, and toggle live auto-dispatch status.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div role="tablist" aria-label="Schedule Day Filter" class="inline-flex items-center gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/60">
+                <button type="button" data-sched-filter="all" class="sched-filter-btn px-3 py-1 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm">All Slots</button>
+                <button type="button" data-sched-filter="today" class="sched-filter-btn px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Today (Dec 6)</button>
+                <button type="button" data-sched-filter="tomorrow" class="sched-filter-btn px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">Tomorrow (Dec 7)</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant/50">
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Publish Date</span>
+              <input id="sched-date-input" type="date" value="2026-12-06" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Time Slot</span>
+              <input id="sched-time-input" type="time" value="14:30" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface-variant">Desk / Slot Type</span>
+              <select id="sched-desk-select" class="w-full px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                <option value="Tech &amp; AI">Tech &amp; AI</option>
+                <option value="Breaking News">Breaking News</option>
+                <option value="World &amp; Policy">World &amp; Policy</option>
+                <option value="Markets">Markets</option>
+              </select>
+            </label>
+            <div class="md:col-span-3">
+              <button id="btn-add-schedule" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span>Add to Timetable</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="timetable-rows" class="flex flex-col gap-2">
+            <div data-day="today" class="timetable-row p-3 rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-primary shrink-0 tabular-nums">Dec 6 · 02:30 PM</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface truncate">Global AI Compute Grid Reaches 40% Renewable Milestone</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Tech &amp; AI · Top Breaking</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="sched-status-toggle px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Scheduled</button>
+                <button type="button" class="sched-remove-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-error">Remove</button>
+              </div>
+            </div>
+
+            <div data-day="today" class="timetable-row p-3 rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-primary shrink-0 tabular-nums">Dec 6 · 06:00 PM</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface truncate">Evening Markets Wrap: Semiconductor &amp; Clean Utility Leaders</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Markets · Morning Dispatch</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="sched-status-toggle px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Auto-Queue</button>
+                <button type="button" class="sched-remove-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-error">Remove</button>
+              </div>
+            </div>
+
+            <div data-day="tomorrow" class="timetable-row p-3 rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-primary shrink-0 tabular-nums">Dec 7 · 06:00 AM</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface truncate">Morning Market Brief: Asian Equities &amp; Tech Futures</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Markets · Morning Dispatch</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="sched-status-toggle px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Scheduled</button>
+                <button type="button" class="sched-remove-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-error">Remove</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let activeAI = "Open Router";
+      const selectBtn = document.getElementById("select-ai-btn");
+      const panel = document.getElementById("ai-selector-panel");
+      const selectedLabel = document.getElementById("selected-ai-label");
+      const coWriterBadge = document.getElementById("co-writer-ai-badge");
+      const headlineInput = document.getElementById("headline-input");
+      const descInput = document.getElementById("description-input");
+
+      function setActiveAI(name) {
+        activeAI = name;
+        if (selectedLabel) selectedLabel.textContent = name;
+        if (coWriterBadge) coWriterBadge.textContent = name;
+        document.querySelectorAll(".active-ai-text").forEach(function (el) {
+          el.textContent = name;
+        });
+      }
+
+      if (selectBtn && panel) {
+        selectBtn.addEventListener("click", function () {
+          const isHidden = panel.classList.contains("hidden");
+          panel.classList.toggle("hidden", !isHidden);
+          selectBtn.setAttribute("aria-expanded", String(isHidden));
+        });
+
+        document.querySelectorAll(".ai-option-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll(".ai-option-btn").forEach(function (b) {
+              b.classList.remove("bg-light-secondary-container/60");
+            });
+            btn.classList.add("bg-light-secondary-container/60");
+            setActiveAI(btn.getAttribute("data-ai-name") || "Open Router");
+            panel.classList.add("hidden");
+            selectBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      const btnHeadline = document.getElementById("btn-ai-headline");
+      if (btnHeadline && headlineInput) {
+        btnHeadline.addEventListener("click", function () {
+          headlineInput.value = "[" + activeAI + "] Global AI Compute Grid Crosses 40% Clean-Energy Threshold";
+        });
+      }
+
+      const btnDesc = document.getElementById("btn-ai-description");
+      if (btnDesc && descInput) {
+        btnDesc.addEventListener("click", function () {
+          descInput.value = "Drafted with " + activeAI + ": Datacenters across Northern Europe and the Pacific Northwest have crossed a major renewable energy milestone this quarter, pairing liquid-cooled inference clusters with dedicated hydro and offshore wind contracts.\n\nGrid operators report an 18% drop in peak fossil-fuel draw while keeping inference latency below 45ms.";
+        });
+      }
+
+      const rgSelect = document.getElementById("rg-source-select");
+      const rgInput = document.getElementById("rg-custom-input");
+      const rgBadge = document.getElementById("rg-source-badge");
+      const rgHeadline = document.getElementById("rg-extracted-headline");
+      const rgSummary = document.getElementById("rg-extracted-summary");
+      const rgStatus = document.getElementById("rg-status-text");
+
+      function runResearch(pushToComposer) {
+        const source = rgSelect ? rgSelect.value : "Google News";
+        const query = rgInput && rgInput.value.trim() ? rgInput.value.trim() : "AI renewable grid update";
+        if (rgBadge) rgBadge.textContent = source;
+        if (rgHeadline) rgHeadline.textContent = query.charAt(0).toUpperCase() + query.slice(1) + " — Verified Multi-Source Brief";
+        if (rgSummary) rgSummary.textContent = "Synthesized from " + source + " & 3 corroborating outlets via " + activeAI + ": Claims verified against primary filings and prepared for the Edit Room.";
+        if (rgStatus) rgStatus.textContent = pushToComposer ? "Researched & Created (" + activeAI + ")" : "Authenticity: 97% Verified (4 Sources)";
+        if (pushToComposer) {
+          if (headlineInput && rgHeadline) headlineInput.value = rgHeadline.textContent;
+          if (descInput && rgSummary) descInput.value = rgSummary.textContent;
+        }
+      }
+
+      const rgVerifyBtn = document.getElementById("rg-verify-btn");
+      if (rgVerifyBtn) rgVerifyBtn.addEventListener("click", function () { runResearch(false); });
+
+      const rgCreateBtn = document.getElementById("rg-create-btn");
+      if (rgCreateBtn) rgCreateBtn.addEventListener("click", function () { runResearch(true); });
+
+      const rgSendBtn = document.getElementById("rg-send-btn");
+      if (rgSendBtn) rgSendBtn.addEventListener("click", function () {
+        if (headlineInput && rgHeadline) headlineInput.value = rgHeadline.textContent;
+        if (descInput && rgSummary) descInput.value = rgSummary.textContent;
+      });
+
+      const btnGenerateStory = document.getElementById("btn-generate-story");
+      const autosaveStatus = document.getElementById("autosave-status");
+      if (btnGenerateStory) {
+        btnGenerateStory.addEventListener("click", function () {
+          if (headlineInput && !headlineInput.value.includes(activeAI)) {
+            headlineInput.value = "[" + activeAI + "] " + headlineInput.value;
+          }
+          if (autosaveStatus) autosaveStatus.textContent = "Story generated with " + activeAI;
+        });
+      }
+
+      const btnPublishTop = document.getElementById("btn-publish-news-top");
+      if (btnPublishTop) {
+        btnPublishTop.addEventListener("click", function () {
+          if (autosaveStatus) autosaveStatus.textContent = "Published Live";
+        });
+      }
+
+      const activeBanner = document.getElementById("active-news-banner");
+      const activeBannerTag = document.getElementById("active-banner-tag");
+      document.querySelectorAll(".use-news-img-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const src = btn.getAttribute("data-use-image");
+          const label = btn.getAttribute("data-image-label");
+          if (activeBanner && src) activeBanner.src = src;
+          if (activeBannerTag && label) activeBannerTag.textContent = label;
+          document.querySelectorAll(".use-news-img-btn").forEach(function (b) {
+            b.textContent = "Use as News Image";
+            b.className = "use-news-img-btn w-full px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors";
+          });
+          btn.textContent = "Selected for News";
+          btn.className = "use-news-img-btn w-full px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors";
+        });
+      });
+
+      // AI Auto-Generate Taxonomy, Slug & SEO Meta
+      const metaSlug = document.getElementById("meta-slug-input");
+      const metaCat = document.getElementById("meta-category-select");
+      const metaCatalog = document.getElementById("meta-catalog-select");
+      const metaTags = document.getElementById("meta-tags-input");
+      const metaTitle = document.getElementById("meta-title-input");
+      const metaDesc = document.getElementById("meta-desc-input");
+      const metaTitleCount = document.getElementById("meta-title-count");
+      const metaDescCount = document.getElementById("meta-desc-count");
+
+      function updateMetaCounts() {
+        if (metaTitle && metaTitleCount) metaTitleCount.textContent = metaTitle.value.length + " / 60 chars";
+        if (metaDesc && metaDescCount) metaDescCount.textContent = metaDesc.value.length + " / 160 chars";
+      }
+      if (metaTitle) metaTitle.addEventListener("input", updateMetaCounts);
+      if (metaDesc) metaDesc.addEventListener("input", updateMetaCounts);
+
+      const btnAutoMeta = document.getElementById("btn-ai-auto-meta");
+      if (btnAutoMeta) {
+        btnAutoMeta.addEventListener("click", function () {
+          const rawTitle = headlineInput && headlineInput.value.trim() ? headlineInput.value.replace(/\[.*?\]\s*/g, "").trim() : "Global AI Compute Grid Milestone";
+          const slugPart = rawTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
+          if (metaSlug) metaSlug.value = "/tech/" + slugPart;
+          if (metaCat) metaCat.value = "Tech & AI";
+          if (metaCatalog) metaCatalog.value = "Top Breaking";
+          if (metaTags) metaTags.value = "#AICompute, #RenewableEnergy, #CleanGrid, #" + activeAI.replace(/\s+/g, "");
+          if (metaTitle) metaTitle.value = rawTitle.slice(0, 60);
+          if (metaDesc) metaDesc.value = ("Generated by " + activeAI + ": " + rawTitle + " — verified multi-source editorial report.").slice(0, 160);
+          updateMetaCounts();
+        });
+      }
+
+      // Interactive Schedule / Timetable
+      const timetableRows = document.getElementById("timetable-rows");
+      const btnAddSched = document.getElementById("btn-add-schedule");
+      const schedDate = document.getElementById("sched-date-input");
+      const schedTime = document.getElementById("sched-time-input");
+      const schedDesk = document.getElementById("sched-desk-select");
+
+      function bindRowControls(row) {
+        const statusBtn = row.querySelector(".sched-status-toggle");
+        const removeBtn = row.querySelector(".sched-remove-btn");
+        if (statusBtn) {
+          statusBtn.addEventListener("click", function () {
+            const states = ["Scheduled", "Auto-Queue", "Paused"];
+            const next = states[(states.indexOf(statusBtn.textContent.trim()) + 1) % states.length];
+            statusBtn.textContent = next;
+            statusBtn.className = "sched-status-toggle px-2.5 py-1 rounded-full font-label text-label-sm " +
+              (next === "Scheduled" ? "bg-success-container text-on-success-container" : next === "Auto-Queue" ? "bg-light-secondary-container text-light-on-secondary-container" : "bg-warning-container text-on-warning-container");
+          });
+        }
+        if (removeBtn) {
+          removeBtn.addEventListener("click", function () {
+            row.remove();
+          });
+        }
+      }
+      document.querySelectorAll(".timetable-row").forEach(bindRowControls);
+
+      document.querySelectorAll(".sched-filter-btn").forEach(function (fBtn) {
+        fBtn.addEventListener("click", function () {
+          const filter = fBtn.getAttribute("data-sched-filter");
+          document.querySelectorAll(".sched-filter-btn").forEach(function (b) {
+            b.className = "sched-filter-btn px-3 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm";
+          });
+          fBtn.className = "sched-filter-btn px-3 py-1 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm";
+          document.querySelectorAll(".timetable-row").forEach(function (r) {
+            r.classList.toggle("hidden", filter !== "all" && r.getAttribute("data-day") !== filter);
+          });
+        });
+      });
+
+      if (btnAddSched && timetableRows) {
+        btnAddSched.addEventListener("click", function () {
+          const dateVal = schedDate ? schedDate.value : "2026-12-06";
+          const timeVal = schedTime ? schedTime.value : "14:30";
+          const deskVal = schedDesk ? schedDesk.value : "Tech & AI";
+          const storyTitle = headlineInput && headlineInput.value.trim() ? headlineInput.value.trim() : "Scheduled News Story";
+          const dayKey = dateVal.endsWith("07") ? "tomorrow" : "today";
+          const row = document.createElement("div");
+          row.setAttribute("data-day", dayKey);
+          row.className = "timetable-row p-3 rounded-lg bg-light-surface-container-low/70 border border-light-primary/30 flex flex-wrap items-center justify-between gap-3";
+          row.innerHTML =
+            '<div class="flex items-center gap-3 min-w-0 flex-1">' +
+              '<span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-primary shrink-0 tabular-nums">' + dateVal + ' &middot; ' + timeVal + '</span>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span class="font-title text-title-md text-light-on-surface truncate"></span>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant">' + deskVal + ' &middot; ' + (metaCatalog ? metaCatalog.value : 'Top Breaking') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              '<button type="button" class="sched-status-toggle px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Scheduled</button>' +
+              '<button type="button" class="sched-remove-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-error">Remove</button>' +
+            '</div>';
+          row.querySelector(".font-title").textContent = storyTitle;
+          timetableRows.prepend(row);
+          bindRowControls(row);
+        });
+      }
+    })();
+
+    const posterFormatSel = document.getElementById("ai-poster-format");
+    const imgFinderPill = document.getElementById("img-finder-active-pill");
+    if (posterFormatSel && imgFinderPill) {
+      posterFormatSel.addEventListener("change", () => {
+        imgFinderPill.textContent = "4 Matching Posters · " + posterFormatSel.value;
+      });
+    }
+  </script>
+
+
+</body></html>

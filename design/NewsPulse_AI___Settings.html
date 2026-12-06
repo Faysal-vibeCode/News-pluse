@@ -1,0 +1,801 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsPulse AI — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="22ee96b33f4e9dc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E6FF',
+        'light-on-secondary-container': '#1E294D',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#E0E6FF',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside id="sidebar" class="w-full lg:w-64 shrink-0 min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-md gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <i class="fa-solid fa-newspaper text-body-lg" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">NewsPulse AI</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Editorial OS</span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Dashboard sections" class="flex flex-col gap-2">
+          <a href="../dashboard/Dashboard.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.statistics" data-design-text-token="label-lg" class="font-label text-label-lg">Statistics</span>
+          </a>
+
+          <a href="../reports/Reports.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.reports" data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+
+          <a href="../analyze-report/AnalyzeReport.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.analyze_report" data-design-text-token="label-lg" class="font-label text-label-lg">Analyze report</span>
+          </a>
+
+          <a href="../ai-edit-room/AIEditRoom.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+                <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+              </span>
+              <span data-i18n="nav.ai_news_room" data-design-text-token="label-lg" class="font-label text-label-lg">AI &amp; News Room</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container/90 text-light-on-secondary-container font-label text-label-sm">3</span>
+          </a>
+
+          <a href="../ai-config/AIConfig.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.ai_config" data-design-text-token="label-lg" class="font-label text-label-lg">AI Config</span>
+          </a>
+
+          <a href="../social-share/SocialShareConfig.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.social_share" data-design-text-token="label-lg" class="font-label text-label-lg">Social Share Config</span>
+          </a>
+
+          <a href="../seo-ai/SEOAndAI.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.seo_ai" data-design-text-token="label-lg" class="font-label text-label-lg">SEO &amp; AI</span>
+          </a>
+
+          <a href="../ads/Ads.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+                <i class="fa-solid fa-rectangle-ad" aria-hidden="true"></i>
+              </span>
+              <span data-i18n="nav.ads" data-design-text-token="label-lg" class="font-label text-label-lg">Ads</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-primary-container/90 text-light-on-primary-container font-label text-label-sm">Live</span>
+          </a>
+
+          <a href="../website-cms/WebsiteCMS.html" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center"><i class="fa-solid fa-sitemap text-sm" aria-hidden="true"></i></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Website CMS</span>
+            </span>
+          </a>
+
+          <a href="../user-access/UserAndAccess.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.user_access" data-design-text-token="label-lg" class="font-label text-label-lg">User &amp; Access</span>
+          </a>
+
+          <a href="Settings.html" aria-current="page" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary/90 backdrop-blur-md border border-light-primary-container/50 shadow-md text-light-on-primary text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-on-primary/15 border border-light-on-primary/25 inline-flex items-center justify-center text-light-on-primary shrink-0">
+              <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            </span>
+            <span data-i18n="nav.settings" data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-gutter-md border-t border-light-outline-variant/60">
+        <a href="#visit-news-page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+          <i class="fa-solid fa-arrow-up-right-from-square w-4 text-center" aria-hidden="true"></i>
+          <span data-i18n="nav.visit_news" data-design-text-token="label-lg" class="font-label text-label-lg">Visit News Page</span>
+        </a>
+        <a href="../dashboard/Dashboard.html#help" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+          <i class="fa-solid fa-circle-question w-4 text-center" aria-hidden="true"></i>
+          <span data-i18n="nav.help" data-design-text-token="label-lg" class="font-label text-label-lg">Help</span>
+        </a>
+        <button type="button" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-error-container/40 backdrop-blur-md border border-light-error/20 shadow-sm text-light-error hover:bg-light-error-container/70 text-left transition-colors duration-state-change">
+          <i class="fa-solid fa-right-from-bracket w-4 text-center" aria-hidden="true"></i>
+          <span data-i18n="nav.logout" data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface border-b border-light-outline-variant/50 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 data-i18n="header.title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Settings</h1>
+          <p data-i18n="header.subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Configure company name, countries &amp; languages (i18n JSON), footer, legal, and icons.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Header Multi-Language Switcher (i18n JSON) -->
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant/60">
+            <i class="fa-solid fa-globe text-light-primary" aria-hidden="true"></i>
+            <select id="header-lang-switcher" aria-label="Language switcher" class="bg-transparent border-0 p-0 pr-6 font-label text-label-md text-light-on-surface focus:ring-0">
+              <option value="en" selected>English</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="ar">العربية (Arabic)</option>
+              <option value="es">Español (Spanish)</option>
+              <option value="fr">Français (French)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+            </select>
+          </label>
+
+          <!-- Font Awesome Icon Only (No Name Shown) -->
+          <span id="topbar-icon-preview" aria-label="Brand icon" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 inline-flex items-center justify-center text-light-primary">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          </span>
+
+          <a href="../ai-edit-room/AIEditRoom.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            <span data-i18n="header.open_edit_room" data-design-text-token="label-lg" class="font-label text-label-lg">Open Edit Room</span>
+          </a>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAylc5UaGwvz0or6iM6Pugdnf6xFKohjle9Hu1Vj17MeXeDej91UDVnShe1GyUb8lauvhBWBsRYvwkl7ZJ4VgMTqYYli26KothdGpWdDxHionJSIu4i77j-jYhMkMdxxRKih5hhsa49-WH-hkDFeP5NL-mxWuMAjib5PbCdt4xZ5aiOxu_iz6SI-ShA1d3ionmgC3l0k6MMpVga9KmBSlN6-cMUq1KJbLw8hIOHDwsLxke1k11NIWwj" alt="Elena Vance, Managing Editor" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="b6014172812ec9f5===../../images/editor_avatar.jpg">
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start">
+        <!-- Company Name & Global Language (6 cols) -->
+        <article class="md:col-span-6 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 data-i18n="settings.company_lang_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Company &amp; Global Language</h2>
+          <label class="flex flex-col gap-1.5">
+            <span data-i18n="settings.company_name" class="font-label text-label-md text-light-on-surface">Company name</span>
+            <input type="text" value="NewsPulse Media Group" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-i18n="settings.global_language" class="font-label text-label-md text-light-on-surface">Global language</span>
+            <select id="global-lang-select" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+              <option value="en" selected>English (United States)</option>
+              <option value="bn">বাংলা — Bengali (Bangladesh)</option>
+              <option value="ar">العربية — Arabic (Saudi Arabia · RTL)</option>
+              <option value="es">Español — Spanish (Spain)</option>
+              <option value="fr">Français — French (France)</option>
+              <option value="hi">हिन्दी — Hindi (India)</option>
+            </select>
+          </label>
+        </article>
+
+        <!-- Footer & Logo Upload Section (6 cols) -->
+        <article class="md:col-span-6 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 data-i18n="settings.footer_legal_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Footer &amp; Logo</h2>
+
+          <div class="flex flex-col gap-1.5">
+            <span data-i18n="settings.footer_logo" class="font-label text-label-md text-light-on-surface">Footer Logo Upload</span>
+            <div class="flex flex-wrap items-center gap-gutter-md p-3 rounded-lg bg-light-surface-container-low border border-dashed border-light-outline-variant">
+              <div id="footer-logo-preview-box" class="w-16 h-12 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center overflow-hidden shrink-0">
+                <i id="footer-logo-fallback-icon" class="fa-solid fa-newspaper text-lg text-light-primary" aria-hidden="true"></i>
+                <img id="footer-logo-preview-img" src alt="Footer logo preview" class="hidden w-full h-full object-contain p-1">
+              </div>
+              <div class="flex-1 min-w-[160px] flex flex-col gap-1">
+                <span id="footer-logo-filename" class="font-label text-label-md text-light-on-surface truncate">Default NewsPulse Mark</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">PNG only (Icons &amp; Logos) · Recommended 240×64px</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label for="footer-logo-upload" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <i class="fa-solid fa-cloud-arrow-up text-xs" aria-hidden="true"></i>
+                  <span>Upload PNG</span>
+                </label>
+                <input id="footer-logo-upload" type="file" accept=".png,image/png" class="sr-only">
+                <button type="button" id="footer-logo-remove-btn" class="px-2.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant hover:text-light-error transition-colors">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Footer Tagline</span>
+            <input type="text" value="NewsPulse AI — Independent Digital Journalism" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Media Policy: AI-generated posters use <strong class="text-light-on-surface">WebP / AVIF</strong> · Icons &amp; logos use <strong class="text-light-on-surface">PNG only</strong>.</p>
+        </article>
+
+        <!-- Legal Pages Editor: About, Contact Us, Privacy Policy, Terms & Conditions (12 cols) -->
+        <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-i18n="settings.legal_section" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Legal &amp; Info Pages</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Edit or add public pages for About, Contact Us, Privacy Policy, and Terms &amp; Conditions.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="legal-save-badge" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">4 Pages Active</span>
+              <button type="button" id="add-legal-page-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container font-label text-label-md text-light-on-surface transition-colors">
+                <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+                <span>Add Page</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Legal Page Selector Tabs -->
+          <div id="legal-page-tabs" role="tablist" aria-label="Legal pages" class="flex flex-wrap gap-2 p-1.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+            <button type="button" role="tab" aria-selected="true" data-legal-key="about" class="legal-tab-btn px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-md">About</button>
+            <button type="button" role="tab" aria-selected="false" data-legal-key="contact" class="legal-tab-btn px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Contact Us</button>
+            <button type="button" role="tab" aria-selected="false" data-legal-key="privacy" class="legal-tab-btn px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Privacy Policy</button>
+            <button type="button" role="tab" aria-selected="false" data-legal-key="terms" class="legal-tab-btn px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">Terms &amp; Conditions</button>
+          </div>
+
+          <!-- Active Legal Page Editor -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
+            <label class="md:col-span-6 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Page Title</span>
+              <input id="legal-page-title" type="text" value="About NewsPulse Media Group" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <label class="md:col-span-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Page URL Slug</span>
+              <input id="legal-page-slug" type="text" value="/about" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <div class="md:col-span-2 flex items-end">
+              <button type="button" id="save-legal-page-btn" class="w-full px-3 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">Save Page</button>
+            </div>
+            <label class="md:col-span-12 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Page Content</span>
+              <textarea id="legal-page-content" rows="4" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">NewsPulse Media Group delivers independent, AI-assisted journalism with strict editorial verification across global policy, technology, and markets.</textarea>
+            </label>
+          </div>
+        </article>
+
+        <!-- Custom Countries & Languages (i18n JSON) (12 cols) -->
+        <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-i18n="settings.countries_title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Countries &amp; Languages (i18n JSON)</h2>
+              <p data-i18n="settings.countries_subtitle" class="font-body text-body-sm text-light-on-surface-variant">Add custom countries and languages with JSON translation files synced to the header switcher.</p>
+            </div>
+            <button type="button" id="add-country-lang-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span data-i18n="settings.add_country_lang">Add Country / Language</span>
+            </button>
+          </header>
+
+          <!-- Active Locale JSON Cards -->
+          <div id="locale-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">United States</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">English · en.json</span>
+              </div>
+              <button type="button" data-edit-lang="en" class="edit-locale-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Bangladesh</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">বাংলা · bn.json</span>
+              </div>
+              <button type="button" data-edit-lang="bn" class="edit-locale-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Saudi Arabia</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">العربية · ar.json (RTL)</span>
+              </div>
+              <button type="button" data-edit-lang="ar" class="edit-locale-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center justify-between gap-2">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface">Spain</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">Español · es.json</span>
+              </div>
+              <button type="button" data-edit-lang="es" class="edit-locale-btn px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+            </div>
+          </div>
+
+          <!-- Custom Country & Language JSON Form -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm pt-2 border-t border-light-outline-variant/40 items-end">
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Custom Country</span>
+              <input id="custom-country-input" type="text" placeholder="e.g. Japan, Germany, Brazil" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <label class="md:col-span-3 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Language Name</span>
+              <input id="custom-lang-name" type="text" placeholder="e.g. 日本語 (Japanese)" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <label class="md:col-span-2 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Locale JSON Code</span>
+              <input id="custom-lang-code" type="text" placeholder="ja" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+            <label class="md:col-span-2 flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Text Direction</span>
+              <select id="custom-lang-dir" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+                <option value="ltr" selected>LTR</option>
+                <option value="rtl">RTL</option>
+              </select>
+            </label>
+            <div class="md:col-span-2">
+              <button type="button" id="save-custom-locale-btn" class="w-full px-3 py-2 rounded bg-light-secondary-container text-light-on-secondary-container hover:bg-light-primary hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change">Add JSON</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface">JSON Translation File Content</span>
+            <textarea id="locale-json-editor" rows="3" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">{ &#34;header&#34;: { &#34;title&#34;: &#34;Settings&#34;, &#34;open_edit_room&#34;: &#34;Open Edit Room&#34; }, &#34;settings&#34;: { &#34;save_settings&#34;: &#34;Save Settings&#34; } }</textarea>
+          </label>
+        </article>
+
+        <!-- Footer "Follow Us" Social Media Links & Icons (12 cols) -->
+        <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Footer Section — Follow Us Social Media Links &amp; Icons</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Set your public newsroom social links and paste Font Awesome icon classes for the footer “Follow us” bar.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <!-- Live Follow Us Footer Preview -->
+              <div class="flex items-center gap-3 px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant/60">
+                <span class="font-label text-label-md text-light-on-surface-variant">Follow us:</span>
+                <span id="follow-preview-1" class="text-light-primary"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>
+                <span id="follow-preview-2" class="text-light-primary"><i class="fa-brands fa-facebook" aria-hidden="true"></i></span>
+                <span id="follow-preview-3" class="text-light-primary"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                <span id="follow-preview-4" class="text-light-primary"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>Add Social Link
+              </button>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">X / Twitter</span>
+                <button type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+              </div>
+              <input type="url" value="https://x.com/newspulse_live" placeholder="Social Media Link" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <input type="text" data-follow-target="follow-preview-1" value="fa-brands fa-x-twitter" placeholder="Paste Font Awesome icon" class="follow-icon-input px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Facebook</span>
+                <button type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+              </div>
+              <input type="url" value="https://facebook.com/newspulse.global" placeholder="Social Media Link" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <input type="text" data-follow-target="follow-preview-2" value="fa-brands fa-facebook" placeholder="Paste Font Awesome icon" class="follow-icon-input px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">Instagram</span>
+                <button type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+              </div>
+              <input type="url" value="https://instagram.com/newspulse.ai" placeholder="Social Media Link" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <input type="text" data-follow-target="follow-preview-3" value="fa-brands fa-instagram" placeholder="Paste Font Awesome icon" class="follow-icon-input px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-light-on-surface">LinkedIn</span>
+                <button type="button" class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>
+              </div>
+              <input type="url" value="https://linkedin.com/company/newspulse-ai" placeholder="Social Media Link" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <input type="text" data-follow-target="follow-preview-4" value="fa-brands fa-linkedin" placeholder="Paste Font Awesome icon" class="follow-icon-input px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </div>
+          </div>
+        </article>
+
+        <!-- Font Awesome Icon Paste Box (Icon Only Preview, No Name Shown) -->
+        <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md flex-1 min-w-[260px]">
+            <span id="settings-icon-preview" aria-label="Icon preview" class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center text-headline-md shrink-0">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            </span>
+            <label class="flex flex-col gap-1 flex-1">
+              <span class="font-title text-title-md text-light-on-surface">Icon Box</span>
+              <input id="fa-settings-input" type="text" value="fa-solid fa-bolt" placeholder="Paste Font Awesome class or &lt;i&gt; tag..." class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            </label>
+          </div>
+          <button type="button" data-i18n="settings.save_settings" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Save Settings</button>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const fallbackLocales = {
+      en: {
+        meta: { dir: 'ltr' },
+        nav: { statistics: 'Statistics', reports: 'Reports', analyze_report: 'Analyze report', ai_news_room: 'AI & News Room', ai_config: 'AI Config', social_share: 'Social Share Config', seo_ai: 'SEO & AI', ads: 'Ads', user_access: 'User & Access', settings: 'Settings', visit_news: 'Visit News Page', help: 'Help', logout: 'Logout' },
+        header: { title: 'Settings', subtitle: 'Configure company name, countries & languages (i18n JSON), footer, legal, and icons.', open_edit_room: 'Open Edit Room' },
+        settings: { company_lang_title: 'Company & Global Language', company_name: 'Company name', global_language: 'Global language', footer_legal_title: 'Footer & Logo / Legal Section', footer_logo: 'Footer & logo section', legal_section: 'Legal section', countries_title: 'Countries & Languages (i18n JSON)', countries_subtitle: 'Add custom countries and languages with JSON translation files synced to the header switcher.', add_country_lang: 'Add Country / Language', save_settings: 'Save Settings' }
+      },
+      bn: {
+        meta: { dir: 'ltr' },
+        nav: { statistics: 'পরিসংখ্যান', reports: 'রিপোর্ট', analyze_report: 'রিপোর্ট বিশ্লেষণ', ai_news_room: 'এআই ও নিউজ রুম', ai_config: 'এআই কনফিগ', social_share: 'সোশ্যাল শেয়ার', seo_ai: 'এসইও ও এআই', ads: 'বিজ্ঞাপন', user_access: 'ইউজার ও অ্যাক্সেস', settings: 'সেটিংস', visit_news: 'নিউজ পেজ দেখুন', help: 'সহায়তা', logout: 'লগআউট' },
+        header: { title: 'সেটিংস', subtitle: 'কোম্পানির নাম, দেশ ও ভাষা (i18n JSON), ফুটার, লিগ্যাল এবং আইকন কনফিগার করুন।', open_edit_room: 'এডিট রুম খুলুন' },
+        settings: { company_lang_title: 'কোম্পানি ও গ্লোবাল ভাষা', company_name: 'কোম্পানির নাম', global_language: 'গ্লোবাল ভাষা', footer_legal_title: 'ফুটার ও লোগো / লিগ্যাল সেকশন', footer_logo: 'ফুটার ও লোগো সেকশন', legal_section: 'লিগ্যাল সেকশন', countries_title: 'কাস্টম দেশ ও ভাষা (i18n JSON)', countries_subtitle: 'JSON অনুবাদ ফাইলসহ কাস্টম দেশ ও ভাষা যোগ করুন।', add_country_lang: 'দেশ / ভাষা যোগ করুন', save_settings: 'সেটিংস সংরক্ষণ করুন' }
+      },
+      ar: {
+        meta: { dir: 'rtl' },
+        nav: { statistics: 'الإحصائيات', reports: 'التقارير', analyze_report: 'تحليل التقرير', ai_news_room: 'غرفة الأخبار والذكاء', ai_config: 'إعدادات الذكاء', social_share: 'مشاركة اجتماعية', seo_ai: 'السيو والذكاء', ads: 'الإعلانات', user_access: 'المستخدمون والصلاحيات', settings: 'الإعدادات', visit_news: 'زيارة صفحة الأخبار', help: 'مساعدة', logout: 'تسجيل الخروج' },
+        header: { title: 'الإعدادات', subtitle: 'إدارة اسم الشركة والدول واللغات (i18n JSON) والتذييل والجانب القانوني والأيقونات.', open_edit_room: 'فتح غرفة التحرير' },
+        settings: { company_lang_title: 'الشركة واللغة العالمية', company_name: 'اسم الشركة', global_language: 'اللغة العالمية', footer_legal_title: 'التذييل والشعار / القسم القانوني', footer_logo: 'قسم التذييل والشعار', legal_section: 'القسم القانوني', countries_title: 'الدول واللغات المخصصة (i18n JSON)', countries_subtitle: 'أضف دولاً ولغات مخصصة مع ملفات ترجمة JSON.', add_country_lang: 'إضافة دولة / لغة', save_settings: 'حفظ الإعدادات' }
+      },
+      es: {
+        meta: { dir: 'ltr' },
+        nav: { statistics: 'Estadísticas', reports: 'Informes', analyze_report: 'Analizar informe', ai_news_room: 'Sala IA y Noticias', ai_config: 'Config. IA', social_share: 'Redes Sociales', seo_ai: 'SEO e IA', ads: 'Anuncios', user_access: 'Usuarios y Acceso', settings: 'Configuración', visit_news: 'Ver Página de Noticias', help: 'Ayuda', logout: 'Cerrar sesión' },
+        header: { title: 'Configuración', subtitle: 'Configura empresa, países e idiomas (i18n JSON), pie de página, legal e iconos.', open_edit_room: 'Abrir Sala de Edición' },
+        settings: { company_lang_title: 'Empresa e Idioma Global', company_name: 'Nombre de la empresa', global_language: 'Idioma global', footer_legal_title: 'Pie de página / Sección Legal', footer_logo: 'Pie de página y logotipo', legal_section: 'Sección legal', countries_title: 'Países e Idiomas Personalizados (i18n JSON)', countries_subtitle: 'Agrega países e idiomas personalizados con archivos de traducción JSON.', add_country_lang: 'Agregar País / Idioma', save_settings: 'Guardar Configuración' }
+      }
+    };
+
+    function getNestedValue(obj, path) {
+      return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
+    }
+
+    async function applyLanguage(langCode) {
+      let dict = fallbackLocales[langCode];
+      try {
+        const res = await fetch('../../locales/' + langCode + '.json');
+        if (res.ok) dict = await res.json();
+      } catch (err) {
+        // Use fallbackLocales on file:// or sandboxed preview
+      }
+      if (!dict) dict = fallbackLocales.en;
+      document.documentElement.lang = langCode;
+      document.documentElement.dir = (dict.meta && dict.meta.dir) ? dict.meta.dir : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const val = getNestedValue(dict, el.dataset.i18n);
+        if (val) el.textContent = val;
+      });
+      document.getElementById('header-lang-switcher').value = langCode;
+      const globalSel = document.getElementById('global-lang-select');
+      if (globalSel && Array.from(globalSel.options).some(o => o.value === langCode)) {
+        globalSel.value = langCode;
+      }
+    }
+
+    document.getElementById('header-lang-switcher').addEventListener('change', (e) => applyLanguage(e.target.value));
+    document.getElementById('global-lang-select').addEventListener('change', (e) => applyLanguage(e.target.value));
+
+    document.getElementById('save-custom-locale-btn').addEventListener('click', () => {
+      const country = document.getElementById('custom-country-input').value.trim() || 'Japan';
+      const langName = document.getElementById('custom-lang-name').value.trim() || '日本語';
+      const code = (document.getElementById('custom-lang-code').value.trim() || 'ja').toLowerCase();
+      const dir = document.getElementById('custom-lang-dir').value;
+      try {
+        const parsed = JSON.parse(document.getElementById('locale-json-editor').value);
+        fallbackLocales[code] = { ...fallbackLocales.en, ...parsed, meta: { code, name: langName, country, dir } };
+      } catch (err) {
+        fallbackLocales[code] = { ...fallbackLocales.en, meta: { code, name: langName, country, dir } };
+      }
+      const headerSel = document.getElementById('header-lang-switcher');
+      const globalSel = document.getElementById('global-lang-select');
+      if (!Array.from(headerSel.options).some(o => o.value === code)) {
+        headerSel.add(new Option(langName, code));
+        globalSel.add(new Option(`${langName} (${country})`, code));
+      }
+      const card = document.createElement('div');
+      card.className = 'p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center justify-between gap-2';
+      card.innerHTML = `<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${country}</span><span class="font-mono text-mono-sm text-light-on-surface-variant">${langName} · ${code}.json${dir === 'rtl' ? ' (RTL)' : ''}</span></div><button type="button" data-edit-lang="${code}" class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Edit</button>`;
+      document.getElementById('locale-cards-grid').appendChild(card);
+      applyLanguage(code);
+    });
+
+    const faSettingsInput = document.getElementById('fa-settings-input');
+    if (faSettingsInput) {
+      faSettingsInput.addEventListener('input', (e) => {
+        let val = e.target.value.trim();
+        const match = val.match(/class=["']([^"']+)["']/);
+        if (match) val = match[1];
+        if (!val.includes('fa-')) val = 'fa-solid fa-bolt';
+        const html = '<i class="' + val.replace(/"/g, '') + '" aria-hidden="true"></i>';
+        document.getElementById('settings-icon-preview').innerHTML = html;
+        document.getElementById('topbar-icon-preview').innerHTML = html;
+      });
+    }
+
+    document.querySelectorAll('.follow-icon-input').forEach(input => {
+      input.addEventListener('input', (e) => {
+        let val = e.target.value.trim();
+        const match = val.match(/class=["']([^"']+)["']/);
+        if (match) val = match[1];
+        if (!val.includes('fa-')) return;
+        const target = document.getElementById(input.dataset.followTarget);
+        if (target) target.innerHTML = '<i class="' + val.replace(/"/g, '') + '" aria-hidden="true"></i>';
+      });
+    });
+
+    // Footer Logo Upload & Reset
+    const logoUploadInput = document.getElementById('footer-logo-upload');
+    const logoPreviewImg = document.getElementById('footer-logo-preview-img');
+    const logoFallbackIcon = document.getElementById('footer-logo-fallback-icon');
+    const logoFilename = document.getElementById('footer-logo-filename');
+    const logoRemoveBtn = document.getElementById('footer-logo-remove-btn');
+
+    if (logoUploadInput) {
+      logoUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
+        if (!isPng) {
+          logoUploadInput.value = '';
+          logoFilename.textContent = 'PNG only allowed for icons & logos';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          logoPreviewImg.src = ev.target.result;
+          logoPreviewImg.classList.remove('hidden');
+          logoFallbackIcon.classList.add('hidden');
+          logoFilename.textContent = file.name;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (logoRemoveBtn) {
+      logoRemoveBtn.addEventListener('click', () => {
+        if (logoUploadInput) logoUploadInput.value = '';
+        logoPreviewImg.src = '';
+        logoPreviewImg.classList.add('hidden');
+        logoFallbackIcon.classList.remove('hidden');
+        logoFilename.textContent = 'Default NewsPulse Mark';
+      });
+    }
+
+    // Legal & Info Pages Editor (About, Contact Us, Privacy Policy, Terms & Conditions)
+    const legalPages = {
+      about: {
+        label: 'About',
+        title: 'About NewsPulse Media Group',
+        slug: '/about',
+        content: 'NewsPulse Media Group delivers independent, AI-assisted journalism with strict editorial verification across global policy, technology, and markets.'
+      },
+      contact: {
+        label: 'Contact Us',
+        title: 'Contact NewsPulse Editorial Desk',
+        slug: '/contact',
+        content: 'Reach our newsroom, corrections desk, or partnerships team at editorial@newspulse.media or visit our headquarters in New York and London.'
+      },
+      privacy: {
+        label: 'Privacy Policy',
+        title: 'Privacy Policy & Data Protection',
+        slug: '/privacy-policy',
+        content: 'We respect reader privacy and comply with GDPR and CCPA standards. Analytics are anonymized and we never sell personal subscriber data.'
+      },
+      terms: {
+        label: 'Terms & Conditions',
+        title: 'Terms & Conditions of Use',
+        slug: '/terms-and-conditions',
+        content: 'By accessing NewsPulse AI, you agree to our content licensing terms, editorial ethics guidelines, and fair-use syndication policies.'
+      }
+    };
+
+    let activeLegalKey = 'about';
+    const legalTitleEl = document.getElementById('legal-page-title');
+    const legalSlugEl = document.getElementById('legal-page-slug');
+    const legalContentEl = document.getElementById('legal-page-content');
+    const legalTabsEl = document.getElementById('legal-page-tabs');
+    const legalBadgeEl = document.getElementById('legal-save-badge');
+
+    function selectLegalPage(key) {
+      activeLegalKey = key;
+      const page = legalPages[key];
+      if (!page) return;
+      legalTitleEl.value = page.title;
+      legalSlugEl.value = page.slug;
+      legalContentEl.value = page.content;
+      document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+        const isSelected = btn.dataset.legalKey === key;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        btn.classList.toggle('bg-light-surface-container-lowest', isSelected);
+        btn.classList.toggle('text-light-primary', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('text-light-on-surface-variant', !isSelected);
+      });
+    }
+
+    if (legalTabsEl) {
+      legalTabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.legal-tab-btn');
+        if (btn) selectLegalPage(btn.dataset.legalKey);
+      });
+    }
+
+    document.getElementById('save-legal-page-btn')?.addEventListener('click', () => {
+      if (!legalPages[activeLegalKey]) return;
+      legalPages[activeLegalKey].title = legalTitleEl.value.trim();
+      legalPages[activeLegalKey].slug = legalSlugEl.value.trim();
+      legalPages[activeLegalKey].content = legalContentEl.value.trim();
+      legalBadgeEl.textContent = legalPages[activeLegalKey].label + ' Saved';
+      setTimeout(() => {
+        legalBadgeEl.textContent = Object.keys(legalPages).length + ' Pages Active';
+      }, 2000);
+    });
+
+    document.getElementById('add-legal-page-btn')?.addEventListener('click', () => {
+      const idx = Object.keys(legalPages).length + 1;
+      const key = 'custom-' + idx;
+      const label = 'Cookie Policy ' + idx;
+      legalPages[key] = {
+        label,
+        title: label,
+        slug: '/cookie-policy-' + idx,
+        content: 'Describe your ' + label.toLowerCase() + ' details here.'
+      };
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.dataset.legalKey = key;
+      btn.className = 'legal-tab-btn px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md';
+      btn.textContent = label;
+      legalTabsEl.appendChild(btn);
+      legalBadgeEl.textContent = Object.keys(legalPages).length + ' Pages Active';
+      selectLegalPage(key);
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,1540 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewsPulse AI — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="22ee96b33f4e9dc7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0E6FF',
+        'light-on-secondary-container': '#1E294D',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#E0E6FF',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"PT Serif"', 'sans-serif'],
+        'headline': ['"PT Serif"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=PT+Serif:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside id="sidebar" class="w-full lg:w-64 shrink-0 min-h-screen bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 flex flex-col justify-between p-gutter-md gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <i class="fa-solid fa-newspaper text-body-lg" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">NewsPulse AI</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Editorial OS</span>
+            </div>
+          </div>
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container text-light-on-surface">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav id="primary-nav" aria-label="Dashboard sections" class="flex flex-col gap-2">
+          <button type="button" data-nav="statistics" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary/90 backdrop-blur-md border border-light-primary-container/50 shadow-md text-light-on-primary text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-on-primary/15 border border-light-on-primary/25 inline-flex items-center justify-center text-light-on-primary shrink-0">
+              <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Statistics</span>
+          </button>
+
+          <button type="button" data-nav="reports" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </button>
+
+          <button type="button" data-nav="analyze-report" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze report</span>
+          </button>
+
+          <button type="button" data-nav="ai-news-room" class="nav-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+                <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI &amp; News Room</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container/90 text-light-on-secondary-container font-label text-label-sm">3</span>
+          </button>
+
+          <button type="button" data-nav="ai-config" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Config</span>
+          </button>
+
+          <button type="button" data-nav="social-share" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Social Share Config</span>
+          </button>
+
+          <button type="button" data-nav="seo-ai" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">SEO &amp; AI</span>
+          </button>
+
+          <a href="../ads/Ads.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-rectangle-ad" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ads</span>
+          </a>
+
+          <button type="button" data-nav="website-cms" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Website CMS</span>
+          </button>
+
+          <button type="button" data-nav="user-access" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-users-gear" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">User &amp; Access</span>
+          </button>
+
+          <button type="button" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-md bg-light-surface-container-low/90 border border-light-outline-variant/40 inline-flex items-center justify-center text-light-primary shrink-0">
+              <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility Links -->
+      <div class="flex flex-col gap-2 pt-gutter-md border-t border-light-outline-variant/60">
+        <a href="#visit-news-page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+          <i class="fa-solid fa-arrow-up-right-from-square w-4 text-center" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Visit News Page</span>
+        </a>
+        <button type="button" data-nav="help" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/40 shadow-sm text-light-on-surface-variant hover:bg-light-surface-container-lowest hover:text-light-on-surface text-left transition-colors duration-state-change">
+          <i class="fa-solid fa-circle-question w-4 text-center" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Help</span>
+        </button>
+        <button type="button" id="logout-btn" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-error-container/40 backdrop-blur-md border border-light-error/20 shadow-sm text-light-error hover:bg-light-error-container/70 text-left transition-colors duration-state-change">
+          <i class="fa-solid fa-right-from-bracket w-4 text-center" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-light-surface border-b border-light-outline-variant/50 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Statistics</h1>
+          <p id="page-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Real-time newsroom output, AI routing health, and scheduled publishing.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Font Awesome Quick Icon Paste Pill -->
+          <div class="hidden md:flex items-center gap-gutter-sm px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60">
+            <span id="topbar-icon-preview" class="text-light-primary text-body-md">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Font Awesome Ready</span>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="switchSection(&#39;ai-news-room&#39;, &#39;edit-room&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <i class="fa-solid fa-pen-to-square text-sm" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Edit Room</span>
+          </button>
+
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAylc5UaGwvz0or6iM6Pugdnf6xFKohjle9Hu1Vj17MeXeDej91UDVnShe1GyUb8lauvhBWBsRYvwkl7ZJ4VgMTqYYli26KothdGpWdDxHionJSIu4i77j-jYhMkMdxxRKih5hhsa49-WH-hkDFeP5NL-mxWuMAjib5PbCdt4xZ5aiOxu_iz6SI-ShA1d3ionmgC3l0k6MMpVga9KmBSlN6-cMUq1KJbLw8hIOHDwsLxke1k11NIWwj" alt="Elena Vance, Managing Editor" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="b6014172812ec9f5===../../images/editor_avatar.jpg">
+        </div>
+      </header>
+
+      <!-- Main Bento Grid Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto">
+
+        <!-- SECTION 1: STATISTICS (Default Bento Grid Overview) -->
+        <section id="panel-statistics" class="section-panel grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Live Visitor Counter Banner -->
+          <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 px-gutter-lg py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-lg bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-tower-broadcast text-base" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-light-primary opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-light-primary"></span>
+                  </span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Live Visitor Counter</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Real-time</span>
+                </div>
+                <div class="flex items-center gap-3 mt-0.5">
+                  <span id="live-visitor-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,842</span>
+                  <span id="live-visitor-delta" class="font-label text-label-md text-on-success-container bg-success-container px-2 py-0.5 rounded-full tabular-nums">+24 / min</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">active readers on site right now</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="px-3 py-1.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center gap-2">
+                <i class="fa-solid fa-fire text-xs text-light-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Top Desk:</span>
+                <span class="font-label text-label-md text-light-on-surface">Tech &amp; AI (614)</span>
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center gap-2">
+                <i class="fa-solid fa-mobile-screen text-xs text-light-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Mobile:</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums">68%</span>
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center gap-2">
+                <i class="fa-solid fa-globe text-xs text-light-primary" aria-hidden="true"></i>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Countries:</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums">42</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Top 4 Soft KPI Bento Cards -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-3 h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Published Stories</span>
+              <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">1,428</span>
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+14.2%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">38 published today across 6 desks</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-3 h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Monthly Readers</span>
+              <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">842K</span>
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+9.8%</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">4m 18s average article read time</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-3 h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Next-Day Scheduled</span>
+              <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">12</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">06:00 AM</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Queued from Research Room</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-3 h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">SEO &amp; AI Index Score</span>
+              <span class="w-8 h-8 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">94.6</span>
+              <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Optimal</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">SEO, AEO, GEO &amp; SXO active</p>
+          </article>
+
+          <!-- Large Bento Card: Reports & Traffic Chart (7 cols) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Publishing &amp; AI Citation Velocity</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">7-day article output vs. AI search citations</p>
+              </div>
+              <button type="button" onclick="switchSection(&#39;analyze-report&#39;)" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low text-light-primary hover:bg-light-surface-container transition-colors duration-state-change">
+                <i class="fa-solid fa-chart-line text-sm" aria-hidden="true"></i>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Analyze Report</span>
+              </button>
+            </header>
+
+            <!-- Clean CSS Bar Chart -->
+            <div class="grid grid-cols-7 gap-3 items-end h-44 pt-4 px-2 bg-light-surface-container-low/60 rounded-md p-gutter-md">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-[32px] bg-light-primary/25 rounded-t-sm h-[52%]"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Mon</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-[32px] bg-light-primary/45 rounded-t-sm h-[68%]"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Tue</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-[32px] bg-light-primary/60 rounded-t-sm h-[60%]"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Wed</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-[32px] bg-light-primary/75 rounded-t-sm h-[84%]"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Thu</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-[32px] bg-light-primary rounded-t-sm h-[94%]"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Fri</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-[32px] bg-light-primary/50 rounded-t-sm h-[48%]"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Sat</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-[32px] bg-light-primary/70 rounded-t-sm h-[76%]"></div>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Sun</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-2 border-t border-light-outline-variant/40 text-body-sm text-light-on-surface-variant">
+              <span>Peak day: Friday (46 stories, 18.4K AI citations)</span>
+              <button type="button" onclick="switchSection(&#39;reports&#39;)" class="font-label text-label-md text-light-primary hover:underline">View Full Reports</button>
+            </footer>
+          </article>
+
+          <!-- Bento Card: AI & News Room Quick Launch (5 cols) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI &amp; News Room</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Write, manage, and schedule next-day stories</p>
+              </div>
+              <i class="fa-solid fa-pen-nib text-light-primary text-title-lg" aria-hidden="true"></i>
+            </header>
+
+            <div class="flex flex-col gap-2.5">
+              <button type="button" onclick="switchSection(&#39;ai-news-room&#39;, &#39;edit-room&#39;)" class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change text-left">
+                <span class="flex items-center gap-3">
+                  <i class="fa-solid fa-feather-pointed text-light-primary" aria-hidden="true"></i>
+                  <span>
+                    <span class="block font-title text-title-md text-light-on-surface">Edit Room</span>
+                    <span class="block font-body text-body-sm text-light-on-surface-variant">Write breaking, tech, &amp; feature news</span>
+                  </span>
+                </span>
+                <i class="fa-solid fa-arrow-right text-light-on-surface-variant text-sm" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" onclick="switchSection(&#39;ai-news-room&#39;, &#39;all-post&#39;)" class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change text-left">
+                <span class="flex items-center gap-3">
+                  <i class="fa-solid fa-layer-group text-light-primary" aria-hidden="true"></i>
+                  <span>
+                    <span class="block font-title text-title-md text-light-on-surface">All Post</span>
+                    <span class="block font-body text-body-sm text-light-on-surface-variant">1,428 published · 19 in review</span>
+                  </span>
+                </span>
+                <i class="fa-solid fa-arrow-right text-light-on-surface-variant text-sm" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" onclick="switchSection(&#39;ai-news-room&#39;, &#39;research-room&#39;)" class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change text-left">
+                <span class="flex items-center gap-3">
+                  <i class="fa-solid fa-flask text-light-primary" aria-hidden="true"></i>
+                  <span>
+                    <span class="block font-title text-title-md text-light-on-surface">Research Room</span>
+                    <span class="block font-body text-body-sm text-light-on-surface-variant">12 next-day scheduled posts</span>
+                  </span>
+                </span>
+                <i class="fa-solid fa-arrow-right text-light-on-surface-variant text-sm" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Bento Card: AI Config Status (4 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI Config</h2>
+              <button type="button" onclick="switchSection(&#39;ai-config&#39;)" class="font-label text-label-md text-light-primary hover:underline">Configure</button>
+            </header>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded bg-light-surface-container-low flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">Open Router</span>
+                <i class="fa-solid fa-circle-check text-success text-sm" aria-hidden="true"></i>
+              </div>
+              <div class="p-2.5 rounded bg-light-surface-container-low flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">Omini Router</span>
+                <i class="fa-solid fa-circle-check text-success text-sm" aria-hidden="true"></i>
+              </div>
+              <div class="p-2.5 rounded bg-light-surface-container-low flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">API Key</span>
+                <i class="fa-solid fa-lock text-light-primary text-sm" aria-hidden="true"></i>
+              </div>
+              <div class="p-2.5 rounded bg-light-surface-container-low flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface">Local / SSO</span>
+                <i class="fa-solid fa-user-shield text-light-on-surface-variant text-sm" aria-hidden="true"></i>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card: Social Share Config (4 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Social Share Config</h2>
+              <button type="button" onclick="switchSection(&#39;social-share&#39;)" class="font-label text-label-md text-light-primary hover:underline">Manage Pages</button>
+            </header>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low">
+                <span class="flex items-center gap-2 font-body text-body-md text-light-on-surface">
+                  <i class="fa-brands fa-x-twitter text-light-on-surface" aria-hidden="true"></i>
+                  <span>@newspulse_live</span>
+                </span>
+                <span class="font-label text-label-sm text-success">API Active</span>
+              </div>
+              <div class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low">
+                <span class="flex items-center gap-2 font-body text-body-md text-light-on-surface">
+                  <i class="fa-brands fa-linkedin text-light-primary" aria-hidden="true"></i>
+                  <span>/company/newspulse</span>
+                </span>
+                <span class="font-label text-label-sm text-success">API Active</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card: Font Awesome Icon Paste Box (4 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Font Awesome Icon Box</h2>
+              <span id="overview-icon-preview" class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center text-title-lg">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              </span>
+            </header>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Paste Font Awesome class or &lt;i&gt; tag</span>
+              <input id="fa-paste-input" type="text" value="fa-solid fa-bolt" placeholder="e.g. fa-solid fa-newspaper" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </article>
+
+          <!-- Bento Card: Website CMS (Categories, Catalogs, Menus) (12 cols) -->
+          <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/40">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-primary inline-flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+                </span>
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Website CMS</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Manage public site categories, editorial catalogs, and navigation menus.</p>
+                </div>
+              </div>
+              <button type="button" onclick="switchSection(&#39;website-cms&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors duration-state-change">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                <span>Manage Website CMS</span>
+              </button>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <!-- Categories -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/50 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-folder-tree mr-2 text-light-primary" aria-hidden="true"></i>Categories</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">8 Active</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Tech &amp; AI</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">World &amp; Policy</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Markets</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Climate</span>
+                </div>
+              </div>
+
+              <!-- Catalogs -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/50 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-layer-group mr-2 text-light-primary" aria-hidden="true"></i>Catalogs</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">4 Editions</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Top Breaking</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Morning Dispatch</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Deep Dive Archive</span>
+                </div>
+              </div>
+
+              <!-- Menus -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/50 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-bars-staggered mr-2 text-light-primary" aria-hidden="true"></i>Menus</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">2 Synced</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Header Nav (6)</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Footer Links (8)</span>
+                  <span class="px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-sm text-light-on-surface">Mobile Drawer</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION 2: REPORTS -->
+        <section id="panel-reports" class="section-panel hidden grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Editorial &amp; Traffic Reports</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Weekly performance breakdown by newsroom desk and AI distribution channel.</p>
+              </div>
+              <button type="button" onclick="switchSection(&#39;analyze-report&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Analyze Report</span>
+              </button>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant/60 text-light-on-surface-variant font-label text-label-md">
+                    <th class="py-3 px-4">Desk / Category</th>
+                    <th class="py-3 px-4">Published</th>
+                    <th class="py-3 px-4">Pageviews</th>
+                    <th class="py-3 px-4">AI Citations</th>
+                    <th class="py-3 px-4">Trend</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant/40 font-body text-body-md">
+                  <tr>
+                    <td class="py-3 px-4 font-title text-title-md">World &amp; Policy</td>
+                    <td class="py-3 px-4 tabular-nums">312</td>
+                    <td class="py-3 px-4 tabular-nums">284,190</td>
+                    <td class="py-3 px-4 tabular-nums">14,820</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+18.4%</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-title text-title-md">Technology &amp; AI</td>
+                    <td class="py-3 px-4 tabular-nums">428</td>
+                    <td class="py-3 px-4 tabular-nums">341,600</td>
+                    <td class="py-3 px-4 tabular-nums">29,110</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">+24.1%</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-title text-title-md">Markets &amp; Finance</td>
+                    <td class="py-3 px-4 tabular-nums">296</td>
+                    <td class="py-3 px-4 tabular-nums">152,430</td>
+                    <td class="py-3 px-4 tabular-nums">9,440</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">+4.2%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION 3: ANALYZE REPORT -->
+        <section id="panel-analyze-report" class="section-panel hidden grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <article class="md:col-span-8 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Analyze Report — AI Diagnostic</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Automated anomaly detection and citation attribution across search engines.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Q4 Snapshot</span>
+            </header>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Top Growth Driver</span>
+                <span class="font-headline text-headline-md text-light-on-surface">GEO Answer Citations</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Articles with concise 150-char descriptions earned 2.6x more LLM referrals.</p>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Retention Opportunity</span>
+                <span class="font-headline text-headline-md text-light-on-surface">Morning Edition Timing</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Next-day posts scheduled at 06:00 AM outperform 09:00 AM by 31% CTR.</p>
+              </div>
+            </div>
+          </article>
+          <article class="md:col-span-4 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Export Diagnostic</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Run a fresh AI synthesis on the last 30 days of editorial and social telemetry.</p>
+            <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Run Deep Analysis</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- SECTION 4: AI & NEWS ROOM (Edit Room, All Post, Research Room) -->
+        <section id="panel-ai-news-room" class="section-panel hidden flex flex-col gap-gutter-md">
+          <!-- Sub-room Tabs -->
+          <div role="tablist" aria-label="AI and News Room views" class="inline-flex self-start items-center gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/60">
+            <button type="button" role="tab" data-subtab="edit-room" aria-selected="true" class="subtab-btn px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-md">
+              <i class="fa-solid fa-feather-pointed mr-1.5" aria-hidden="true"></i>Edit Room
+            </button>
+            <button type="button" role="tab" data-subtab="all-post" aria-selected="false" class="subtab-btn px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+              <i class="fa-solid fa-layer-group mr-1.5" aria-hidden="true"></i>All Post
+            </button>
+            <button type="button" role="tab" data-subtab="research-room" aria-selected="false" class="subtab-btn px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md">
+              <i class="fa-solid fa-flask mr-1.5" aria-hidden="true"></i>Research Room
+            </button>
+          </div>
+
+          <!-- Sub-panel: Edit Room -->
+          <div id="subpanel-edit-room" class="subpanel grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+            <article class="lg:col-span-8 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-2">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Edit Room — Write Any Type of News</h2>
+                <select class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">
+                  <option>Breaking News</option>
+                  <option>Investigative Feature</option>
+                  <option>Tech &amp; AI Brief</option>
+                  <option>Market Analysis</option>
+                  <option>Opinion / Editorial</option>
+                </select>
+              </header>
+              <input type="text" placeholder="Enter headline..." value="Global AI Compute Grid Reaches 40% Renewable Milestone" class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-headline text-headline-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <textarea rows="8" placeholder="Draft your story or prompt the AI co-writer..." class="w-full px-4 py-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">Datacenters across Northern Europe and the Pacific Northwest have crossed a major energy threshold this quarter, pairing liquid-cooled inference clusters with dedicated hydro and offshore wind contracts.</textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                  <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>AI Fact-Check &amp; Polish
+                </button>
+                <div class="flex items-center gap-2">
+                  <button type="button" class="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Save Draft</button>
+                  <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">Publish Story</button>
+                </div>
+              </div>
+            </article>
+            <article class="lg:col-span-4 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI Co-Editor Assistant</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Active Router: <span class="font-label text-light-primary">Open Router (Claude 3.7 Sonnet)</span></p>
+              <div class="p-3 rounded-md bg-light-surface-container-low font-body text-body-sm text-light-on-surface flex flex-col gap-2">
+                <span class="font-label text-label-md text-light-primary">Readability: Grade 9 (Ideal)</span>
+                <span>Suggested lead angle: Highlight the 18% drop in inference latency alongside grid stability.</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Sub-panel: All Post -->
+          <div id="subpanel-all-post" class="subpanel hidden bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-2">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">All Post (1,428)</h2>
+              <input type="search" placeholder="Search stories..." class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+            </header>
+            <div class="divide-y divide-light-outline-variant/40">
+              <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="block font-title text-title-md text-light-on-surface">Semiconductor Supply Chains Shift Toward Regional Hubs</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Technology · Published 2h ago · 12,480 views</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Live</span>
+              </div>
+              <div class="py-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="block font-title text-title-md text-light-on-surface">Central Banks Weigh Real-Time Settlement Pilots</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Finance · Published 5h ago · 9,112 views</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Live</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Research Room -->
+          <div id="subpanel-research-room" class="subpanel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+            <article class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Schedule Next-Day Post</h2>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Research Topic / Brief</span>
+                <input type="text" placeholder="e.g. EU AI Act Enforcement Timeline" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Next-Day Publish Time</span>
+                <input type="datetime-local" value="2026-12-07T06:00" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm">
+              </label>
+              <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+                <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>Schedule Next-Day Post
+              </button>
+            </article>
+            <article class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tomorrow&#39;s Scheduled Queue (Dec 7)</h3>
+              <div class="flex flex-col gap-2">
+                <div class="p-3 rounded-md bg-light-surface-container-low flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block font-title text-title-md text-light-on-surface">Morning Market Brief: Asian Equities &amp; Tech Futures</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Scheduled for 06:00 AM · Auto-drafted from Research Room</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Scheduled</span>
+                </div>
+                <div class="p-3 rounded-md bg-light-surface-container-low flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block font-title text-title-md text-light-on-surface">Deep Dive: Open-Weight Reasoning Models in Journalism</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Scheduled for 08:30 AM · Sources verified</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Scheduled</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 5: AI CONFIG (API Key, Local, SSO Login, Open Router, Omini router, Custom config) -->
+        <section id="panel-ai-config" class="section-panel hidden grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Config — Providers &amp; Routers</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Configure API Key, Local inference, SSO Login, Open Router, Omini router, or Custom config.</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-lock mr-2 text-light-primary" aria-hidden="true"></i>API Key</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+                </div>
+                <input type="password" value="sk-np-99281726354" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-server mr-2 text-light-primary" aria-hidden="true"></i>Local</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Standby</span>
+                </div>
+                <input type="text" value="http://localhost:11434/v1" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-user-shield mr-2 text-light-primary" aria-hidden="true"></i>SSO Login</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified</span>
+                </div>
+                <input type="text" value="sso.newspulse.internal" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-route mr-2 text-light-primary" aria-hidden="true"></i>Open Router</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Primary</span>
+                </div>
+                <input type="text" value="openrouter.ai/api/v1" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-network-wired mr-2 text-light-primary" aria-hidden="true"></i>Omini router</span>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Connected</span>
+                </div>
+                <input type="text" value="omini.router.internal/v2" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-light-on-surface"><i class="fa-solid fa-code mr-2 text-light-primary" aria-hidden="true"></i>Custom config</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">JSON</span>
+                </div>
+                <input type="text" placeholder="{&#34;model&#34;: &#34;custom-news-v2&#34;}" class="px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION 6: SOCIAL SHARE CONFIG -->
+        <section id="panel-social-share" class="section-panel hidden grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <article class="md:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Social Share Config</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Set up social pages easily using page URLs and API keys.</p>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-3">
+                <span class="font-title text-title-md text-light-on-surface"><i class="fa-brands fa-facebook mr-2 text-light-primary" aria-hidden="true"></i>Facebook / Meta Page</span>
+                <input type="url" value="https://facebook.com/newspulse.global" placeholder="Page URL" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+                <input type="password" value="fb-api-live-88412" placeholder="Page API Key" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+              <div class="p-gutter-md rounded-lg bg-light-surface-container-low flex flex-col gap-3">
+                <span class="font-title text-title-md text-light-on-surface"><i class="fa-brands fa-linkedin mr-2 text-light-primary" aria-hidden="true"></i>LinkedIn News Page</span>
+                <input type="url" value="https://linkedin.com/company/newspulse-ai" placeholder="Page URL" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+                <input type="password" value="li-api-live-33910" placeholder="Page API Key" class="px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save Social Pages</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION 7: SEO & AI (Strictly ONLY URL, Description, Banner Image + Code Paste Box) -->
+        <section id="panel-seo-ai" class="section-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+          <article class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-2">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">SEO &amp; AI Ranking</h2>
+              <!-- Mode Tabs: SEO/meta, AEO, GEO, SXO -->
+              <div role="tablist" aria-label="SEO and AI modes" class="inline-flex items-center gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant/60">
+                <button type="button" role="tab" data-seotab="SEO/meta" aria-selected="true" class="seotab-btn px-3 py-1 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-md">SEO/meta</button>
+                <button type="button" role="tab" data-seotab="AEO" aria-selected="false" class="seotab-btn px-3 py-1 rounded text-light-on-surface-variant font-label text-label-md">AEO</button>
+                <button type="button" role="tab" data-seotab="GEO" aria-selected="false" class="seotab-btn px-3 py-1 rounded text-light-on-surface-variant font-label text-label-md">GEO</button>
+                <button type="button" role="tab" data-seotab="SXO" aria-selected="false" class="seotab-btn px-3 py-1 rounded text-light-on-surface-variant font-label text-label-md">SXO</button>
+              </div>
+            </header>
+
+            <p id="seo-mode-label" class="font-body text-body-sm text-light-on-surface-variant">Active mode: <strong class="text-light-on-surface">SEO/meta</strong> — Ranking uses only URL, Description, and Banner Image.</p>
+
+            <!-- Strictly ONLY 3 fields: URL, Description, Banner Image -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">URL</span>
+              <input type="url" value="https://newspulse.ai/tech/global-ai-compute-grid" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Description</span>
+              <textarea rows="3" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface">Datacenters across Northern Europe and the Pacific Northwest cross 40% renewable energy milestone for AI inference.</textarea>
+            </label>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface">Banner Image</span>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXoOi0yh03gfeVRKChQe74jhcG6kuuLRSvNXoV64zqgwnOO8Gfzz2dnNgyAwMnANCwT-qsEZUX-hp3Qt_fYPpFxDqKpPHbN8c55SULm-B9dEcEM6POeiK6fnbcBQ2CLiFAmBIK357K8TtQ8giAn9puOpdFSYPC2tUNtmZljC54lhNbcuw4AJEczESipa5DTc4F2VJFL-2HGQdfpdPlYphvGNCnBf-TET7ygAESAeeYe3ecm2OJM-NByr0MJok" alt="SEO Banner Image Preview" class="w-full h-44 object-cover rounded-md border border-light-outline-variant/60" data-stitch-original-src="af2df405977ddfe4===../../images/seo_banner_preview.jpg">
+            </div>
+          </article>
+
+          <!-- Code Paste Box -->
+          <article class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Code Paste Box</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Paste custom meta, verification, or tracking code to work with.</p>
+              <textarea rows="12" placeholder="Paste code here..." class="w-full px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">&lt;meta name=&#34;robots&#34; content=&#34;index, follow&#34;&gt;
+&lt;meta property=&#34;og:type&#34; content=&#34;article&#34;&gt;</textarea>
+            </div>
+            <button type="button" class="w-full px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Apply Code</button>
+          </article>
+        </section>
+
+        <!-- SECTION 8: USER & ACCESS -->
+        <section id="panel-user-access" class="section-panel hidden bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">User &amp; Access</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Manage editorial roles, AI Config permissions, and SSO access.</p>
+            </div>
+            <button type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">Invite Member</button>
+          </header>
+          <div class="divide-y divide-light-outline-variant/40">
+            <div class="py-3 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAylc5UaGwvz0or6iM6Pugdnf6xFKohjle9Hu1Vj17MeXeDej91UDVnShe1GyUb8lauvhBWBsRYvwkl7ZJ4VgMTqYYli26KothdGpWdDxHionJSIu4i77j-jYhMkMdxxRKih5hhsa49-WH-hkDFeP5NL-mxWuMAjib5PbCdt4xZ5aiOxu_iz6SI-ShA1d3ionmgC3l0k6MMpVga9KmBSlN6-cMUq1KJbLw8hIOHDwsLxke1k11NIWwj" alt="Elena Vance" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="b6014172812ec9f5===../../images/editor_avatar.jpg">
+                <div>
+                  <span class="block font-title text-title-md">Elena Vance</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Managing Editor · Full Access</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Admin</span>
+            </div>
+            <div class="py-3 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center font-label text-label-md text-light-primary">MK</span>
+                <div>
+                  <span class="block font-title text-title-md">Marcus Kroll</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">SEO &amp; AI Lead · SEO/AEO/GEO/SXO</span>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Editor</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: SETTINGS (Company name, Footer & logo section, Legal section, Global language + Icon Paste Box) -->
+        <section id="panel-settings" class="section-panel hidden grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <article class="md:col-span-6 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Organization &amp; Language</h2>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Company name</span>
+              <input type="text" value="NewsPulse Media Group" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Global language</span>
+              <select class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+                <option>English (US)</option>
+                <option>English (UK)</option>
+                <option>Spanish (ES)</option>
+                <option>French (FR)</option>
+                <option>German (DE)</option>
+              </select>
+            </label>
+          </article>
+
+          <article class="md:col-span-6 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Footer &amp; Logo / Legal Section</h2>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Footer &amp; logo text</span>
+              <input type="text" value="NewsPulse AI — Independent Digital Journalism" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Legal section</span>
+              <textarea rows="2" class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm">© 2026 NewsPulse Media Group. All rights reserved. Editorial Ethics &amp; Privacy Policy.</textarea>
+            </label>
+          </article>
+        </section>
+
+        <!-- SECTION 10: HELP -->
+        <section id="panel-help" class="section-panel hidden bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Help &amp; Documentation</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Guides for configuring Open Router / Omini router, scheduling Research Room posts, and pasting Font Awesome icon classes.</p>
+        </section>
+
+        <!-- SECTION 11: WEBSITE CMS (Categories, Catalogs, Menus) -->
+        <section id="panel-website-cms" class="section-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <div class="lg:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Website CMS</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Organize your public newsroom taxonomy, curated editorial catalogs, and site navigation menus.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="px-3 py-1 rounded bg-light-primary-container/60 text-light-on-primary-container font-label text-label-md">Live Sync Active</span>
+              <button type="button" onclick="switchSection(&#39;statistics&#39;)" class="px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+                <i class="fa-solid fa-arrow-left mr-1.5 text-xs" aria-hidden="true"></i>Back to Overview
+              </button>
+            </div>
+          </div>
+
+          <!-- Categories Management Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-lg bg-light-primary-container/50 text-light-primary flex items-center justify-center">
+                    <i class="fa-solid fa-folder-tree text-sm" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Categories</h3>
+                </div>
+                <span id="cms-cat-count" class="px-2 py-0.5 rounded bg-light-surface-container-high font-label text-label-sm text-light-on-surface-variant">5 active</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Primary newsroom desks and URL slugs.</p>
+
+              <ul id="cms-categories-list" class="flex flex-col gap-2 mt-1">
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">World &amp; Policy</p>
+                    <p class="font-mono text-xs text-light-on-surface-variant">/world-policy · 148 posts</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-cat-count&#39;, &#39;active&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove category"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Tech &amp; AI</p>
+                    <p class="font-mono text-xs text-light-on-surface-variant">/tech-ai · 214 posts</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-cat-count&#39;, &#39;active&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove category"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Markets &amp; Finance</p>
+                    <p class="font-mono text-xs text-light-on-surface-variant">/markets · 96 posts</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-cat-count&#39;, &#39;active&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove category"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Climate &amp; Energy</p>
+                    <p class="font-mono text-xs text-light-on-surface-variant">/climate-energy · 74 posts</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-cat-count&#39;, &#39;active&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove category"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Opinion &amp; Analysis</p>
+                    <p class="font-mono text-xs text-light-on-surface-variant">/opinion · 52 posts</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-cat-count&#39;, &#39;active&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove category"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex gap-2 pt-2 border-t border-light-outline-variant/40">
+              <input id="cms-new-category" type="text" placeholder="New category name..." class="flex-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <button type="button" onclick="addCmsCategory()" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors">Add</button>
+            </div>
+          </article>
+
+          <!-- Catalogs Management Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-lg bg-light-secondary-container/60 text-light-on-secondary-container flex items-center justify-center">
+                    <i class="fa-solid fa-layer-group text-sm" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Catalogs</h3>
+                </div>
+                <span id="cms-catalog-count" class="px-2 py-0.5 rounded bg-light-surface-container-high font-label text-label-sm text-light-on-surface-variant">4 collections</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Curated editorial series &amp; special dossiers.</p>
+
+              <ul id="cms-catalogs-list" class="flex flex-col gap-2 mt-1">
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">AI Policy &amp; Regulation 2026</p>
+                    <p class="font-body text-xs text-light-on-surface-variant">Featured Dossier · 18 stories</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-catalog-count&#39;, &#39;collections&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove catalog"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Clean Grid Transition</p>
+                    <p class="font-body text-xs text-light-on-surface-variant">Special Series · 12 stories</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-catalog-count&#39;, &#39;collections&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove catalog"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Morning Market Briefs</p>
+                    <p class="font-body text-xs text-light-on-surface-variant">Daily Digest · 45 stories</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-catalog-count&#39;, &#39;collections&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove catalog"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+                <li class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50">
+                  <div>
+                    <p class="font-label text-label-md text-light-on-surface">Weekend Longreads</p>
+                    <p class="font-body text-xs text-light-on-surface-variant">Editorial Pick · 24 stories</p>
+                  </div>
+                  <button type="button" onclick="removeCmsItem(this, &#39;cms-catalog-count&#39;, &#39;collections&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove catalog"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex gap-2 pt-2 border-t border-light-outline-variant/40">
+              <input id="cms-new-catalog" type="text" placeholder="New catalog title..." class="flex-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <button type="button" onclick="addCmsCatalog()" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors">Add</button>
+            </div>
+          </article>
+
+          <!-- Menus Management Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-lg bg-light-tertiary-container/60 text-light-on-tertiary-container flex items-center justify-center">
+                    <i class="fa-solid fa-bars-staggered text-sm" aria-hidden="true"></i>
+                  </span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Menus</h3>
+                </div>
+                <span id="cms-menu-count" class="px-2 py-0.5 rounded bg-light-surface-container-high font-label text-label-sm text-light-on-surface-variant">5 links</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Header &amp; footer navigation placements.</p>
+
+              <ul id="cms-menus-list" class="flex flex-col gap-2 mt-1">
+                <li draggable="true" class="cms-menu-item flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50 cursor-grab active:cursor-grabbing">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-grip-vertical text-xs text-light-on-surface-variant/60 shrink-0" aria-hidden="true"></i>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-light-on-surface truncate">Top Headlines</p>
+                      <p class="font-mono text-xs text-light-on-surface-variant truncate">Header Nav · /headlines</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" onclick="moveCmsMenu(this, -1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move up"><i class="fa-solid fa-chevron-up text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="moveCmsMenu(this, 1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move down"><i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="removeCmsItem(this, &#39;cms-menu-count&#39;, &#39;links&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove menu item"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                  </div>
+                </li>
+                <li draggable="true" class="cms-menu-item flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50 cursor-grab active:cursor-grabbing">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-grip-vertical text-xs text-light-on-surface-variant/60 shrink-0" aria-hidden="true"></i>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-light-on-surface truncate">World &amp; Policy</p>
+                      <p class="font-mono text-xs text-light-on-surface-variant truncate">Header Nav · /world-policy</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" onclick="moveCmsMenu(this, -1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move up"><i class="fa-solid fa-chevron-up text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="moveCmsMenu(this, 1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move down"><i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="removeCmsItem(this, &#39;cms-menu-count&#39;, &#39;links&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove menu item"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                  </div>
+                </li>
+                <li draggable="true" class="cms-menu-item flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50 cursor-grab active:cursor-grabbing">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-grip-vertical text-xs text-light-on-surface-variant/60 shrink-0" aria-hidden="true"></i>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-light-on-surface truncate">Tech &amp; AI</p>
+                      <p class="font-mono text-xs text-light-on-surface-variant truncate">Header Nav · /tech-ai</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" onclick="moveCmsMenu(this, -1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move up"><i class="fa-solid fa-chevron-up text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="moveCmsMenu(this, 1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move down"><i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="removeCmsItem(this, &#39;cms-menu-count&#39;, &#39;links&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove menu item"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                  </div>
+                </li>
+                <li draggable="true" class="cms-menu-item flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50 cursor-grab active:cursor-grabbing">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-grip-vertical text-xs text-light-on-surface-variant/60 shrink-0" aria-hidden="true"></i>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-light-on-surface truncate">Special Dossiers</p>
+                      <p class="font-mono text-xs text-light-on-surface-variant truncate">Header Dropdown · /catalogs</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" onclick="moveCmsMenu(this, -1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move up"><i class="fa-solid fa-chevron-up text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="moveCmsMenu(this, 1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move down"><i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="removeCmsItem(this, &#39;cms-menu-count&#39;, &#39;links&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove menu item"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                  </div>
+                </li>
+                <li draggable="true" class="cms-menu-item flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50 cursor-grab active:cursor-grabbing">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-grip-vertical text-xs text-light-on-surface-variant/60 shrink-0" aria-hidden="true"></i>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-light-on-surface truncate">Editorial Ethics</p>
+                      <p class="font-mono text-xs text-light-on-surface-variant truncate">Footer Legal · /ethics</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" onclick="moveCmsMenu(this, -1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move up"><i class="fa-solid fa-chevron-up text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="moveCmsMenu(this, 1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move down"><i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i></button>
+                    <button type="button" onclick="removeCmsItem(this, &#39;cms-menu-count&#39;, &#39;links&#39;)" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove menu item"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex gap-2 pt-2 border-t border-light-outline-variant/40">
+              <input id="cms-new-menu" type="text" placeholder="New menu link..." class="flex-1 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <button type="button" onclick="addCmsMenu()" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors">Add</button>
+            </div>
+          </article>
+
+          <!-- Live Public-Site Header Preview -->
+          <article class="lg:col-span-12 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-desktop text-sm text-light-primary" aria-hidden="true"></i>
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Live Public-Site Header Preview</h3>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Drag or reorder menu items above to update the live header bar.</span>
+            </div>
+            <div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+                  <i class="fa-solid fa-newspaper text-xs" aria-hidden="true"></i>
+                </span>
+                <span class="font-headline text-title-md text-light-on-surface">NewsPulse</span>
+              </div>
+              <nav id="cms-header-preview-links" aria-label="Public Header Preview" class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-md text-light-on-surface">Top Headlines</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-md text-light-on-surface">World &amp; Policy</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-md text-light-on-surface">Tech &amp; AI</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-md text-light-on-surface">Special Dossiers</span>
+              </nav>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Subscribe</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sectionMeta = {
+      'statistics': { title: 'Statistics', subtitle: 'Real-time newsroom output, AI routing health, and scheduled publishing.' },
+      'reports': { title: 'Reports', subtitle: 'Desk-by-desk publishing volume, readership, and AI citations.' },
+      'analyze-report': { title: 'Analyze report', subtitle: 'AI diagnostics and attribution insights across search and social.' },
+      'website-cms': { title: 'Website CMS', subtitle: 'Manage public site categories, editorial catalogs, and navigation menus.' },
+      'ai-news-room': { title: 'AI & News Room', subtitle: 'Write in Edit Room, browse All Post, or schedule next-day stories in Research Room.' },
+      'ai-config': { title: 'AI Config', subtitle: 'Manage API Key, Local, SSO Login, Open Router, Omini router, and Custom config.' },
+      'social-share': { title: 'Social Share Config', subtitle: 'Connect social page URLs and API keys for automated distribution.' },
+      'seo-ai': { title: 'SEO & AI', subtitle: 'Ranking via URL, description, and banner image across SEO/meta, AEO, GEO, and SXO.' },
+      'user-access': { title: 'User & Access', subtitle: 'Editorial team roles and workspace permissions.' },
+      'settings': { title: 'Settings', subtitle: 'Company name, footer & logo, legal section, and global language.' },
+      'help': { title: 'Help', subtitle: 'NewsPulse AI documentation and support resources.' }
+    };
+
+    function switchSection(sectionId, subtabId) {
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('panel-' + sectionId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === sectionId;
+        btn.classList.toggle('bg-light-primary', active);
+        btn.classList.toggle('text-light-on-primary', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+
+      const meta = sectionMeta[sectionId];
+      if (meta) {
+        document.getElementById('page-title').textContent = meta.title;
+        document.getElementById('page-subtitle').textContent = meta.subtitle;
+      }
+
+      if (subtabId) switchSubtab(subtabId);
+    }
+
+    function switchSubtab(subtabId) {
+      document.querySelectorAll('.subpanel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('subpanel-' + subtabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        const active = btn.dataset.subtab === subtabId;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-light-surface-container-lowest', active);
+        btn.classList.toggle('text-light-primary', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchSection(btn.dataset.nav));
+    });
+
+    document.querySelectorAll('.subtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchSubtab(btn.dataset.subtab));
+    });
+
+    document.querySelectorAll('.seotab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.seotab;
+        document.querySelectorAll('.seotab-btn').forEach(b => {
+          const active = b.dataset.seotab === mode;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.classList.toggle('bg-light-surface-container-lowest', active);
+          b.classList.toggle('text-light-primary', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+        });
+        document.getElementById('seo-mode-label').innerHTML =
+          'Active mode: <strong class="text-light-on-surface">' + mode + '</strong> — Ranking uses only URL, Description, and Banner Image.';
+      });
+    });
+
+    // Live Font Awesome Icon Paste Box
+    const faInput = document.getElementById('fa-paste-input');
+    if (faInput) {
+      faInput.addEventListener('input', (e) => {
+        let val = e.target.value.trim();
+        const match = val.match(/class=["']([^"']+)["']/);
+        if (match) val = match[1];
+        if (!val.includes('fa-')) val = 'fa-solid fa-bolt';
+        const html = '<i class="' + val.replace(/"/g, '') + '" aria-hidden="true"></i>';
+        document.getElementById('overview-icon-preview').innerHTML = html;
+        document.getElementById('topbar-icon-preview').innerHTML = html;
+      });
+    }
+
+    // Mobile Nav Toggle
+    const toggleBtn = document.getElementById('mobile-nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    if (toggleBtn && primaryNav) {
+      toggleBtn.addEventListener('click', () => {
+        primaryNav.classList.toggle('hidden');
+      });
+    }
+
+    // Website CMS interactive handlers
+    function updateCmsCount(listId, countId, unit) {
+      const list = document.getElementById(listId);
+      const badge = document.getElementById(countId);
+      if (list && badge) {
+        badge.textContent = list.children.length + ' ' + unit;
+      }
+    }
+
+    function renderMenuHeaderPreview() {
+      const list = document.getElementById('cms-menus-list');
+      const preview = document.getElementById('cms-header-preview-links');
+      if (!list || !preview) return;
+      preview.innerHTML = '';
+      Array.from(list.children).forEach(li => {
+        const titleEl = li.querySelector('p.font-label');
+        const metaEl = li.querySelector('p.font-mono');
+        if (!titleEl) return;
+        const meta = metaEl ? metaEl.textContent : '';
+        if (meta.toLowerCase().includes('footer')) return;
+        const pill = document.createElement('span');
+        pill.className = 'px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 font-label text-label-md text-light-on-surface';
+        pill.textContent = titleEl.textContent;
+        preview.appendChild(pill);
+      });
+    }
+
+    function removeCmsItem(btn, countId, unit) {
+      const li = btn.closest('li');
+      const ul = li ? li.parentElement : null;
+      if (li && ul) {
+        li.remove();
+        updateCmsCount(ul.id, countId, unit);
+        if (ul.id === 'cms-menus-list') renderMenuHeaderPreview();
+      }
+    }
+
+    function moveCmsMenu(btn, dir) {
+      const li = btn.closest('li');
+      const ul = li ? li.parentElement : null;
+      if (!li || !ul) return;
+      if (dir < 0 && li.previousElementSibling) {
+        ul.insertBefore(li, li.previousElementSibling);
+      } else if (dir > 0 && li.nextElementSibling) {
+        ul.insertBefore(li.nextElementSibling, li);
+      }
+      renderMenuHeaderPreview();
+    }
+
+    function addCmsRow(inputId, listId, countId, unit, subTextFn) {
+      const input = document.getElementById(inputId);
+      const list = document.getElementById(listId);
+      if (!input || !list) return;
+      const val = input.value.trim();
+      if (!val) return;
+
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50';
+      const slug = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      li.innerHTML =
+        '<div>' +
+          '<p class="font-label text-label-md text-light-on-surface"></p>' +
+          '<p class="font-mono text-xs text-light-on-surface-variant"></p>' +
+        '</div>' +
+        '<button type="button" onclick="removeCmsItem(this, \'' + countId + '\', \'' + unit + '\')" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove item"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>';
+      li.querySelector('p.font-label').textContent = val;
+      li.querySelector('p.font-mono').textContent = subTextFn(slug);
+      list.appendChild(li);
+      input.value = '';
+      updateCmsCount(listId, countId, unit);
+    }
+
+    function addCmsCategory() {
+      addCmsRow('cms-new-category', 'cms-categories-list', 'cms-cat-count', 'active', (slug) => '/' + slug + ' · 0 posts');
+    }
+
+    function addCmsCatalog() {
+      addCmsRow('cms-new-catalog', 'cms-catalogs-list', 'cms-catalog-count', 'collections', () => 'Custom Series · 0 stories');
+    }
+
+    function addCmsMenu() {
+      const input = document.getElementById('cms-new-menu');
+      const list = document.getElementById('cms-menus-list');
+      if (!input || !list) return;
+      const val = input.value.trim();
+      if (!val) return;
+
+      const slug = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const li = document.createElement('li');
+      li.setAttribute('draggable', 'true');
+      li.className = 'cms-menu-item flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant/50 cursor-grab active:cursor-grabbing';
+      li.innerHTML =
+        '<div class="flex items-center gap-2 min-w-0">' +
+          '<i class="fa-solid fa-grip-vertical text-xs text-light-on-surface-variant/60 shrink-0" aria-hidden="true"></i>' +
+          '<div class="min-w-0">' +
+            '<p class="font-label text-label-md text-light-on-surface truncate"></p>' +
+            '<p class="font-mono text-xs text-light-on-surface-variant truncate"></p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-0.5 shrink-0">' +
+          '<button type="button" onclick="moveCmsMenu(this, -1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move up"><i class="fa-solid fa-chevron-up text-xs" aria-hidden="true"></i></button>' +
+          '<button type="button" onclick="moveCmsMenu(this, 1)" class="text-light-on-surface-variant hover:text-light-primary p-1" aria-label="Move down"><i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i></button>' +
+          '<button type="button" onclick="removeCmsItem(this, \'cms-menu-count\', \'links\')" class="text-light-on-surface-variant hover:text-light-error p-1" aria-label="Remove menu item"><i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i></button>' +
+        '</div>';
+      li.querySelector('p.font-label').textContent = val;
+      li.querySelector('p.font-mono').textContent = 'Header Nav · /' + slug;
+      list.appendChild(li);
+      input.value = '';
+      updateCmsCount('cms-menus-list', 'cms-menu-count', 'links');
+      renderMenuHeaderPreview();
+    }
+
+    // Drag-and-drop ordering for Website CMS Menus
+    const menusList = document.getElementById('cms-menus-list');
+    let draggedMenuEl = null;
+    if (menusList) {
+      menusList.addEventListener('dragstart', (e) => {
+        const item = e.target.closest('.cms-menu-item');
+        if (!item) return;
+        draggedMenuEl = item;
+        item.classList.add('opacity-50');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      menusList.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        const target = e.target.closest('.cms-menu-item');
+        if (!target || !draggedMenuEl || target === draggedMenuEl) return;
+        const rect = target.getBoundingClientRect();
+        const after = (e.clientY - rect.top) > rect.height / 2;
+        menusList.insertBefore(draggedMenuEl, after ? target.nextSibling : target);
+      });
+      menusList.addEventListener('dragend', () => {
+        if (draggedMenuEl) {
+          draggedMenuEl.classList.remove('opacity-50');
+          draggedMenuEl = null;
+          renderMenuHeaderPreview();
+        }
+      });
+    }
+    // Live Visitor Counter ticker
+    const visitorCountEl = document.getElementById('live-visitor-count');
+    const visitorDeltaEl = document.getElementById('live-visitor-delta');
+    if (visitorCountEl && visitorDeltaEl) {
+      let currentVisitors = 1842;
+      setInterval(() => {
+        const delta = Math.floor(Math.random() * 11) - 4; // -4 to +6
+        currentVisitors = Math.max(1200, currentVisitors + delta);
+        visitorCountEl.textContent = currentVisitors.toLocaleString();
+        const perMin = Math.max(8, 20 + delta * 2);
+        visitorDeltaEl.textContent = '+' + perMin + ' / min';
+      }, 3000);
+    }
+    if (window.location.hash === "#website-cms") {
+      switchSection("website-cms");
+    }
+  </script>
+
+
+</body></html>
