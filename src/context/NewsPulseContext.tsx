@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import {
   AdSlotItem,
   AIProviderItem,
@@ -46,6 +47,9 @@ import {
   INITIAL_TEAM_MEMBERS,
 } from '../data/initialData';
 import { BUILTIN_LOCALES, resolveNestedKey } from '../data/locales';
+import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { useAuth } from './AuthContext';
+import { buildPostSlug } from '../utils/slugify';
 
 export interface NewsPulsePersistentState {
   brandFaClass: string;
@@ -229,6 +233,7 @@ interface NewsPulseContextValue {
 const NewsPulseContext = createContext<NewsPulseContextValue | null>(null);
 
 export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user, authReady } = useAuth();
   const [state, setState] = useState<NewsPulsePersistentState>(() => loadState());
   const [activeSection, setActiveSection] = useState<NavSectionId>('statistics');
   const [activeNewsRoomTab, setActiveNewsRoomTab] = useState<NewsRoomTabId>('edit-room');
@@ -239,6 +244,9 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [tradeNewsLoading, setTradeNewsLoading] = useState(false);
   const [tradeNewsError, setTradeNewsError] = useState<string | null>(null);
   const [tradeNewsSources, setTradeNewsSources] = useState<TradeNewsSource[]>([]);
+  const workspaceHydratedUidRef = useRef<string | null>(null);
+  const lastSavedDigestRef = useRef<string>('');
+  const workspaceDocExistsRef = useRef<boolean>(false);
 
   useEffect(() => {
     try {
@@ -247,6 +255,123 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       // Ignore storage quota errors
     }
   }, [state]);
+
+  // One-time Firestore workspace load when verified SSO user signs in
+  useEffect(() => {
+    if (!authReady || !user || !user.emailVerified) {
+      workspaceHydratedUidRef.current = null;
+      workspaceDocExistsRef.current = false;
+      return;
+    }
+    if (workspaceHydratedUidRef.current === user.uid) return;
+
+    let cancelled = false;
+    const loadWorkspaceFromFirestore = async () => {
+      const path = `workspaces/${user.uid}`;
+      const wsRef = doc(db, 'workspaces', user.uid);
+      try {
+        const snap = await getDoc(wsRef);
+        if (cancelled) return;
+        workspaceHydratedUidRef.current = user.uid;
+        if (snap.exists()) {
+          workspaceDocExistsRef.current = true;
+          const data = snap.data() as Partial<NewsPulsePersistentState>;
+          setState((prev) => ({
+            ...prev,
+            companyName: typeof data.companyName === 'string' && data.companyName.trim() ? data.companyName : prev.companyName,
+            globalLanguage: typeof data.globalLanguage === 'string' ? data.globalLanguage : prev.globalLanguage,
+            footerTagline: typeof data.footerTagline === 'string' ? data.footerTagline : prev.footerTagline,
+            brandFaClass: typeof data.brandFaClass === 'string' ? data.brandFaClass : prev.brandFaClass,
+            activeAIProvider: typeof data.activeAIProvider === 'string' ? data.activeAIProvider : prev.activeAIProvider,
+            sliderConfig: data.sliderConfig ? { ...prev.sliderConfig, ...data.sliderConfig } : prev.sliderConfig,
+            cmsCategories: Array.isArray(data.cmsCategories) ? data.cmsCategories : prev.cmsCategories,
+            cmsCatalogs: Array.isArray(data.cmsCatalogs) ? data.cmsCatalogs : prev.cmsCatalogs,
+            cmsMenus: Array.isArray(data.cmsMenus) ? data.cmsMenus : prev.cmsMenus,
+            footerSocials: Array.isArray(data.footerSocials) ? data.footerSocials : prev.footerSocials,
+            legalPages: Array.isArray(data.legalPages) ? data.legalPages : prev.legalPages,
+          }));
+        } else {
+          workspaceDocExistsRef.current = false;
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.warn('Firestore workspace read skipped:', error);
+        }
+      }
+    };
+
+    void loadWorkspaceFromFirestore();
+    return () => {
+      cancelled = true;
+    };
+  }, [authReady, user]);
+
+  // Debounced Firestore persistence (never on keystrokes; skips no-op writes)
+  useEffect(() => {
+    if (!authReady || !user || !user.emailVerified) return;
+    if (workspaceHydratedUidRef.current !== user.uid) return;
+
+    const cleanPayload = {
+      companyName: (state.companyName || 'NewsPulse Media Group').slice(0, 120),
+      globalLanguage: (state.globalLanguage || 'en').slice(0, 16),
+      footerTagline: (state.footerTagline || '').slice(0, 240),
+      brandFaClass: (state.brandFaClass || 'fa-solid fa-bolt').slice(0, 80),
+      activeAIProvider: (state.activeAIProvider || 'Open Router').slice(0, 64),
+      sliderConfig: state.sliderConfig,
+      cmsCategories: state.cmsCategories.slice(0, 50),
+      cmsCatalogs: state.cmsCatalogs.slice(0, 50),
+      cmsMenus: state.cmsMenus.slice(0, 50),
+      footerSocials: state.footerSocials.slice(0, 20),
+      legalPages: state.legalPages.slice(0, 20),
+    };
+
+    const digest = JSON.stringify(cleanPayload);
+    if (digest === lastSavedDigestRef.current) return;
+
+    const timer = window.setTimeout(async () => {
+      const path = `workspaces/${user.uid}`;
+      const wsRef = doc(db, 'workspaces', user.uid);
+      try {
+        if (workspaceDocExistsRef.current) {
+          await updateDoc(wsRef, {
+            ...cleanPayload,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          await setDoc(wsRef, {
+            ownerId: user.uid,
+            ...cleanPayload,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+          workspaceDocExistsRef.current = true;
+        }
+        lastSavedDigestRef.current = digest;
+      } catch (error) {
+        try {
+          handleFirestoreError(error, OperationType.WRITE, path);
+        } catch (wrappedErr) {
+          console.warn('Workspace cloud sync paused:', wrappedErr);
+        }
+      }
+    }, 1800);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    authReady,
+    user,
+    state.companyName,
+    state.globalLanguage,
+    state.footerTagline,
+    state.brandFaClass,
+    state.activeAIProvider,
+    state.sliderConfig,
+    state.cmsCategories,
+    state.cmsCatalogs,
+    state.cmsMenus,
+    state.footerSocials,
+    state.legalPages,
+  ]);
 
   useEffect(() => {
     const locale = state.locales.find((l) => l.code === state.globalLanguage) || state.locales[0];
@@ -344,18 +469,7 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   };
 
   const openTopicInEditRoom = (headline: string, desk?: string) => {
-    const slug =
-      '/' +
-      (desk || 'news')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') +
-      '/' +
-      headline
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
-        .slice(0, 48);
+    const slug = buildPostSlug(headline, desk || 'news');
 
     const existing = state.posts.find(
       (p) => p.headline.toLowerCase() === headline.toLowerCase()

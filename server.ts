@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -11,6 +12,7 @@ import {
   normalizeTradeMarketCategory,
   TRADE_MARKET_CATEGORIES,
 } from './src/services/tradeNewsFilter';
+import { buildPageSlug, buildPostSlug, ensureSlugFromTitle } from './src/utils/slugify';
 
 dotenv.config();
 
@@ -19,6 +21,53 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 app.use(express.json({ limit: '2mb' }));
+
+// Return clean JSON errors for malformed JSON payloads on API routes
+app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (
+    req.path.startsWith('/api/') &&
+    err instanceof SyntaxError &&
+    'status' in err &&
+    (err as { status?: number }).status === 400
+  ) {
+    res.status(400).json({ error: 'Invalid JSON request body.' });
+    return;
+  }
+  next(err);
+});
+
+// Ensure POST /api/* endpoints receive a plain JSON object body
+app.use('/api', (req, res, next) => {
+  if (req.method === 'POST') {
+    if (req.body === undefined || req.body === null) {
+      req.body = {};
+    } else if (typeof req.body !== 'object' || Array.isArray(req.body)) {
+      res.status(400).json({ error: 'Request body must be a JSON object.' });
+      return;
+    }
+  }
+  next();
+});
+
+function readFirebaseConfigStatus(): { ssoConfigured: boolean; databaseConfigured: boolean } {
+  try {
+    const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+    if (!fs.existsSync(configPath)) {
+      return { ssoConfigured: false, databaseConfigured: false };
+    }
+    const raw = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as {
+      authDomain?: string;
+      oAuthClientId?: string;
+      firestoreDatabaseId?: string;
+    };
+    return {
+      ssoConfigured: Boolean(raw.authDomain && raw.oAuthClientId),
+      databaseConfigured: Boolean(raw.firestoreDatabaseId),
+    };
+  } catch {
+    return { ssoConfigured: false, databaseConfigured: false };
+  }
+}
 
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -179,7 +228,20 @@ app.post('/api/ai/meta', async (req, res) => {
         },
       },
     });
-    res.json(JSON.parse(response.text || '{}'));
+    const metaData = JSON.parse(response.text || '{}') as {
+      slug?: string;
+      category?: string;
+      catalog?: string;
+      tags?: string;
+      metaTitle?: string;
+      metaDescription?: string;
+    };
+    metaData.slug = ensureSlugFromTitle(
+      typeof metaData.slug === 'string' ? metaData.slug : '',
+      headline || '',
+      typeof metaData.category === 'string' ? metaData.category : undefined
+    );
+    res.json(metaData);
   } catch (err) {
     const message = err instanceof Error ? err.message : 'SEO metadata generation failed';
     res.status(500).json({ error: message });
@@ -455,6 +517,49 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+app.get('/api/config/status', (_req, res) => {
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const appUrl = (process.env.APP_URL || '').trim();
+  const { ssoConfigured, databaseConfigured } = readFirebaseConfigStatus();
+
+  res.json({
+    ok: true,
+    geminiConfigured: Boolean(geminiKey && geminiKey !== 'MY_GEMINI_API_KEY'),
+    appUrlConfigured: Boolean(appUrl && appUrl !== 'MY_APP_URL'),
+    ssoConfigured,
+    databaseConfigured,
+    routesCount: 12,
+  });
+});
+
+app.post('/api/utils/slug', (req, res) => {
+  const { title, category, type, currentSlug } = req.body as {
+    title?: string;
+    category?: string;
+    type?: 'post' | 'page';
+    currentSlug?: string;
+  };
+
+  if (typeof title !== 'string' || !title.trim()) {
+    res.status(400).json({ error: 'A non-empty title is required to generate a slug.' });
+    return;
+  }
+
+  const trimmedTitle = title.trim().slice(0, 240);
+  const trimmedCategory = typeof category === 'string' ? category.trim().slice(0, 80) : undefined;
+
+  let slug: string;
+  if (typeof currentSlug === 'string' && currentSlug.trim()) {
+    slug = ensureSlugFromTitle(currentSlug, trimmedTitle, type === 'page' ? undefined : trimmedCategory);
+  } else if (type === 'page') {
+    slug = buildPageSlug(trimmedTitle);
+  } else {
+    slug = buildPostSlug(trimmedTitle, trimmedCategory);
+  }
+
+  res.json({ slug });
+});
+
 app.post('/api/ai/trade-news', async (req, res) => {
   try {
     const { markets, count } = (req.body || {}) as {
@@ -594,6 +699,10 @@ app.post('/api/validate-portal-sync', (req, res) => {
     const message = err instanceof Error ? err.message : 'Portal sync validation failed';
     res.status(500).json({ error: message });
   }
+});
+
+app.all('/api/{*splat}', (_req, res) => {
+  res.status(404).json({ error: 'API route not found.' });
 });
 
 async function startServer() {

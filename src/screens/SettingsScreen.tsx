@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { extractFaClass, useNewsPulse } from '../context/NewsPulseContext';
 import { FooterSocialLink, LegalPageItem, LocaleMetaEntry } from '../types/newspulse';
 import { isSafeHttpUrl, isValidSlug } from '../services/portalSyncValidator';
+import { buildPageSlug, ensureSlugFromTitle } from '../utils/slugify';
 
 const DEFAULT_LOCALE_JSON = JSON.stringify(
   {
@@ -27,6 +28,7 @@ export const SettingsScreen: React.FC = () => {
     state.legalPages.find((p) => p.key === activeLegalKey) || state.legalPages[0];
   const [legalTitle, setLegalTitle] = useState(activeLegal?.title || '');
   const [legalSlug, setLegalSlug] = useState(activeLegal?.slug || '');
+  const [legalSlugAutoSync, setLegalSlugAutoSync] = useState(true);
   const [legalContent, setLegalContent] = useState(activeLegal?.content || '');
   const [legalBadgeText, setLegalBadgeText] = useState<string | null>(null);
 
@@ -53,19 +55,18 @@ export const SettingsScreen: React.FC = () => {
     setActiveLegalKey(page.key);
     setLegalTitle(page.title);
     setLegalSlug(page.slug);
+    setLegalSlugAutoSync(true);
     setLegalContent(page.content);
     setLegalValidationError(null);
   };
 
   const handleSaveLegalPage = () => {
     if (!activeLegal) return;
-    const normalizedSlug = legalSlug.trim().startsWith('/')
-      ? legalSlug.trim()
-      : `/${legalSlug.trim()}`;
     if (!legalTitle.trim() || !legalContent.trim()) {
       setLegalValidationError('Legal page title and content cannot be empty.');
       return;
     }
+    const normalizedSlug = ensureSlugFromTitle(legalSlug, legalTitle.trim());
     if (!isValidSlug(normalizedSlug)) {
       setLegalValidationError('Slug must start with "/" and use letters, numbers, or hyphens.');
       return;
@@ -425,21 +426,52 @@ export const SettingsScreen: React.FC = () => {
             <input
               type="text"
               value={legalTitle}
-              onChange={(e) => setLegalTitle(e.target.value)}
+              onChange={(e) => {
+                const nextTitle = e.target.value;
+                setLegalTitle(nextTitle);
+                if (legalSlugAutoSync || !legalSlug.trim()) {
+                  setLegalSlug(buildPageSlug(nextTitle, 'legal-page'));
+                }
+              }}
               className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
             />
           </label>
-          <label className="md:col-span-4 flex flex-col gap-1">
-            <span className="font-label text-label-md text-light-on-surface">
-              Page URL Slug
-            </span>
+          <div className="md:col-span-4 flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="legal-slug-input"
+                className="font-label text-label-md text-light-on-surface"
+              >
+                Page URL Slug
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setLegalSlugAutoSync(true);
+                  setLegalSlug(buildPageSlug(legalTitle, 'legal-page'));
+                }}
+                className="font-label text-[11px] text-light-primary hover:underline"
+              >
+                {legalSlugAutoSync ? 'Auto-slug ON' : 'Sync from Title'}
+              </button>
+            </div>
             <input
+              id="legal-slug-input"
               type="text"
               value={legalSlug}
-              onChange={(e) => setLegalSlug(e.target.value)}
+              onChange={(e) => {
+                setLegalSlugAutoSync(false);
+                setLegalSlug(e.target.value);
+              }}
+              onBlur={() => {
+                if (!legalSlug.trim() && legalTitle.trim()) {
+                  setLegalSlugAutoSync(true);
+                  setLegalSlug(buildPageSlug(legalTitle, 'legal-page'));
+                }
+              }}
               className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
             />
-          </label>
+          </div>
           <div className="md:col-span-2 flex items-end">
             <button
               type="button"

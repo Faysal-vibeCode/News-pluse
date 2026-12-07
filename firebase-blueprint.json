@@ -1,0 +1,330 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated NewsPulse AI editorial user profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth user UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified Google SSO email address."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name of the editorial team member."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Profile avatar URL."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["Admin", "Editor", "Researcher", "AI Admin"],
+          "description": "Editorial access role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user profile was last updated."
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "EditorialWorkspace": {
+      "title": "EditorialWorkspace",
+      "description": "Persistent newsroom settings, CMS structure, and breaking trade slider configuration.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Publication brand name."
+        },
+        "globalLanguage": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "description": "Active locale code."
+        },
+        "footerTagline": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Footer editorial tagline."
+        },
+        "brandFaClass": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Font Awesome icon class for brand mark."
+        },
+        "activeAIProvider": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Active AI routing profile name."
+        },
+        "sliderConfig": {
+          "type": "object",
+          "description": "Breaking news header slider, trade markets, and manual override configuration."
+        },
+        "cmsCategories": {
+          "type": "array",
+          "description": "Configured CMS categories (bounded to 50 items)."
+        },
+        "cmsCatalogs": {
+          "type": "array",
+          "description": "Configured CMS catalogs (bounded to 50 items)."
+        },
+        "cmsMenus": {
+          "type": "array",
+          "description": "Configured header and footer navigation menus (bounded to 50 items)."
+        },
+        "footerSocials": {
+          "type": "array",
+          "description": "Configured footer Follow Us social links (bounded to 20 items)."
+        },
+        "legalPages": {
+          "type": "array",
+          "description": "Configured legal and informational pages (bounded to 20 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "companyName",
+        "globalLanguage",
+        "footerTagline",
+        "brandFaClass",
+        "activeAIProvider",
+        "sliderConfig",
+        "cmsCategories",
+        "cmsCatalogs",
+        "cmsMenus",
+        "footerSocials",
+        "legalPages",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsPost": {
+      "title": "NewsPost",
+      "description": "Editorial news article with auto-generated slug, SEO metadata, and publishing status.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Author or owner Firebase Auth UID."
+        },
+        "draftNumber": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Editorial draft tracking number."
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220,
+          "description": "Article title / headline."
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "Article body text."
+        },
+        "newsType": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Editorial format type."
+        },
+        "desk": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Assigned newsroom desk."
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Byline author name."
+        },
+        "timestampLabel": {
+          "type": "string",
+          "maxLength": 48,
+          "description": "Display publication timestamp label."
+        },
+        "views": {
+          "type": "number",
+          "description": "Article readership counter."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Live", "In Review", "Scheduled"],
+          "description": "Article publication workflow status."
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^\\/[a-z0-9\\/_-]+$",
+          "description": "Auto-generated or custom URL slug."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Primary article category."
+        },
+        "catalog": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Editorial catalog placement."
+        },
+        "tags": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Comma-separated hashtags."
+        },
+        "metaTitle": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "SEO meta title."
+        },
+        "metaDescription": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "SEO meta description."
+        },
+        "bannerSrc": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Article poster image path or URL."
+        },
+        "bannerLabel": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Poster caption label."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["Objective", "Analytical", "Urgent"],
+          "description": "Editorial voice tone."
+        },
+        "factCheckConfidence": {
+          "type": "number",
+          "description": "Fact-check confidence score (0-100)."
+        },
+        "factCheckNote": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Fact-check summary note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the article was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the article was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "draftNumber",
+        "headline",
+        "body",
+        "newsType",
+        "desk",
+        "author",
+        "timestampLabel",
+        "views",
+        "status",
+        "slug",
+        "category",
+        "catalog",
+        "tags",
+        "metaTitle",
+        "metaDescription",
+        "bannerSrc",
+        "bannerLabel",
+        "tone",
+        "factCheckConfidence",
+        "factCheckNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Authoritative admin registry record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin Firebase Auth UID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Verified admin email."
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private editorial user profile records isolated to document owner or verified admin."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/EditorialWorkspace" },
+      "description": "Owner-scoped newsroom CMS, settings, and trade ticker configuration documents."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/NewsPost" },
+      "description": "Editorial articles; Live posts are publicly readable while drafts and mutations require verified owner or admin auth."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Admin role lookup documents restricted to verified admins."
+    }
+  }
+}

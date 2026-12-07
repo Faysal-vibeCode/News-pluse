@@ -3,6 +3,7 @@ import { DEFAULT_BANNER_SRC } from '../data/initialData';
 import { useNewsPulse } from '../context/NewsPulseContext';
 import { NewsPost } from '../types/newspulse';
 import { NewsRoomTabs } from '../components/NewsRoomTabs';
+import { buildPostSlug } from '../utils/slugify';
 
 export const AllPostView: React.FC = () => {
   const { state, setState, openPostInEditRoom, setNewsRoomTab } = useNewsPulse();
@@ -47,7 +48,7 @@ export const AllPostView: React.FC = () => {
       timestampLabel: 'Just now',
       views: 0,
       status: 'In Review',
-      slug: `/news/draft-${411 + state.posts.length}`,
+      slug: buildPostSlug(`Untitled Breaking Story ${411 + state.posts.length}`, 'Tech & AI'),
       category: 'Tech & AI',
       catalog: 'Top Breaking',
       tags: '#NewsPulse',

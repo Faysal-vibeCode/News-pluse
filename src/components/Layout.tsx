@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { EDITOR_AVATAR } from '../data/initialData';
 import { extractFaClass, useNewsPulse } from '../context/NewsPulseContext';
+import { useAuth } from '../context/AuthContext';
 import { NavSectionId } from '../types/newspulse';
 import { ResilientImage } from './ResilientImage';
 import { PublicNewsModal } from './PublicNewsModal';
@@ -78,7 +79,18 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     t,
     applyLanguage,
   } = useNewsPulse();
+  const {
+    user,
+    authLoading,
+    authError,
+    userRole,
+    signInWithGoogleSSO,
+    signOutSSO,
+    refreshSsoToken,
+    clearAuthError,
+  } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(true);
+  const [ssoNotice, setSsoNotice] = useState<string | null>(null);
 
   const navItems: {
     id: NavSectionId;
@@ -278,12 +290,19 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
           <button
             type="button"
-            onClick={() => setLogoutModalOpen(true)}
+            onClick={() => {
+              clearAuthError();
+              setSsoNotice(null);
+              setLogoutModalOpen(true);
+            }}
             className="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-light-error-container/40 backdrop-blur-md border border-light-error/20 shadow-sm text-light-error hover:bg-light-error-container/70 text-left transition-colors duration-state-change"
           >
-            <i className="fa-solid fa-right-from-bracket w-4 text-center" aria-hidden="true" />
+            <i
+              className={`fa-solid ${user ? 'fa-right-from-bracket' : 'fa-right-to-bracket'} w-4 text-center`}
+              aria-hidden="true"
+            />
             <span className="font-label text-label-lg whitespace-nowrap">
-              {t('nav.logout', 'Logout')}
+              {user ? t('nav.logout', 'Logout') : 'Google SSO Login'}
             </span>
           </button>
         </div>
@@ -358,61 +377,142 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               </button>
             )}
 
-            <ResilientImage
-              src={EDITOR_AVATAR}
-              alt="Elena Vance, Managing Editor"
-              fallbackLabel="EV"
-              className="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0"
-            />
+            {user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  clearAuthError();
+                  setSsoNotice(null);
+                  setLogoutModalOpen(true);
+                }}
+                title={`${user.displayName || user.email || 'SSO User'} (${userRole})`}
+                className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/70 hover:border-light-primary transition-colors shrink-0"
+              >
+                <ResilientImage
+                  src={user.photoURL || EDITOR_AVATAR}
+                  alt={user.displayName || 'Signed in editorial user'}
+                  fallbackLabel={(user.displayName || user.email || 'NP').slice(0, 2).toUpperCase()}
+                  className="w-7 h-7 rounded-full object-cover border border-light-outline-variant shrink-0"
+                />
+                <span className="hidden sm:inline font-label text-label-sm text-light-on-surface max-w-[120px] truncate">
+                  {user.displayName || user.email?.split('@')[0]}
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={() => void signInWithGoogleSSO()}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+              >
+                <i
+                  className={`fa-brands fa-google text-xs text-light-primary`}
+                  aria-hidden="true"
+                />
+                <span>{authLoading ? 'Signing in...' : 'Google SSO'}</span>
+              </button>
+            )}
           </div>
         </header>
 
         <main className="flex-1 p-gutter-lg max-w-7xl w-full mx-auto">{children}</main>
       </div>
 
-      {/* Logout Session Confirmation Modal */}
+      {/* Google SSO Session & Sign-Out Modal */}
       {logoutModalOpen ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Session Sign Out"
+          aria-label="Google SSO Session"
           className="fixed inset-0 z-50 bg-light-on-surface/50 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div className="bg-light-surface-container-lowest w-full max-w-md rounded-xl border border-light-outline-variant shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-lg bg-light-error-container text-light-on-error-container inline-flex items-center justify-center shrink-0">
-                <i className="fa-solid fa-right-from-bracket" aria-hidden="true" />
+              <span className="w-10 h-10 rounded-lg bg-light-secondary-container text-light-primary inline-flex items-center justify-center shrink-0">
+                <i className="fa-solid fa-shield-halved" aria-hidden="true" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
-                  Sign out of NewsPulse AI?
+                  {user ? 'Google SSO Session Active' : 'Sign in with Google SSO'}
                 </h2>
-                <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Signed in as Elena Vance (Managing Editor · SSO Verified).
+                <p className="font-body text-body-sm text-light-on-surface-variant truncate">
+                  {user
+                    ? `${user.displayName || 'Editorial Member'} (${user.email}) · ${userRole}`
+                    : 'Authenticate via Firebase Google SSO to sync your newsroom workspace.'}
                 </p>
               </div>
             </div>
+
+            {authError ? (
+              <div className="p-3 rounded-lg bg-light-error-container/70 border border-light-error/30 text-light-on-error-container font-body text-body-sm">
+                {authError}
+              </div>
+            ) : null}
+
+            {ssoNotice ? (
+              <div className="p-3 rounded-lg bg-success-container text-on-success-container font-body text-body-sm">
+                {ssoNotice}
+              </div>
+            ) : null}
+
             <p className="font-body text-body-md text-light-on-surface-variant">
-              All unsaved editorial drafts and CMS configurations remain persisted in your workspace.
+              {user
+                ? 'Your editorial settings, CMS menus, and trade ticker overrides automatically sync to your cloud workspace while signed in.'
+                : 'Sign in with your Google account using popup authentication. ID tokens remain in memory only and are never written to browser storage.'}
             </p>
-            <div className="flex items-center justify-end gap-gutter-sm pt-2">
+
+            <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-2">
               <button
                 type="button"
                 onClick={() => setLogoutModalOpen(false)}
                 className="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface"
               >
-                Stay Signed In
+                Close
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setLogoutModalOpen(false);
-                  navigate('statistics');
-                }}
-                className="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md"
-              >
-                Re-Verify SSO Session
-              </button>
+              {user ? (
+                <>
+                  <button
+                    type="button"
+                    disabled={authLoading}
+                    onClick={async () => {
+                      const token = await refreshSsoToken();
+                      if (token) {
+                        setSsoNotice('SSO session token refreshed and verified.');
+                      }
+                    }}
+                    className="px-4 py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md disabled:opacity-50"
+                  >
+                    Re-Verify SSO
+                  </button>
+                  <button
+                    type="button"
+                    disabled={authLoading}
+                    onClick={async () => {
+                      await signOutSSO();
+                      setLogoutModalOpen(false);
+                    }}
+                    className="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md disabled:opacity-50"
+                  >
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  disabled={authLoading}
+                  onClick={async () => {
+                    const ok = await signInWithGoogleSSO();
+                    if (ok) {
+                      setSsoNotice('Signed in with Google SSO.');
+                      window.setTimeout(() => setLogoutModalOpen(false), 700);
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md disabled:opacity-50"
+                >
+                  <i className="fa-brands fa-google text-xs" aria-hidden="true" />
+                  <span>{authLoading ? 'Connecting...' : 'Sign In with Google'}</span>
+                </button>
+              )}
             </div>
           </div>
         </div>

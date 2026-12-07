@@ -4,7 +4,9 @@
  */
 
 import React from 'react';
+import { AuthProvider } from './context/AuthContext';
 import { NewsPulseProvider, useNewsPulse } from './context/NewsPulseContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { DashboardScreen } from './screens/DashboardScreen';
 import { ReportsScreen } from './screens/ReportsScreen';
@@ -61,8 +63,12 @@ const ActiveWorkspace: React.FC = () => {
 
 export default function App() {
   return (
-    <NewsPulseProvider>
-      <ActiveWorkspace />
-    </NewsPulseProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <NewsPulseProvider>
+          <ActiveWorkspace />
+        </NewsPulseProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

@@ -5,6 +5,7 @@ import { NewsPost, ScheduleSlot } from '../types/newspulse';
 import { NewsRoomTabs } from '../components/NewsRoomTabs';
 import { ResilientImage } from '../components/ResilientImage';
 import { AioContentValidatorCard } from '../components/AioContentValidatorCard';
+import { buildPostSlug, ensureSlugFromTitle } from '../utils/slugify';
 
 export const EditRoomView: React.FC = () => {
   const { state, setState, navigate } = useNewsPulse();
@@ -20,10 +21,19 @@ export const EditRoomView: React.FC = () => {
   };
 
   const [autosaveStatus, setAutosaveStatus] = useState('Autosaved 12s ago');
+  const [slugAutoSync, setSlugAutoSync] = useState(true);
   const [aiPrompt, setAiPrompt] = useState('');
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
+
+  const handleHeadlineChange = (nextHeadline: string) => {
+    const patch: Partial<NewsPost> = { headline: nextHeadline };
+    if (slugAutoSync || !activePost.slug.trim()) {
+      patch.slug = buildPostSlug(nextHeadline, activePost.category || activePost.desk);
+    }
+    updateActivePost(patch);
+  };
 
   // Research Gate state
   const [rgSource, setRgSource] = useState('Google News');
@@ -79,7 +89,12 @@ export const EditRoomView: React.FC = () => {
       if (!res.ok) throw new Error(data.error || 'AI generation failed');
 
       if (action === 'headline' && data.text) {
-        updateActivePost({ headline: data.text });
+        updateActivePost({
+          headline: data.text,
+          ...(slugAutoSync || !activePost.slug.trim()
+            ? { slug: buildPostSlug(data.text, activePost.category || activePost.desk) }
+            : {}),
+        });
         setAutosaveStatus(`Headline updated with ${state.activeAIProvider}`);
       } else if (action === 'description' && data.text) {
         updateActivePost({ body: data.text });
@@ -89,9 +104,13 @@ export const EditRoomView: React.FC = () => {
         setAiPrompt('');
         setAutosaveStatus(`Section appended via ${state.activeAIProvider}`);
       } else if (action === 'story') {
+        const nextHeadline = data.headline || activePost.headline;
         updateActivePost({
-          headline: data.headline || activePost.headline,
+          headline: nextHeadline,
           body: data.body || activePost.body,
+          ...(slugAutoSync || !activePost.slug.trim()
+            ? { slug: buildPostSlug(nextHeadline, activePost.category || activePost.desk) }
+            : {}),
         });
         setAutosaveStatus(`Story generated with ${state.activeAIProvider}`);
       } else if (action === 'factcheck') {
@@ -140,6 +159,9 @@ export const EditRoomView: React.FC = () => {
         updateActivePost({
           headline: data.headline,
           body: data.summary,
+          ...(slugAutoSync || !activePost.slug.trim()
+            ? { slug: buildPostSlug(data.headline, activePost.category || activePost.desk) }
+            : {}),
         });
         setAutosaveStatus('Draft updated from Research Gate');
       }
@@ -184,7 +206,12 @@ export const EditRoomView: React.FC = () => {
   };
 
   const handlePublishNews = () => {
-    updateActivePost({ status: 'Live', timestampLabel: 'Just now' });
+    const safeSlug = ensureSlugFromTitle(
+      activePost.slug,
+      activePost.headline,
+      activePost.category || activePost.desk
+    );
+    updateActivePost({ status: 'Live', timestampLabel: 'Just now', slug: safeSlug });
     setAutosaveStatus('Published Live');
   };
 
@@ -358,7 +385,7 @@ export const EditRoomView: React.FC = () => {
               id="headline-input"
               type="text"
               value={activePost.headline}
-              onChange={(e) => updateActivePost({ headline: e.target.value })}
+              onChange={(e) => handleHeadlineChange(e.target.value)}
               className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-headline text-headline-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
             />
           </div>
@@ -816,21 +843,62 @@ export const EditRoomView: React.FC = () => {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm">
-          <label className="md:col-span-6 flex flex-col gap-1">
-            <span className="font-label text-label-md text-light-on-surface-variant">URL Slug</span>
+          <div className="md:col-span-6 flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-2">
+              <label
+                htmlFor="post-slug-input"
+                className="font-label text-label-md text-light-on-surface-variant"
+              >
+                URL Slug
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setSlugAutoSync(true);
+                  updateActivePost({
+                    slug: buildPostSlug(activePost.headline, activePost.category || activePost.desk),
+                  });
+                }}
+                className="inline-flex items-center gap-1 font-label text-[11px] text-light-primary hover:underline"
+              >
+                <i className="fa-solid fa-rotate text-[10px]" aria-hidden="true" />
+                <span>{slugAutoSync ? 'Auto-sync ON' : 'Auto-generate from Title'}</span>
+              </button>
+            </div>
             <input
+              id="post-slug-input"
               type="text"
               value={activePost.slug}
-              onChange={(e) => updateActivePost({ slug: e.target.value })}
+              onChange={(e) => {
+                setSlugAutoSync(false);
+                updateActivePost({ slug: e.target.value });
+              }}
+              onBlur={() => {
+                if (!activePost.slug.trim()) {
+                  setSlugAutoSync(true);
+                  updateActivePost({
+                    slug: buildPostSlug(activePost.headline, activePost.category || activePost.desk),
+                  });
+                }
+              }}
+              placeholder="/category/article-slug"
               className="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
             />
-          </label>
+          </div>
 
           <label className="md:col-span-3 flex flex-col gap-1">
             <span className="font-label text-label-md text-light-on-surface-variant">Category</span>
             <select
               value={activePost.category}
-              onChange={(e) => updateActivePost({ category: e.target.value })}
+              onChange={(e) => {
+                const nextCategory = e.target.value;
+                updateActivePost({
+                  category: nextCategory,
+                  ...(slugAutoSync || !activePost.slug.trim()
+                    ? { slug: buildPostSlug(activePost.headline, nextCategory) }
+                    : {}),
+                });
+              }}
               className="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
             >
               {categoryOptions.map((cat) => (

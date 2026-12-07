@@ -6,13 +6,7 @@ import {
   PortalSyncValidationReport,
   validatePortalSync,
 } from '../services/portalSyncValidator';
-
-function toSlug(raw: string): string {
-  return raw
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || 'item';
-}
+import { buildPageSlug } from '../utils/slugify';
 
 export const WebsiteCmsScreen: React.FC = () => {
   const { state, setState, setPublicPreviewOpen } = useNewsPulse();
@@ -42,7 +36,7 @@ export const WebsiteCmsScreen: React.FC = () => {
     const item: CMSCategory = {
       id: 'cat-' + Date.now(),
       name,
-      slug: '/' + toSlug(name),
+      slug: buildPageSlug(name, 'category'),
       postCount: 0,
     };
     setState((prev) => ({
@@ -96,7 +90,7 @@ export const WebsiteCmsScreen: React.FC = () => {
       id: 'menu-' + Date.now(),
       label,
       placement: 'Header Nav',
-      slug: '/' + toSlug(label),
+      slug: buildPageSlug(label, 'menu'),
     };
     setState((prev) => ({
       ...prev,
@@ -246,20 +240,27 @@ export const WebsiteCmsScreen: React.FC = () => {
             </ul>
           </div>
 
-          <form onSubmit={addCategory} className="flex gap-2 pt-2 border-t border-light-outline-variant/40">
-            <input
-              type="text"
-              value={newCategory}
-              onChange={(e) => setNewCategory(e.target.value)}
-              placeholder="New category name..."
-              className="flex-1 min-w-0 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
-            />
-            <button
-              type="submit"
-              className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0"
-            >
-              Add
-            </button>
+          <form onSubmit={addCategory} className="flex flex-col gap-1.5 pt-2 border-t border-light-outline-variant/40">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={newCategory}
+                onChange={(e) => setNewCategory(e.target.value)}
+                placeholder="New category name..."
+                className="flex-1 min-w-0 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+              />
+              <button
+                type="submit"
+                className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0"
+              >
+                Add
+              </button>
+            </div>
+            {newCategory.trim() ? (
+              <span className="font-mono text-[11px] text-light-on-surface-variant truncate">
+                Auto slug: <strong className="text-light-primary">{buildPageSlug(newCategory, 'category')}</strong>
+              </span>
+            ) : null}
           </form>
         </article>
 
@@ -431,20 +432,27 @@ export const WebsiteCmsScreen: React.FC = () => {
             </ul>
           </div>
 
-          <form onSubmit={addMenu} className="flex gap-2 pt-2 border-t border-light-outline-variant/40">
-            <input
-              type="text"
-              value={newMenu}
-              onChange={(e) => setNewMenu(e.target.value)}
-              placeholder="New menu link..."
-              className="flex-1 min-w-0 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
-            />
-            <button
-              type="submit"
-              className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0"
-            >
-              Add
-            </button>
+          <form onSubmit={addMenu} className="flex flex-col gap-1.5 pt-2 border-t border-light-outline-variant/40">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={newMenu}
+                onChange={(e) => setNewMenu(e.target.value)}
+                placeholder="New menu link..."
+                className="flex-1 min-w-0 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+              />
+              <button
+                type="submit"
+                className="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0"
+              >
+                Add
+              </button>
+            </div>
+            {newMenu.trim() ? (
+              <span className="font-mono text-[11px] text-light-on-surface-variant truncate">
+                Auto slug: <strong className="text-light-primary">{buildPageSlug(newMenu, 'menu')}</strong>
+              </span>
+            ) : null}
           </form>
         </article>
 

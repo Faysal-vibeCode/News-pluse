@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useNewsPulse } from '../context/NewsPulseContext';
+import { useAuth } from '../context/AuthContext';
+import { firebaseSsoConfig } from '../lib/firebase';
 import { AIProviderItem } from '../types/newspulse';
 
 export const AIConfigScreen: React.FC = () => {
   const { state, setState } = useNewsPulse();
+  const { user, userRole, authLoading, authError, signInWithGoogleSSO, signOutSSO } = useAuth();
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
   const [testing, setTesting] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -19,15 +22,35 @@ export const AIConfigScreen: React.FC = () => {
     }));
   };
 
-  const handleTestAll = () => {
+  const handleTestAll = async () => {
     setTesting(true);
     setStatusBanner(null);
-    window.setTimeout(() => {
-      setTesting(false);
+    const start = performance.now();
+    try {
+      const [healthRes, configRes] = await Promise.all([
+        fetch('/api/health'),
+        fetch('/api/config/status'),
+      ]);
+      const elapsed = Math.round(performance.now() - start);
+      if (!healthRes.ok || !configRes.ok) {
+        setStatusBanner('Backend route check returned a non-200 status. Verify server configuration.');
+        return;
+      }
+      const cfg = (await configRes.json()) as {
+        geminiConfigured?: boolean;
+        ssoConfigured?: boolean;
+        routesCount?: number;
+      };
       setStatusBanner(
-        `All ${state.aiProviders.length} configured AI endpoints verified (avg latency 142ms).`
+        `Backend verified in ${elapsed}ms · ${cfg.routesCount || 11} API routes online · Gemini ${
+          cfg.geminiConfigured ? 'Ready' : 'Key Missing in Secrets'
+        } · Google SSO ${cfg.ssoConfigured ? 'Configured' : 'Pending'}`
       );
-    }, 550);
+    } catch {
+      setStatusBanner('Unable to reach backend /api/health endpoint.');
+    } finally {
+      setTesting(false);
+    }
   };
 
   const handleSaveConfig = () => {
@@ -117,6 +140,16 @@ export const AIConfigScreen: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
         {state.aiProviders.map((prov) => {
           const isEditing = editingId === prov.id;
+          const isSsoCard = prov.key.toLowerCase().includes('sso');
+          const resolvedField1 = isSsoCard
+            ? `https://${firebaseSsoConfig.authDomain}`
+            : prov.field1Value;
+          const resolvedField2 = isSsoCard
+            ? user
+              ? `${user.email} (${userRole})`
+              : firebaseSsoConfig.oAuthClientId
+            : prov.field2Value;
+          const resolvedBadge = isSsoCard ? (user ? 'Signed In' : 'Ready') : prov.badgeText;
           return (
             <article
               key={prov.id}
@@ -130,20 +163,22 @@ export const AIConfigScreen: React.FC = () => {
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span
                     className={`px-2.5 py-0.5 rounded-full font-label text-label-sm ${
-                      prov.badgeVariant === 'success'
+                      prov.badgeVariant === 'success' || (isSsoCard && user)
                         ? 'bg-success-container text-on-success-container'
                         : 'bg-light-surface-container text-light-on-surface-variant'
                     }`}
                   >
-                    {prov.badgeText}
+                    {resolvedBadge}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setEditingId(isEditing ? null : prov.id)}
-                    className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary"
-                  >
-                    {isEditing ? 'Done' : 'Edit'}
-                  </button>
+                  {!isSsoCard ? (
+                    <button
+                      type="button"
+                      onClick={() => setEditingId(isEditing ? null : prov.id)}
+                      className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary"
+                    >
+                      {isEditing ? 'Done' : 'Edit'}
+                    </button>
+                  ) : null}
                 </div>
               </header>
 
@@ -163,26 +198,60 @@ export const AIConfigScreen: React.FC = () => {
                 <div className="flex flex-col gap-2">
                   <label className="flex flex-col gap-1">
                     <span className="font-label text-label-md text-light-on-surface-variant">
-                      {prov.field1Label}
+                      {isSsoCard ? 'Google SSO Auth Domain' : prov.field1Label}
                     </span>
                     <input
                       type={isEditing ? 'text' : prov.field1Type || 'text'}
-                      value={prov.field1Value}
+                      value={resolvedField1}
+                      readOnly={isSsoCard}
                       onChange={(e) => updateProvider(prov.id, { field1Value: e.target.value })}
                       className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
                     />
                   </label>
                   <label className="flex flex-col gap-1">
                     <span className="font-label text-label-md text-light-on-surface-variant">
-                      {prov.field2Label}
+                      {isSsoCard ? (user ? 'Active SSO Account' : 'OAuth Client ID') : prov.field2Label}
                     </span>
                     <input
                       type="text"
-                      value={prov.field2Value}
+                      value={resolvedField2}
+                      readOnly={isSsoCard}
                       onChange={(e) => updateProvider(prov.id, { field2Value: e.target.value })}
                       className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
                     />
                   </label>
+                  {isSsoCard ? (
+                    <div className="flex flex-col gap-1.5 pt-1">
+                      {authError ? (
+                        <p className="font-body text-body-sm text-light-error">{authError}</p>
+                      ) : null}
+                      {user ? (
+                        <button
+                          type="button"
+                          disabled={authLoading}
+                          onClick={() => void signOutSSO()}
+                          className="w-full px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary disabled:opacity-50"
+                        >
+                          Sign Out ({user.email})
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={authLoading}
+                          onClick={async () => {
+                            const ok = await signInWithGoogleSSO();
+                            if (ok) {
+                              setStatusBanner('Google SSO login verified and connected.');
+                            }
+                          }}
+                          className="w-full inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm disabled:opacity-50"
+                        >
+                          <i className="fa-brands fa-google text-xs" aria-hidden="true" />
+                          <span>{authLoading ? 'Signing in...' : 'Sign In with Google SSO'}</span>
+                        </button>
+                      )}
+                    </div>
+                  ) : null}
                 </div>
               )}
             </article>
