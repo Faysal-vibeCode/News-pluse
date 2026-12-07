@@ -49,26 +49,6 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-function readFirebaseConfigStatus(): { ssoConfigured: boolean; databaseConfigured: boolean } {
-  try {
-    const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
-    if (!fs.existsSync(configPath)) {
-      return { ssoConfigured: false, databaseConfigured: false };
-    }
-    const raw = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as {
-      authDomain?: string;
-      oAuthClientId?: string;
-      firestoreDatabaseId?: string;
-    };
-    return {
-      ssoConfigured: Boolean(raw.authDomain && raw.oAuthClientId),
-      databaseConfigured: Boolean(raw.firestoreDatabaseId),
-    };
-  } catch {
-    return { ssoConfigured: false, databaseConfigured: false };
-  }
-}
-
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
@@ -520,15 +500,130 @@ app.get('/api/health', (_req, res) => {
 app.get('/api/config/status', (_req, res) => {
   const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
   const appUrl = (process.env.APP_URL || '').trim();
-  const { ssoConfigured, databaseConfigured } = readFirebaseConfigStatus();
+  const rawAllowedDomains = (process.env.SSO_ALLOWED_DOMAINS || '').trim();
+  const ssoAllowedDomains = rawAllowedDomains
+    ? rawAllowedDomains
+        .split(',')
+        .map((d) => d.trim().toLowerCase())
+        .filter(Boolean)
+    : [];
+
+  const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
+  const configIssues: Array<{
+    code: string;
+    severity: 'error' | 'warning';
+    title: string;
+    detail: string;
+    remediation: string;
+  }> = [];
+
+  let ssoConfigured = false;
+  let databaseConfigured = false;
+  let authDomainPresent = false;
+  let oAuthClientIdPresent = false;
+  let projectIdValid = false;
+
+  if (!fs.existsSync(configPath)) {
+    configIssues.push({
+      code: 'FIREBASE_CONFIG_MISSING',
+      severity: 'error',
+      title: 'Firebase configuration file missing',
+      detail: 'firebase-applet-config.json was not found on the server.',
+      remediation: 'Provision Firebase Authentication and Firestore so firebase-applet-config.json is generated.',
+    });
+  } else {
+    try {
+      const raw = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as {
+        projectId?: string;
+        authDomain?: string;
+        oAuthClientId?: string;
+        firestoreDatabaseId?: string;
+      };
+      projectIdValid = Boolean(raw.projectId && raw.projectId !== 'remixed-project-id');
+      authDomainPresent = Boolean(raw.authDomain && raw.authDomain.includes('.'));
+      oAuthClientIdPresent = Boolean(raw.oAuthClientId && raw.oAuthClientId.includes('.apps.googleusercontent.com'));
+      databaseConfigured = Boolean(raw.firestoreDatabaseId);
+      ssoConfigured = projectIdValid && authDomainPresent && oAuthClientIdPresent;
+
+      if (!projectIdValid) {
+        configIssues.push({
+          code: 'INVALID_PROJECT_ID',
+          severity: 'error',
+          title: 'Invalid or placeholder Firebase Project ID',
+          detail: 'The Firebase projectId is missing or still set to a placeholder.',
+          remediation: 'Re-run Firebase provisioning to bind a valid project.',
+        });
+      }
+      if (!authDomainPresent) {
+        configIssues.push({
+          code: 'MISSING_AUTH_DOMAIN',
+          severity: 'error',
+          title: 'Google SSO Auth Domain missing',
+          detail: 'authDomain is empty in firebase-applet-config.json.',
+          remediation: 'Verify Firebase Authentication is enabled and authDomain is populated.',
+        });
+      }
+      if (!oAuthClientIdPresent) {
+        configIssues.push({
+          code: 'MISSING_OAUTH_CLIENT_ID',
+          severity: 'error',
+          title: 'Google OAuth Client ID missing or malformed',
+          detail: 'oAuthClientId is missing or does not end with .apps.googleusercontent.com.',
+          remediation: 'Check Google Sign-In provider configuration in Firebase Authentication.',
+        });
+      }
+      if (!databaseConfigured) {
+        configIssues.push({
+          code: 'MISSING_FIRESTORE_DB_ID',
+          severity: 'warning',
+          title: 'Firestore Database ID not configured',
+          detail: 'User profile and editorial workspace persistence requires a configured Firestore database.',
+          remediation: 'Ensure firestoreDatabaseId is populated in firebase-applet-config.json.',
+        });
+      }
+    } catch {
+      configIssues.push({
+        code: 'FIREBASE_CONFIG_PARSE_ERROR',
+        severity: 'error',
+        title: 'Unable to parse firebase-applet-config.json',
+        detail: 'The Firebase configuration file contains invalid JSON.',
+        remediation: 'Restore valid JSON formatting in firebase-applet-config.json.',
+      });
+    }
+  }
+
+  const appUrlConfigured = Boolean(appUrl && appUrl !== 'MY_APP_URL');
+  if (!appUrlConfigured) {
+    configIssues.push({
+      code: 'APP_URL_UNSET',
+      severity: 'warning',
+      title: 'APP_URL environment variable not set',
+      detail: 'APP_URL is unset or using the example placeholder.',
+      remediation: 'Set APP_URL in your deployment environment so OAuth origins and links resolve accurately.',
+    });
+  }
+
+  const invalidDomains = ssoAllowedDomains.filter((d) => !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d));
+  if (invalidDomains.length > 0) {
+    configIssues.push({
+      code: 'INVALID_SSO_ALLOWED_DOMAIN',
+      severity: 'warning',
+      title: 'Malformed entry in SSO_ALLOWED_DOMAINS',
+      detail: `Invalid domain format detected: ${invalidDomains.join(', ')}`,
+      remediation: 'Use comma-separated domain names like newsroom.org,editorial.io in SSO_ALLOWED_DOMAINS.',
+    });
+  }
 
   res.json({
     ok: true,
     geminiConfigured: Boolean(geminiKey && geminiKey !== 'MY_GEMINI_API_KEY'),
-    appUrlConfigured: Boolean(appUrl && appUrl !== 'MY_APP_URL'),
+    appUrlConfigured,
     ssoConfigured,
     databaseConfigured,
+    ssoAllowedDomains,
+    configIssues,
     routesCount: 12,
+    serverTimestamp: new Date().toISOString(),
   });
 });
 

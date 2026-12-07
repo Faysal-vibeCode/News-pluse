@@ -69,13 +69,83 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-async function testConnection() {
+export type FirestoreConnectionStatus = 'checking' | 'connected' | 'offline' | 'error';
+
+export interface FirestoreConnectionState {
+  status: FirestoreConnectionStatus;
+  error: string | null;
+  checkedAt: string | null;
+}
+
+let connectionState: FirestoreConnectionState = {
+  status: 'checking',
+  error: null,
+  checkedAt: null,
+};
+
+const connectionListeners = new Set<(next: FirestoreConnectionState) => void>();
+
+function notifyConnectionState(next: FirestoreConnectionState) {
+  connectionState = next;
+  connectionListeners.forEach((listener) => listener(next));
+}
+
+export function getFirestoreConnectionState(): FirestoreConnectionState {
+  return connectionState;
+}
+
+export function subscribeFirestoreConnection(
+  listener: (next: FirestoreConnectionState) => void
+): () => void {
+  connectionListeners.add(listener);
+  listener(connectionState);
+  return () => {
+    connectionListeners.delete(listener);
+  };
+}
+
+export async function testConnection(): Promise<FirestoreConnectionState> {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
+    const okState: FirestoreConnectionState = {
+      status: 'connected',
+      error: null,
+      checkedAt: new Date().toISOString(),
+    };
+    notifyConnectionState(okState);
+    return okState;
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes('the client is offline')) {
       console.error('Please check your Firebase configuration.');
+      const offlineState: FirestoreConnectionState = {
+        status: 'offline',
+        error: 'Firestore client is offline. Verify Firebase configuration and network access.',
+        checkedAt: new Date().toISOString(),
+      };
+      notifyConnectionState(offlineState);
+      return offlineState;
     }
+    // Permission-denied on the probe doc proves Firestore server connectivity is healthy
+    if (
+      message.includes('Missing or insufficient permissions') ||
+      message.includes('permission-denied')
+    ) {
+      const reachableState: FirestoreConnectionState = {
+        status: 'connected',
+        error: null,
+        checkedAt: new Date().toISOString(),
+      };
+      notifyConnectionState(reachableState);
+      return reachableState;
+    }
+    const errState: FirestoreConnectionState = {
+      status: 'error',
+      error: message,
+      checkedAt: new Date().toISOString(),
+    };
+    notifyConnectionState(errState);
+    return errState;
   }
 }
 

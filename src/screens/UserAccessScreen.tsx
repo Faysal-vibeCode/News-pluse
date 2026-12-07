@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
 import { useNewsPulse } from '../context/NewsPulseContext';
+import { useAuth } from '../context/AuthContext';
 import { RoleDefaultRule, TeamMember } from '../types/newspulse';
 import { ResilientImage } from '../components/ResilientImage';
+import { GoogleSsoMonitorView } from './GoogleSsoMonitorView';
 
 const ROLES: TeamMember['role'][] = ['Admin', 'Editor', 'Researcher', 'AI Admin'];
+type UserAccessTab = 'team' | 'sso-monitor';
 
 export const UserAccessScreen: React.FC = () => {
   const { state, setState } = useNewsPulse();
+  const { user, configIssues } = useAuth();
+  const [activeTab, setActiveTab] = useState<UserAccessTab>('team');
   const [ssoEnforced, setSsoEnforced] = useState(true);
 
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -86,8 +91,82 @@ export const UserAccessScreen: React.FC = () => {
     }
   };
 
+  const ssoErrorCount = configIssues.filter((i) => i.severity === 'error').length;
+
   return (
     <div className="flex flex-col gap-gutter-md">
+      {/* Dedicated Sub-View Switcher inside User & Access */}
+      <div
+        role="tablist"
+        aria-label="User Access views"
+        className="flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-2 shadow-sm"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'team'}
+            onClick={() => setActiveTab('team')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-label text-label-md transition-colors whitespace-nowrap ${
+              activeTab === 'team'
+                ? 'bg-light-primary text-light-on-primary shadow-sm'
+                : 'bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface border border-light-outline-variant/60'
+            }`}
+          >
+            <i className="fa-solid fa-users-gear" aria-hidden="true" />
+            <span>Team &amp; Permissions</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'sso-monitor'}
+            onClick={() => setActiveTab('sso-monitor')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-md font-label text-label-md transition-colors whitespace-nowrap ${
+              activeTab === 'sso-monitor'
+                ? 'bg-light-primary text-light-on-primary shadow-sm'
+                : 'bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface border border-light-outline-variant/60'
+            }`}
+          >
+            <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+            <span>Google SSO Monitor</span>
+            <span
+              className={`px-2 py-0.5 rounded-full font-label text-label-sm ${
+                ssoErrorCount > 0
+                  ? activeTab === 'sso-monitor'
+                    ? 'bg-light-on-primary/20 text-light-on-primary'
+                    : 'bg-light-error-container text-light-error'
+                  : activeTab === 'sso-monitor'
+                  ? 'bg-light-on-primary/20 text-light-on-primary'
+                  : user
+                  ? 'bg-success-container text-on-success-container'
+                  : 'bg-light-surface-container text-light-on-surface-variant'
+              }`}
+            >
+              {ssoErrorCount > 0
+                ? `${ssoErrorCount} Error${ssoErrorCount > 1 ? 's' : ''}`
+                : user
+                ? 'Live'
+                : 'Idle'}
+            </span>
+          </button>
+        </div>
+
+        <span className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-md bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface-variant">
+          <span
+            className={`w-2 h-2 rounded-full ${
+              ssoErrorCount > 0 ? 'bg-light-error' : user ? 'bg-success' : 'bg-light-outline'
+            }`}
+            aria-hidden="true"
+          />
+          {user ? `SSO: ${user.email}` : 'Google SSO: Not signed in'}
+        </span>
+      </div>
+
+      {activeTab === 'sso-monitor' ? (
+        <GoogleSsoMonitorView />
+      ) : (
+        <>
       {/* Top 3 KPI Bento Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
         <article className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center justify-between">
@@ -109,7 +188,7 @@ export const UserAccessScreen: React.FC = () => {
             <span className="block font-label text-label-md text-light-on-surface-variant">
               SSO Enforcement
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-headline text-display-lg text-light-on-surface">
                 {ssoEnforced ? 'Active' : 'Optional'}
               </span>
@@ -119,6 +198,13 @@ export const UserAccessScreen: React.FC = () => {
                 className="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors whitespace-nowrap shrink-0"
               >
                 Toggle
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('sso-monitor')}
+                className="px-2 py-0.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors whitespace-nowrap shrink-0"
+              >
+                Live Monitor
               </button>
             </div>
           </div>
@@ -524,6 +610,8 @@ export const UserAccessScreen: React.FC = () => {
             </div>
           </form>
         </div>
+      )}
+        </>
       )}
     </div>
   );
