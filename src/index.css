@@ -12,51 +12,51 @@
   --color-warning-container: #FEF3C7;
   --color-on-warning-container: #78350F;
 
-  /* Light Surface & Brand Tokens */
-  --color-light-primary: #00288E;
+  /* Light Surface & Brand Tokens (Crimson Editorial Red Theme) */
+  --color-light-primary: #C8102E;
   --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #1E40AF;
+  --color-light-primary-container: #990F24;
   --color-light-on-primary-container: #FFFFFF;
-  --color-light-secondary: #525C87;
+  --color-light-secondary: #7F2D36;
   --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #E0E6FF;
-  --color-light-on-secondary-container: #1E294D;
-  --color-light-tertiary: #611E00;
+  --color-light-secondary-container: #FEE2E2;
+  --color-light-on-secondary-container: #7F1D1D;
+  --color-light-tertiary: #7C1D1D;
   --color-light-on-tertiary: #FFFFFF;
-  --color-light-tertiary-container: #872D00;
+  --color-light-tertiary-container: #991B1B;
   --color-light-on-tertiary-container: #FFFFFF;
   --color-light-error: #BA1A1A;
   --color-light-on-error: #FFFFFF;
   --color-light-error-container: #FFDAD6;
   --color-light-on-error-container: #93000A;
-  --color-light-background: #FBF8FF;
-  --color-light-on-background: #1A1B22;
-  --color-light-surface: #FBF8FF;
-  --color-light-surface-dim: #DAD9E3;
-  --color-light-surface-bright: #FBF8FF;
+  --color-light-background: #FFFBFB;
+  --color-light-on-background: #1D1718;
+  --color-light-surface: #FFFBFB;
+  --color-light-surface-dim: #E6DADA;
+  --color-light-surface-bright: #FFFBFB;
   --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #F4F2FC;
-  --color-light-surface-container: #EEEDF7;
-  --color-light-surface-container-high: #E8E7F1;
-  --color-light-surface-container-highest: #E3E1EB;
-  --color-light-on-surface: #1A1B22;
-  --color-light-surface-variant: #E1E1F2;
-  --color-light-on-surface-variant: #444653;
-  --color-light-outline: #757684;
-  --color-light-outline-variant: #C4C5D5;
-  --color-light-inverse-surface: #2F3037;
-  --color-light-inverse-on-surface: #F1F0FA;
-  --color-light-inverse-primary: #B8C4FF;
+  --color-light-surface-container-low: #FDF4F4;
+  --color-light-surface-container: #F9E9E9;
+  --color-light-surface-container-high: #F3DFDF;
+  --color-light-surface-container-highest: #ECD6D6;
+  --color-light-on-surface: #1D1718;
+  --color-light-surface-variant: #F5E1E1;
+  --color-light-on-surface-variant: #554345;
+  --color-light-outline: #8A7275;
+  --color-light-outline-variant: #E2C8C8;
+  --color-light-inverse-surface: #33292A;
+  --color-light-inverse-on-surface: #FAF0F0;
+  --color-light-inverse-primary: #FCA5A5;
 
-  /* Dark Surface & Brand Tokens */
-  --color-dark-primary: #B8C4FF;
-  --color-dark-on-primary: #002584;
-  --color-dark-primary-container: #1E40AF;
+  /* Dark Surface & Brand Tokens (Crimson Red Theme) */
+  --color-dark-primary: #FCA5A5;
+  --color-dark-on-primary: #690010;
+  --color-dark-primary-container: #B91C1C;
   --color-dark-on-primary-container: #FFFFFF;
-  --color-dark-secondary: #BBC4F6;
-  --color-dark-on-secondary: #242E56;
-  --color-dark-secondary-container: #3B446E;
-  --color-dark-on-secondary-container: #E0E6FF;
+  --color-dark-secondary: #F8B4B4;
+  --color-dark-on-secondary: #561D24;
+  --color-dark-secondary-container: #6E232C;
+  --color-dark-on-secondary-container: #FEE2E2;
   --color-dark-tertiary: #FFB59A;
   --color-dark-on-tertiary: #5A1B00;
   --color-dark-tertiary-container: #872D00;
@@ -65,24 +65,24 @@
   --color-dark-on-error: #690005;
   --color-dark-error-container: #93000A;
   --color-dark-on-error-container: #FFDAD6;
-  --color-dark-background: #12131A;
-  --color-dark-on-background: #E3E1EB;
-  --color-dark-surface: #12131A;
-  --color-dark-surface-dim: #12131A;
-  --color-dark-surface-bright: #383940;
-  --color-dark-surface-container-lowest: #0D0E14;
-  --color-dark-surface-container-low: #1A1B22;
-  --color-dark-surface-container: #1E1F26;
-  --color-dark-surface-container-high: #282A31;
-  --color-dark-surface-container-highest: #33343C;
-  --color-dark-on-surface: #E3E1EB;
-  --color-dark-surface-variant: #444653;
-  --color-dark-on-surface-variant: #C4C5D5;
-  --color-dark-outline: #8E909F;
-  --color-dark-outline-variant: #444653;
-  --color-dark-inverse-surface: #E3E1EB;
-  --color-dark-inverse-on-surface: #2F3037;
-  --color-dark-inverse-primary: #3755C3;
+  --color-dark-background: #171213;
+  --color-dark-on-background: #ECE0E0;
+  --color-dark-surface: #171213;
+  --color-dark-surface-dim: #171213;
+  --color-dark-surface-bright: #403637;
+  --color-dark-surface-container-lowest: #120D0E;
+  --color-dark-surface-container-low: #20191A;
+  --color-dark-surface-container: #261E1F;
+  --color-dark-surface-container-high: #312729;
+  --color-dark-surface-container-highest: #3C3133;
+  --color-dark-on-surface: #ECE0E0;
+  --color-dark-surface-variant: #554345;
+  --color-dark-on-surface-variant: #D5C2C4;
+  --color-dark-outline: #9F8B8D;
+  --color-dark-outline-variant: #554345;
+  --color-dark-inverse-surface: #ECE0E0;
+  --color-dark-inverse-on-surface: #33292A;
+  --color-dark-inverse-primary: #DC2626;
 
   /* Border Radii */
   --radius-sm: 6px;
@@ -228,4 +228,32 @@
 
 .hover-pause-marquee:hover .animate-headline-marquee {
   animation-play-state: paused;
+}
+
+/* Red hover glow shadow on all backend buttons */
+.editorial-backend button:not(:disabled),
+.editorial-backend [role="button"]:not([aria-disabled="true"]),
+.editorial-backend label[for] {
+  transition:
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.editorial-backend button:not(:disabled):hover,
+.editorial-backend [role="button"]:not([aria-disabled="true"]):hover,
+.editorial-backend label[for]:hover {
+  box-shadow:
+    0 6px 20px -2px rgba(200, 16, 46, 0.42),
+    0 2px 8px -1px rgba(220, 38, 38, 0.28),
+    0 0 0 1px rgba(200, 16, 46, 0.22);
+}
+
+.editorial-backend button:not(:disabled):active,
+.editorial-backend [role="button"]:not([aria-disabled="true"]):active {
+  box-shadow:
+    0 3px 10px -2px rgba(200, 16, 46, 0.45),
+    0 0 0 1px rgba(200, 16, 46, 0.3);
 }

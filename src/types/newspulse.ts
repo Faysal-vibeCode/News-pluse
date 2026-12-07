@@ -13,7 +13,7 @@ export type NavSectionId =
   | 'settings'
   | 'help';
 
-export type NewsRoomTabId = 'edit-room' | 'all-post' | 'research-room';
+export type NewsRoomTabId = 'edit-room' | 'all-post' | 'research-room' | 'trade-news';
 
 export type PostStatus = 'Live' | 'In Review' | 'Scheduled';
 
@@ -206,6 +206,12 @@ export interface SliderTitleItem {
   id: string;
   text: string;
   category?: string;
+  symbol?: string;
+  impact?: 'High' | 'Medium' | 'Low';
+  sourceUrl?: string;
+  publishedAt?: string;
+  pinned?: boolean;
+  isOverride?: boolean;
 }
 
 export interface SliderConfig {
@@ -218,6 +224,7 @@ export interface SliderConfig {
   customTitles: SliderTitleItem[];
   tradeNewsOnly: boolean;
   autoFetchTradeNews: boolean;
+  manualOverrideOnly: boolean;
   tradeRefreshMinutes: number;
   tradeMarkets: TradeMarketCategory[];
   tradeNewsItems: TradeNewsItem[];

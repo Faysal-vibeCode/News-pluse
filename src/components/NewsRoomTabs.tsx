@@ -24,6 +24,7 @@ export const NewsRoomTabs: React.FC<NewsRoomTabsProps> = ({ showSelectAI = false
     { id: 'edit-room', label: 'Edit Room', icon: 'fa-solid fa-feather-pointed' },
     { id: 'all-post', label: 'All Post', icon: 'fa-solid fa-layer-group' },
     { id: 'research-room', label: 'Research Room', icon: 'fa-solid fa-flask' },
+    { id: 'trade-news', label: 'Trade News', icon: 'fa-solid fa-arrow-trend-up' },
   ];
 
   return (

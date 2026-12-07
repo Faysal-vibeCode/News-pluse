@@ -146,6 +146,7 @@ function buildDefaultState(): NewsPulsePersistentState {
       customTitles: [],
       tradeNewsOnly: true,
       autoFetchTradeNews: true,
+      manualOverrideOnly: false,
       tradeRefreshMinutes: 5,
       tradeMarkets: [...TRADE_MARKET_CATEGORIES],
       tradeNewsItems: DEFAULT_TRADE_NEWS_ITEMS,
@@ -164,11 +165,12 @@ function loadState(): NewsPulsePersistentState {
     const mergedSlider: SliderConfig = {
       ...defaults.sliderConfig,
       ...(rawSlider || {}),
-      // Enforce trade-market-only breaking news and filter out any stale non-trade custom titles
+      // Enforce trade-market-only AI feed while allowing admin-added custom news titles
       tradeNewsOnly: true,
       autoIncludeLivePosts: false,
+      manualOverrideOnly: Boolean(rawSlider?.manualOverrideOnly),
       customTitles: Array.isArray(rawSlider?.customTitles)
-        ? rawSlider.customTitles.filter((t) => isTradeMarketHeadline(t.text, t.category))
+        ? rawSlider.customTitles.filter((t) => Boolean(t && typeof t.text === 'string' && t.text.trim()))
         : [],
       tradeMarkets:
         Array.isArray(rawSlider?.tradeMarkets) && rawSlider.tradeMarkets.length > 0
@@ -312,7 +314,7 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   };
 
   useEffect(() => {
-    if (!state.sliderConfig.autoFetchTradeNews) return;
+    if (!state.sliderConfig.autoFetchTradeNews || state.sliderConfig.manualOverrideOnly) return;
     // Automatically run AI Trade News discovery on mount and on the configured interval
     void fetchTradeNews(false);
     const intervalMs = Math.max(1, Number(state.sliderConfig.tradeRefreshMinutes) || 5) * 60 * 1000;
@@ -323,6 +325,7 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     state.sliderConfig.autoFetchTradeNews,
+    state.sliderConfig.manualOverrideOnly,
     state.sliderConfig.tradeRefreshMinutes,
     state.sliderConfig.tradeMarkets.join(','),
   ]);

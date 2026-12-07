@@ -123,12 +123,11 @@ export function validatePortalSync(payload: PortalSyncPayload): PortalSyncValida
         typeof item.headline === 'string' &&
         isTradeMarketHeadline(item.headline, `${item.market} ${item.symbol || ''}`)
     ).length;
-    const customTradeCount = Array.isArray(slider.customTitles)
-      ? slider.customTitles.filter(
-          (t) => t && typeof t.text === 'string' && isTradeMarketHeadline(t.text, t.category)
-        ).length
+    const customCount = Array.isArray(slider.customTitles)
+      ? slider.customTitles.filter((t) => t && typeof t.text === 'string' && t.text.trim().length > 0)
+          .length
       : 0;
-    const activeHeadlineCount = validTradeCount + customTradeCount;
+    const activeHeadlineCount = validTradeCount + customCount;
 
     if (!speedValid || !modeValid) {
       checks.push({
@@ -143,16 +142,24 @@ export function validatePortalSync(payload: PortalSyncPayload): PortalSyncValida
         id: 'slider-empty',
         section: 'Slider',
         status: 'warn',
-        title: 'Trade News Slider Has No Active Headlines',
-        detail: 'Run AI Auto-Fetch in Slider > Trade News or add a Forex / trade market headline.',
+        title: 'Breaking News Slider Has No Active Headlines',
+        detail: 'Run AI Auto-Fetch in Slider > Trade News or add a Custom News headline.',
+      });
+    } else if (slider.manualOverrideOnly && customCount > 0) {
+      checks.push({
+        id: 'slider-ok',
+        section: 'Slider',
+        status: 'pass',
+        title: 'Manual News Override Active on Breaking Ticker',
+        detail: `${customCount} manual override headline(s) broadcasting directly to the ticker (bypassing AI discovery) in ${slider.mode} mode at ${slider.speedSeconds.toFixed(1)}s pace.`,
       });
     } else {
       checks.push({
         id: 'slider-ok',
         section: 'Slider',
         status: 'pass',
-        title: 'Trade-Only Breaking Slider Ready',
-        detail: `${activeHeadlineCount} verified Forex & Trade Market headlines rotating in ${slider.mode} mode at ${slider.speedSeconds.toFixed(1)}s pace.`,
+        title: 'Trade & Custom Breaking Slider Ready',
+        detail: `${validTradeCount} AI/Trade headlines and ${customCount} manual/custom headline(s) rotating in ${slider.mode} mode at ${slider.speedSeconds.toFixed(1)}s pace.`,
       });
     }
   }

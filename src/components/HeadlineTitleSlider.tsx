@@ -26,7 +26,7 @@ export const HeadlineTitleSlider: React.FC<HeadlineTitleSliderProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
 
-  // STRICT RULE: Breaking News slider shows ONLY Forex & Trade Market news — never general/other news
+  // Breaking News slider prioritizes Manual News Override / Custom News titles and optionally bypasses AI Trade News
   const items = useMemo<SliderEntry[]>(() => {
     const list: SliderEntry[] = [];
     const seen = new Set<string>();
@@ -36,6 +36,30 @@ export const HeadlineTitleSlider: React.FC<HeadlineTitleSliderProps> = ({
         : ['Forex', 'Commodities', 'Stocks', 'Crypto', 'Central Banks']
     );
 
+    // 1. Admin-published Manual News Override & Custom News titles (pinned items first)
+    const orderedManual = [...(config.customTitles || [])].sort(
+      (a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))
+    );
+    orderedManual.forEach((item) => {
+      const key = item.text.trim().toLowerCase();
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      const tagParts = [item.symbol?.trim(), item.category?.trim()].filter(Boolean);
+      list.push({
+        id: item.id,
+        text: item.text.trim(),
+        badgeTag: tagParts[0] || 'OVERRIDE',
+        impact: item.impact,
+        sourceUrl: item.sourceUrl && isSafeHttpUrl(item.sourceUrl) ? item.sourceUrl : undefined,
+      });
+    });
+
+    // If Manual Override Only mode is active and manual breaking headlines exist, bypass AI feed completely
+    if (config.manualOverrideOnly && list.length > 0) {
+      return list;
+    }
+
+    // 2. AI-discovered Forex & Trade Market headlines (strictly filtered)
     (config.tradeNewsItems || []).forEach((item) => {
       if (!allowedMarkets.has(item.market)) return;
       const key = item.headline.trim().toLowerCase();
@@ -51,21 +75,8 @@ export const HeadlineTitleSlider: React.FC<HeadlineTitleSliderProps> = ({
       });
     });
 
-    // Any custom title must ALSO strictly pass the Forex / Trade Market filter
-    (config.customTitles || []).forEach((item) => {
-      const key = item.text.trim().toLowerCase();
-      if (!key || seen.has(key)) return;
-      if (!isTradeMarketHeadline(item.text, item.category)) return;
-      seen.add(key);
-      list.push({
-        id: item.id,
-        text: item.text,
-        badgeTag: item.category || 'Markets',
-      });
-    });
-
     return list;
-  }, [config.tradeNewsItems, config.tradeMarkets, config.customTitles]);
+  }, [config.tradeNewsItems, config.tradeMarkets, config.customTitles, config.manualOverrideOnly]);
 
   useEffect(() => {
     if (activeIndex >= items.length && items.length > 0) {

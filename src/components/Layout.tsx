@@ -96,7 +96,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       i18nKey: 'nav.ai_news_room',
       fallback: 'AI & News Room',
       icon: 'fa-solid fa-pen-nib',
-      badge: '3',
+      badge: '4',
       badgeType: 'secondary',
     },
     { id: 'ai-config', i18nKey: 'nav.ai_config', fallback: 'AI Config', icon: 'fa-solid fa-sliders' },
@@ -141,6 +141,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     } else if (activeNewsRoomTab === 'all-post') {
       headerTitle = 'All Post';
       headerSubtitle = 'Manage published, draft, and scheduled news stories across every desk.';
+    } else if (activeNewsRoomTab === 'trade-news') {
+      headerTitle = 'Trade News Dashboard';
+      headerSubtitle =
+        'Manual News Override and live Forex & Trade Market breaking ticker control.';
     } else {
       headerTitle = 'Research Room';
       headerSubtitle = 'Create, verify sources, and schedule news posts for tomorrow.';
@@ -151,7 +155,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-light-surface">
+    <>
+      <div className="editorial-backend min-h-screen flex flex-col lg:flex-row bg-light-surface">
       {/* Persistent Left Navigation Rail */}
       <aside
         id="sidebar"
@@ -365,9 +370,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         <main className="flex-1 p-gutter-lg max-w-7xl w-full mx-auto">{children}</main>
       </div>
 
-      {/* Live Public News Page Preview Modal */}
-      <PublicNewsModal />
-
       {/* Logout Session Confirmation Modal */}
       {logoutModalOpen ? (
         <div
@@ -415,6 +417,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           </div>
         </div>
       ) : null}
-    </div>
+      </div>
+
+      {/* Live Public News Page Preview Modal */}
+      <PublicNewsModal />
+    </>
   );
 };

@@ -1,6 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { useNewsPulse } from '../context/NewsPulseContext';
-import { SliderConfig, TradeMarketCategory, TradeNewsItem } from '../types/newspulse';
+import {
+  SliderConfig,
+  SliderTitleItem,
+  TradeMarketCategory,
+  TradeNewsItem,
+} from '../types/newspulse';
 import { HeadlineTitleSlider } from '../components/HeadlineTitleSlider';
 import {
   isTradeMarketHeadline,
@@ -21,6 +26,7 @@ export const SliderScreen: React.FC = () => {
   const {
     state,
     setState,
+    navigate,
     setPublicPreviewOpen,
     tradeNewsLoading,
     tradeNewsError,
@@ -28,11 +34,17 @@ export const SliderScreen: React.FC = () => {
     fetchTradeNews,
   } = useNewsPulse();
   const sliderConfig = state.sliderConfig;
+  const overrideBypassActive = Boolean(
+    sliderConfig.manualOverrideOnly && (sliderConfig.customTitles || []).length > 0
+  );
 
   const [newHeadline, setNewHeadline] = useState('');
   const [newMarket, setNewMarket] = useState<TradeMarketCategory>('Forex');
   const [newSymbol, setNewSymbol] = useState('EUR/USD');
   const [newImpact, setNewImpact] = useState<'High' | 'Medium' | 'Low'>('High');
+  const [customNewsText, setCustomNewsText] = useState('');
+  const [customNewsTag, setCustomNewsTag] = useState('Custom');
+  const [customNewsError, setCustomNewsError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [titleError, setTitleError] = useState<string | null>(null);
 
@@ -140,6 +152,55 @@ export const SliderScreen: React.FC = () => {
     updateSlider({ tradeNewsItems: copy });
   };
 
+  const handleAddCustomNews = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = customNewsText.trim();
+    if (!trimmed) {
+      setCustomNewsError('Enter a custom news headline before adding.');
+      return;
+    }
+    if (trimmed.length > 180) {
+      setCustomNewsError('Keep custom news headlines under 180 characters.');
+      return;
+    }
+    if (
+      (sliderConfig.customTitles || []).some(
+        (t) => t.text.trim().toLowerCase() === trimmed.toLowerCase()
+      )
+    ) {
+      setCustomNewsError('This custom news headline is already added.');
+      return;
+    }
+    setCustomNewsError(null);
+    const item: SliderTitleItem = {
+      id: `custom-${Date.now()}`,
+      text: trimmed,
+      category: customNewsTag.trim() || 'Custom',
+    };
+    updateSlider(
+      { customTitles: [item, ...(sliderConfig.customTitles || [])] },
+      'Custom news added to Breaking Slider'
+    );
+    setCustomNewsText('');
+  };
+
+  const handleRemoveCustomNews = (id: string) => {
+    updateSlider(
+      { customTitles: (sliderConfig.customTitles || []).filter((t) => t.id !== id) },
+      'Custom news removed'
+    );
+  };
+
+  const handleMoveCustomNews = (index: number, direction: -1 | 1) => {
+    const list = sliderConfig.customTitles || [];
+    const target = index + direction;
+    if (target < 0 || target >= list.length) return;
+    const copy = [...list];
+    const [moved] = copy.splice(index, 1);
+    copy.splice(target, 0, moved);
+    updateSlider({ customTitles: copy });
+  };
+
   const speedDescriptor =
     sliderConfig.speedSeconds <= 2.5
       ? 'Very Fast'
@@ -169,7 +230,7 @@ export const SliderScreen: React.FC = () => {
                 {sliderConfig.enabled ? 'Running' : 'Paused'}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-red-50 text-[#D00000] border border-red-200 font-label text-label-sm">
-                Forex &amp; Trade Markets Only
+                Forex, Trade Markets &amp; Custom News
               </span>
               {savedNotice ? (
                 <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
@@ -178,19 +239,52 @@ export const SliderScreen: React.FC = () => {
               ) : null}
             </div>
             <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
-              Breaking News header slider exclusively displays AI-discovered Forex and Trade Market headlines — no general or non-trade news appears here.
+              Breaking News header slider shows AI-discovered Forex &amp; Trade Market headlines along with any Custom News you add below.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setPublicPreviewOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors whitespace-nowrap"
-          >
-            <i className="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true" />
-            <span>Preview on News Site</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => navigate('ai-news-room', 'trade-news')}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant/80 text-light-on-surface font-label text-label-md transition-colors whitespace-nowrap"
+            >
+              <i className="fa-solid fa-tower-broadcast text-xs text-light-primary" aria-hidden="true" />
+              <span>Manual News Override</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPublicPreviewOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors whitespace-nowrap"
+            >
+              <i className="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true" />
+              <span>Preview on News Site</span>
+            </button>
+          </div>
         </div>
+
+        {overrideBypassActive ? (
+          <div className="p-3 rounded-lg bg-light-error-container/70 border border-light-error/30 text-light-on-error-container flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 font-body text-body-sm">
+              <i className="fa-solid fa-bolt shrink-0" aria-hidden="true" />
+              <span>
+                <strong>Manual News Override Active:</strong> Automatic AI trade discovery is currently bypassed and only manual headlines are airing on the ticker.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                updateSlider(
+                  { manualOverrideOnly: false, autoFetchTradeNews: true },
+                  'AI trade discovery resumed'
+                )
+              }
+              className="px-3 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap"
+            >
+              Resume AI Discovery
+            </button>
+          </div>
+        ) : null}
 
         {/* Simulated Public Header + Menus Below */}
         <div className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-xs">
@@ -507,6 +601,119 @@ export const SliderScreen: React.FC = () => {
             );
           })}
         </div>
+      </section>
+
+      {/* Custom News Section (Admin Manual Breaking Headlines) */}
+      <section className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/40 pb-3">
+          <div className="flex items-start gap-3">
+            <span className="w-9 h-9 rounded-lg bg-light-secondary-container text-light-primary inline-flex items-center justify-center shrink-0">
+              <i className="fa-solid fa-bullhorn text-sm" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h2 className="font-headline text-headline-md text-light-on-surface">
+                  Custom News
+                </h2>
+                <span className="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">
+                  {(sliderConfig.customTitles || []).length} Custom
+                </span>
+              </div>
+              <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+                Add any custom breaking news, announcement, or editorial alert directly to the header slider alongside AI Trade News.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <form
+          onSubmit={handleAddCustomNews}
+          className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start"
+        >
+          <input
+            type="text"
+            maxLength={185}
+            value={customNewsText}
+            onChange={(e) => {
+              setCustomNewsText(e.target.value);
+              if (customNewsError) setCustomNewsError(null);
+            }}
+            placeholder="Write any custom breaking news headline for the header slider..."
+            className="md:col-span-7 px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary"
+          />
+          <input
+            type="text"
+            maxLength={22}
+            value={customNewsTag}
+            onChange={(e) => setCustomNewsTag(e.target.value)}
+            placeholder="Badge / Tag (e.g. Custom, Alert)"
+            className="md:col-span-3 px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 font-body text-body-sm text-light-on-surface focus:outline-none focus:border-light-primary"
+          />
+          <button
+            type="submit"
+            className="md:col-span-2 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md transition-colors whitespace-nowrap"
+          >
+            <i className="fa-solid fa-plus text-xs" aria-hidden="true" />
+            <span>Add Custom</span>
+          </button>
+          {customNewsError ? (
+            <p className="md:col-span-12 font-body text-body-sm text-light-error">
+              {customNewsError}
+            </p>
+          ) : null}
+        </form>
+
+        {(sliderConfig.customTitles || []).length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {(sliderConfig.customTitles || []).map((item, idx) => (
+              <div
+                key={item.id}
+                className="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/60 flex items-start justify-between gap-2.5"
+              >
+                <div className="min-w-0 flex-1 flex flex-col gap-1">
+                  <span className="self-start px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-[10px]">
+                    {item.category || 'Custom'}
+                  </span>
+                  <p className="font-body text-body-sm font-semibold text-light-on-surface leading-snug">
+                    {item.text}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleMoveCustomNews(idx, -1)}
+                    disabled={idx === 0}
+                    aria-label="Move custom news up"
+                    className="w-6 h-6 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:text-light-on-surface disabled:opacity-35 inline-flex items-center justify-center"
+                  >
+                    <i className="fa-solid fa-arrow-up text-[9px]" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleMoveCustomNews(idx, 1)}
+                    disabled={idx === (sliderConfig.customTitles || []).length - 1}
+                    aria-label="Move custom news down"
+                    className="w-6 h-6 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:text-light-on-surface disabled:opacity-35 inline-flex items-center justify-center"
+                  >
+                    <i className="fa-solid fa-arrow-down text-[9px]" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveCustomNews(item.id)}
+                    aria-label="Delete custom news"
+                    className="w-6 h-6 rounded bg-light-error-container/50 text-light-error hover:bg-light-error-container inline-flex items-center justify-center"
+                  >
+                    <i className="fa-solid fa-trash text-[9px]" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            No custom news added yet. Add a headline above to show it in the Breaking News slider along with AI Trade News.
+          </p>
+        )}
       </section>
 
       {/* Slider Time Speed & Playback Controls */}
