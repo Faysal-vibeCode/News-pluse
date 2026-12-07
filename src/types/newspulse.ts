@@ -72,11 +72,15 @@ export interface AIProviderItem {
   badgeVariant: 'success' | 'neutral';
   field1Label: string;
   field1Value: string;
-  field1Type?: 'text' | 'password' | 'url';
+  field1Type?: 'text' | 'server-secret' | 'url';
   field2Label: string;
   field2Value: string;
   isJsonConfig?: boolean;
-  jsonValue?: string;
+  parameters?: {
+    temperature?: number;
+    max_tokens?: number;
+    citation_strict?: boolean;
+  };
 }
 
 export interface SocialPageConfig {
@@ -84,9 +88,7 @@ export interface SocialPageConfig {
   title: string;
   icon: string;
   iconColorClass: string;
-  status: 'API Active' | 'Setup Pending';
   pageUrl: string;
-  apiKey: string;
 }
 
 export interface PixelTagItem {

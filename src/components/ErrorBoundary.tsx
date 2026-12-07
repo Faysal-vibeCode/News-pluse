@@ -6,34 +6,16 @@ interface ErrorBoundaryProps {
 
 interface ErrorBoundaryState {
   hasError: boolean;
-  message: string;
 }
 
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
-    this.state = { hasError: false, message: '' };
+    this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    let displayMessage = 'An unexpected workspace error occurred. Please reload to continue.';
-    try {
-      const parsed = JSON.parse(error.message) as { error?: string };
-      if (parsed?.error) {
-        displayMessage = parsed.error.includes('permission')
-          ? 'You do not have permission for this database action. Sign in with an authorized Google SSO account.'
-          : parsed.error;
-      }
-    } catch {
-      if (error.message && error.message.length < 180) {
-        displayMessage = error.message;
-      }
-    }
-    return { hasError: true, message: displayMessage };
-  }
-
-  componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    console.error('Workspace ErrorBoundary caught an error:', error, info.componentStack);
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
   }
 
   render() {
@@ -55,12 +37,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               </div>
             </div>
             <p className="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low p-3 rounded-lg border border-light-outline-variant/60">
-              {this.state.message}
+              An unexpected workspace error occurred. Please reload to continue.
             </p>
             <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
-                onClick={() => this.setState({ hasError: false, message: '' })}
+                onClick={() => this.setState({ hasError: false })}
                 className="px-4 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface"
               >
                 Try Again

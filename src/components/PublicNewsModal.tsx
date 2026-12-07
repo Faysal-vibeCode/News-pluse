@@ -3,7 +3,7 @@ import { extractFaClass, useNewsPulse } from '../context/NewsPulseContext';
 import { NewsPost } from '../types/newspulse';
 import { ResilientImage } from './ResilientImage';
 import { HeadlineTitleSlider } from './HeadlineTitleSlider';
-import { isSafeHttpUrl } from '../services/portalSyncValidator';
+import { normalizeHttpUrl, normalizePngDataUrl } from '../utils/renderUrls';
 
 function getCategoryShortCode(label: string): string {
   const words = label
@@ -25,6 +25,7 @@ export const PublicNewsModal: React.FC = () => {
     applyLanguage,
     t,
   } = useNewsPulse();
+  const logoSrc = normalizePngDataUrl(state.footerLogoDataUrl);
 
   const [selectedLegalKey, setSelectedLegalKey] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -185,9 +186,9 @@ export const PublicNewsModal: React.FC = () => {
             onClick={() => resetToHome('All')}
             className="flex items-center gap-2.5 text-left shrink-0"
           >
-            {state.footerLogoDataUrl ? (
+            {logoSrc ? (
               <img
-                src={state.footerLogoDataUrl}
+                src={logoSrc}
                 alt={portalName}
                 className="h-7 max-w-[140px] object-contain"
               />
@@ -717,9 +718,9 @@ export const PublicNewsModal: React.FC = () => {
         <footer className="bg-[#111111] border-t-2 border-[#CC0000] px-6 md:px-10 pt-10 pb-6 text-gray-300">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="flex flex-col gap-2">
-              {state.footerLogoDataUrl ? (
+              {logoSrc ? (
                 <img
-                  src={state.footerLogoDataUrl}
+                  src={logoSrc}
                   alt={portalName}
                   className="h-7 max-w-[140px] object-contain object-left mb-1"
                 />
@@ -876,7 +877,7 @@ export const PublicNewsModal: React.FC = () => {
               {state.footerSocials.length > 0 && (
                 <div className="flex flex-wrap items-center lg:justify-end gap-2.5">
                   {state.footerSocials.map((soc) => {
-                    const safeHref = isSafeHttpUrl(soc.url) ? soc.url.trim() : undefined;
+                    const safeHref = normalizeHttpUrl(soc.url);
                     return safeHref ? (
                       <a
                         key={soc.id}

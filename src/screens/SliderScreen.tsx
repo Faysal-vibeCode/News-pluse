@@ -7,6 +7,7 @@ import {
   TradeNewsItem,
 } from '../types/newspulse';
 import { HeadlineTitleSlider } from '../components/HeadlineTitleSlider';
+import { TradeNewsSourceLinks } from '../components/TradeNewsSourceLinks';
 import {
   isTradeMarketHeadline,
   TRADE_MARKET_CATEGORIES,
@@ -446,22 +447,7 @@ export const SliderScreen: React.FC = () => {
         ) : null}
 
         {/* Grounded Web Sources when AI returns live citations */}
-        {tradeNewsSources.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 text-xs text-light-on-surface-variant">
-            <span className="font-label text-label-sm">Live AI Sources:</span>
-            {tradeNewsSources.map((src) => (
-              <a
-                key={src.url}
-                href={src.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 hover:border-light-primary text-light-primary truncate max-w-[200px]"
-              >
-                {src.title}
-              </a>
-            ))}
-          </div>
-        ) : null}
+        <TradeNewsSourceLinks sources={tradeNewsSources} />
 
         {/* Manual Trade Headline Entry (Strictly Trade Market Filtered) */}
         <form

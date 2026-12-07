@@ -6,8 +6,10 @@ import {
   LocaleMetaEntry,
   NewsPost,
   SliderConfig,
+  TradeNewsItem,
 } from '../types/newspulse';
 import { isTradeMarketHeadline } from './tradeNewsFilter';
+import { normalizeHttpUrl, normalizePngDataUrl } from '../utils/renderUrls';
 
 export type SyncCheckStatus = 'pass' | 'warn' | 'fail';
 
@@ -34,30 +36,27 @@ export interface PortalSyncPayload {
   footerTagline?: string;
   footerLogoDataUrl?: string | null;
   globalLanguage?: string;
-  sliderConfig?: SliderConfig;
-  cmsCategories?: CMSCategory[];
-  cmsMenus?: CMSMenuItem[];
-  posts?: NewsPost[];
-  footerSocials?: FooterSocialLink[];
-  legalPages?: LegalPageItem[];
-  locales?: LocaleMetaEntry[];
+  sliderConfig?: Pick<SliderConfig, 'speedSeconds'> & {
+    mode: string;
+    manualOverrideOnly?: boolean;
+    tradeNewsItems?: (Pick<TradeNewsItem, 'headline' | 'symbol'> & { market: string })[];
+    customTitles?: Pick<SliderConfig['customTitles'][number], 'text'>[];
+  };
+  cmsCategories?: Pick<CMSCategory, 'slug'>[];
+  cmsMenus?: (Pick<CMSMenuItem, 'slug'> & Partial<Pick<CMSMenuItem, 'placement'>>)[];
+  posts?: Pick<NewsPost, 'status' | 'headline' | 'body' | 'slug'>[];
+  footerSocials?: Pick<FooterSocialLink, 'url' | 'platform'>[];
+  legalPages?: Pick<LegalPageItem, 'title' | 'content' | 'slug'>[];
+  locales?: Pick<LocaleMetaEntry, 'code' | 'name' | 'dir'>[];
 }
 
 export function isSafeHttpUrl(url: string): boolean {
-  if (typeof url !== 'string') return false;
-  const trimmed = url.trim();
-  if (!trimmed) return false;
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
+  return normalizeHttpUrl(url) !== undefined;
 }
 
-export function isSafePngDataUrl(dataUrl: string | null | undefined): boolean {
+function isSafePngDataUrl(dataUrl: string | null | undefined): boolean {
   if (!dataUrl) return true;
-  return /^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(dataUrl);
+  return normalizePngDataUrl(dataUrl) !== undefined;
 }
 
 export function isValidSlug(slug: string): boolean {

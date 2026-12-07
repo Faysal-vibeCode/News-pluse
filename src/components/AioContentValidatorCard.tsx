@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { fetchGemini } from '../lib/geminiApi';
 import {
   AioValidationReport,
   autoCleanAiPatterns,
@@ -93,7 +94,7 @@ export const AioContentValidatorCard: React.FC<AioContentValidatorCardProps> = (
     setErrorMsg(null);
     setNotice(null);
     try {
-      const res = await fetch('/api/ai/humanize-aio', {
+      const res = await fetchGemini('/api/ai/humanize-aio', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

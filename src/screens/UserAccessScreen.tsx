@@ -12,7 +12,6 @@ export const UserAccessScreen: React.FC = () => {
   const { state, setState } = useNewsPulse();
   const { user, configIssues } = useAuth();
   const [activeTab, setActiveTab] = useState<UserAccessTab>('team');
-  const [ssoEnforced, setSsoEnforced] = useState(true);
 
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteName, setInviteName] = useState('');
@@ -190,15 +189,8 @@ export const UserAccessScreen: React.FC = () => {
             </span>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-headline text-display-lg text-light-on-surface">
-                {ssoEnforced ? 'Active' : 'Optional'}
+                Required
               </span>
-              <button
-                type="button"
-                onClick={() => setSsoEnforced((v) => !v)}
-                className="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors whitespace-nowrap shrink-0"
-              >
-                Toggle
-              </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('sso-monitor')}
@@ -209,11 +201,7 @@ export const UserAccessScreen: React.FC = () => {
             </div>
           </div>
           <span
-            className={`w-10 h-10 rounded-md inline-flex items-center justify-center shrink-0 ${
-              ssoEnforced
-                ? 'bg-success-container text-on-success-container'
-                : 'bg-warning-container text-on-warning-container'
-            }`}
+            className="w-10 h-10 rounded-md inline-flex items-center justify-center shrink-0 bg-success-container text-on-success-container"
           >
             <i className="fa-solid fa-user-shield" aria-hidden="true" />
           </span>

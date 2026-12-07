@@ -1,45 +1,41 @@
 import React, { useState } from 'react';
+import { PublicConfigUrlInput } from '../components/PublicConfigUrlInput';
 import { useNewsPulse } from '../context/NewsPulseContext';
 import { SocialPageConfig } from '../types/newspulse';
+import { normalizePublicConfigUrl, PUBLIC_CONFIG_URL_ERROR } from '../utils/publicConfigUrl';
 
 export const SocialShareScreen: React.FC = () => {
   const { state, setState } = useNewsPulse();
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
-  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newUrl, setNewUrl] = useState('');
-  const [newKey, setNewKey] = useState('');
-
-  const updatePage = (id: string, patch: Partial<SocialPageConfig>) => {
+  const [urlInvalid, setUrlInvalid] = useState(false);
+  const updatePageUrl = (id: string, pageUrl: string) => {
     setState((prev) => ({
       ...prev,
-      socialPages: prev.socialPages.map((p) => {
-        if (p.id !== id) return p;
-        const merged = { ...p, ...patch };
-        merged.status =
-          merged.pageUrl.trim() && merged.apiKey.trim() ? 'API Active' : 'Setup Pending';
-        return merged;
-      }),
+      socialPages: prev.socialPages.map((page) => page.id === id ? { ...page, pageUrl } : page),
     }));
   };
 
   const handleAddSocialPage = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim()) return;
+    const pageUrl = normalizePublicConfigUrl(newUrl);
+    if (pageUrl === null) {
+      setUrlInvalid(true);
+      return;
+    }
     const item: SocialPageConfig = {
       id: `social-${Date.now()}`,
       title: newTitle.trim(),
       icon: 'fa-solid fa-share-nodes',
       iconColorClass: 'text-light-primary',
-      status: newUrl.trim() && newKey.trim() ? 'API Active' : 'Setup Pending',
-      pageUrl: newUrl.trim(),
-      apiKey: newKey.trim(),
+      pageUrl,
     };
     setState((prev) => ({ ...prev, socialPages: [...prev.socialPages, item] }));
     setNewTitle('');
     setNewUrl('');
-    setNewKey('');
     setAddModalOpen(false);
     setSavedNotice(`Added "${item.title}" to Social Share Config.`);
   };
@@ -50,10 +46,10 @@ export const SocialShareScreen: React.FC = () => {
       <article className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
         <div className="flex flex-col gap-1">
           <h2 className="font-headline text-headline-md text-light-on-surface">
-            Connected Social Pages
+            Social Pages
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Add each channel&apos;s Page URL and API key for one-click story distribution.
+            Save public profile URLs for your distribution channels.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-sm">
@@ -92,68 +88,35 @@ export const SocialShareScreen: React.FC = () => {
 
       {/* 2x2 Bento Grid of Social Pages */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-        {state.socialPages.map((page) => {
-          const isRevealed = Boolean(revealedIds[page.id]);
-          return (
-            <article
-              key={page.id}
-              className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
-            >
-              <header className="flex items-center justify-between gap-2">
-                <span className="font-title text-title-lg text-light-on-surface">
-                  <i className={`${page.icon} mr-2 ${page.iconColorClass}`} aria-hidden="true" />
-                  {page.title}
+        {state.socialPages.map((page) => (
+          <article
+            key={page.id}
+            className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+          >
+            <header className="flex items-center justify-between gap-2">
+              <span className="font-title text-title-lg text-light-on-surface">
+                <i className={`${page.icon} mr-2 ${page.iconColorClass}`} aria-hidden="true" />
+                {page.title}
+              </span>
+              {!page.pageUrl.trim() && (
+                <span className="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+                  Setup Pending
                 </span>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full font-label text-label-sm ${
-                      page.status === 'API Active'
-                        ? 'bg-success-container text-on-success-container'
-                        : 'bg-light-surface-container text-light-on-surface-variant'
-                    }`}
-                  >
-                    {page.status}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setRevealedIds((prev) => ({ ...prev, [page.id]: !prev[page.id] }))
-                    }
-                    className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface"
-                  >
-                    {isRevealed ? 'Lock' : 'Edit'}
-                  </button>
-                </div>
-              </header>
+              )}
+            </header>
 
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-md text-light-on-surface-variant">
-                  Page URL
-                </span>
-                <input
-                  type="url"
-                  value={page.pageUrl}
-                  onChange={(e) => updatePage(page.id, { pageUrl: e.target.value })}
-                  placeholder="https://instagram.com/newspulse.ai"
-                  className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-md text-light-on-surface-variant">
-                  API Key
-                </span>
-                <input
-                  type={isRevealed ? 'text' : 'password'}
-                  value={page.apiKey}
-                  onChange={(e) => updatePage(page.id, { apiKey: e.target.value })}
-                  placeholder="Paste API token"
-                  className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
-                />
-              </label>
-            </article>
-          );
-        })}
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-md text-light-on-surface-variant">
+                Page URL
+              </span>
+              <PublicConfigUrlInput
+                value={page.pageUrl}
+                onCommit={(url) => updatePageUrl(page.id, url)}
+                placeholder="https://instagram.com/newspulse.ai"
+              />
+            </label>
+          </article>
+        ))}
       </div>
 
       {/* Add Social Page Modal */}
@@ -187,20 +150,16 @@ export const SocialShareScreen: React.FC = () => {
               <input
                 type="url"
                 value={newUrl}
-                onChange={(e) => setNewUrl(e.target.value)}
+                aria-invalid={urlInvalid || undefined}
+                aria-describedby={urlInvalid ? 'new-social-page-url-error' : undefined}
+                onChange={(e) => {
+                  setNewUrl(e.target.value);
+                  setUrlInvalid(false);
+                }}
                 placeholder="https://bsky.app/profile/newspulse.ai"
                 className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm"
               />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-md text-light-on-surface">API Key</span>
-              <input
-                type="text"
-                value={newKey}
-                onChange={(e) => setNewKey(e.target.value)}
-                placeholder="Paste API key or token"
-                className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm"
-              />
+              {urlInvalid && <span id="new-social-page-url-error" role="alert" className="font-body text-body-sm text-light-error">{PUBLIC_CONFIG_URL_ERROR}</span>}
             </label>
             <div className="flex justify-end gap-2 pt-2">
               <button

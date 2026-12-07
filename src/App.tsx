@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
-import { AuthProvider } from './context/AuthContext';
+import React, { lazy, Suspense } from 'react';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { NewsPulseProvider, useNewsPulse } from './context/NewsPulseContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
@@ -12,18 +12,20 @@ import { DashboardScreen } from './screens/DashboardScreen';
 import { ReportsScreen } from './screens/ReportsScreen';
 import { AnalyzeReportScreen } from './screens/AnalyzeReportScreen';
 import { NewsRoomScreen } from './screens/NewsRoomScreen';
-import { AIConfigScreen } from './screens/AIConfigScreen';
 import { SocialShareScreen } from './screens/SocialShareScreen';
 import { SeoAiScreen } from './screens/SeoAiScreen';
 import { AdsScreen } from './screens/AdsScreen';
 import { WebsiteCmsScreen } from './screens/WebsiteCmsScreen';
 import { SliderScreen } from './screens/SliderScreen';
-import { UserAccessScreen } from './screens/UserAccessScreen';
-import { SettingsScreen } from './screens/SettingsScreen';
 import { HelpScreen } from './screens/HelpScreen';
+
+const AIConfigScreen = lazy(async () => ({ default: (await import('./screens/AIConfigScreen')).AIConfigScreen }));
+const UserAccessScreen = lazy(async () => ({ default: (await import('./screens/UserAccessScreen')).UserAccessScreen }));
+const SettingsScreen = lazy(async () => ({ default: (await import('./screens/SettingsScreen')).SettingsScreen }));
 
 const ActiveWorkspace: React.FC = () => {
   const { activeSection } = useNewsPulse();
+  const { user, userRole } = useAuth();
 
   const renderScreen = () => {
     switch (activeSection) {
@@ -48,7 +50,7 @@ const ActiveWorkspace: React.FC = () => {
       case 'slider':
         return <SliderScreen />;
       case 'user-access':
-        return <UserAccessScreen />;
+        return user && userRole === 'Admin' ? <UserAccessScreen /> : <p role="status">Page not found.</p>;
       case 'settings':
         return <SettingsScreen />;
       case 'help':
@@ -58,7 +60,7 @@ const ActiveWorkspace: React.FC = () => {
     }
   };
 
-  return <Layout>{renderScreen()}</Layout>;
+  return <Layout><Suspense fallback={<p role="status">Loading workspace…</p>}>{renderScreen()}</Suspense></Layout>;
 };
 
 export default function App() {

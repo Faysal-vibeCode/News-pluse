@@ -6,6 +6,7 @@ import { NewsRoomTabs } from '../components/NewsRoomTabs';
 import { ResilientImage } from '../components/ResilientImage';
 import { AioContentValidatorCard } from '../components/AioContentValidatorCard';
 import { buildPostSlug, ensureSlugFromTitle } from '../utils/slugify';
+import { fetchGemini } from '../lib/geminiApi';
 
 export const EditRoomView: React.FC = () => {
   const { state, setState, navigate } = useNewsPulse();
@@ -72,7 +73,7 @@ export const EditRoomView: React.FC = () => {
     setBusyAction(action);
     setAiError(null);
     try {
-      const res = await fetch('/api/ai/edit', {
+      const res = await fetchGemini('/api/ai/edit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -131,7 +132,7 @@ export const EditRoomView: React.FC = () => {
     setBusyAction(pushToComposer ? 'rg-create' : 'rg-verify');
     setAiError(null);
     try {
-      const res = await fetch('/api/ai/research', {
+      const res = await fetchGemini('/api/ai/research', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -176,7 +177,7 @@ export const EditRoomView: React.FC = () => {
     setBusyAction('auto-meta');
     setAiError(null);
     try {
-      const res = await fetch('/api/ai/meta', {
+      const res = await fetchGemini('/api/ai/meta', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

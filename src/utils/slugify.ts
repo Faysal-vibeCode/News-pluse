@@ -2,7 +2,7 @@
  * Shared title-to-slug utilities for articles, CMS categories/menus, and legal pages.
  */
 
-export function slugifyTitle(raw: string, fallback = 'untitled', maxLength = 64): string {
+function slugifyTitle(raw: string, fallback = 'untitled', maxLength = 64): string {
   const normalized = raw
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')

@@ -3,6 +3,7 @@ import { extractFaClass, useNewsPulse } from '../context/NewsPulseContext';
 import { FooterSocialLink, LegalPageItem, LocaleMetaEntry } from '../types/newspulse';
 import { isSafeHttpUrl, isValidSlug } from '../services/portalSyncValidator';
 import { buildPageSlug, ensureSlugFromTitle } from '../utils/slugify';
+import { normalizePngDataUrl } from '../utils/renderUrls';
 
 const DEFAULT_LOCALE_JSON = JSON.stringify(
   {
@@ -15,6 +16,7 @@ const DEFAULT_LOCALE_JSON = JSON.stringify(
 
 export const SettingsScreen: React.FC = () => {
   const { state, setState, t, applyLanguage } = useNewsPulse();
+  const logoSrc = normalizePngDataUrl(state.footerLogoDataUrl);
 
   // Logo upload feedback
   const logoInputRef = useRef<HTMLInputElement | null>(null);
@@ -122,17 +124,25 @@ export const SettingsScreen: React.FC = () => {
       }));
       return;
     }
-    setLogoStatusError(false);
     const reader = new FileReader();
+    const showInvalidLogo = () => {
+      if (logoInputRef.current) logoInputRef.current.value = '';
+      setLogoStatusError(true);
+      setState((prev) => ({ ...prev, footerLogoFilename: 'Choose a valid PNG up to 1 MB' }));
+    };
+    reader.onerror = showInvalidLogo;
     reader.onload = (ev) => {
-      const dataUrl = typeof ev.target?.result === 'string' ? ev.target.result : null;
-      if (dataUrl) {
-        setState((prev) => ({
-          ...prev,
-          footerLogoDataUrl: dataUrl,
-          footerLogoFilename: file.name,
-        }));
+      const dataUrl = normalizePngDataUrl(ev.target?.result);
+      if (!dataUrl) {
+        showInvalidLogo();
+        return;
       }
+      setLogoStatusError(false);
+      setState((prev) => ({
+        ...prev,
+        footerLogoDataUrl: dataUrl,
+        footerLogoFilename: file.name,
+      }));
     };
     reader.readAsDataURL(file);
   };
@@ -293,9 +303,9 @@ export const SettingsScreen: React.FC = () => {
           </span>
           <div className="flex flex-wrap items-center gap-gutter-md p-3 rounded-lg bg-light-surface-container-low border border-dashed border-light-outline-variant">
             <div className="w-16 h-12 rounded bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center overflow-hidden shrink-0">
-              {state.footerLogoDataUrl ? (
+              {logoSrc ? (
                 <img
-                  src={state.footerLogoDataUrl}
+                  src={logoSrc}
                   alt="Footer logo preview"
                   className="w-full h-full object-contain p-1"
                 />

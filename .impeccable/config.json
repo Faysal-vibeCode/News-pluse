@@ -1,0 +1,28 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "design/NewsPulse_AI___AI_Config.html",
+          "design/NewsPulse_AI___Dashboard.html",
+          "design/NewsPulse_AI___Social_Share_Config.html"
+        ],
+        "createdAt": "2026-12-07T16:18:46.707Z",
+        "reason": "Codex: Reference HTML fixtures declared in design/prompt.txt use explicit Tailwind headline tokens that the static detector reported as 16px. The Phase 1 diff only removes prefilled sample credentials."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "design/NewsPulse_AI___Dashboard.html"
+        ],
+        "createdAt": "2026-12-07T16:18:46.774Z",
+        "reason": "Codex: Dashboard reference fixture from design/prompt.txt. Its card structure predates Phase 1 and the fixture is excluded from the application build."
+      }
+    ]
+  }
+}

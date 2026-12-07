@@ -49,7 +49,7 @@ export const GoogleSsoMonitorView: React.FC = () => {
     checkingDiagnostics,
     signInWithGoogleSSO,
     signOutSSO,
-    refreshSsoToken,
+    verifySsoSession,
     runSsoDiagnostics,
     clearSsoLogs,
     clearAuthError,
@@ -276,7 +276,7 @@ export const GoogleSsoMonitorView: React.FC = () => {
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <span className="block font-label text-label-md text-light-on-surface-variant">
-                ID Token Lifecycle
+                Newsroom Session
               </span>
               <span className="font-headline text-headline-md text-light-on-surface tabular-nums block mt-0.5 truncate">
                 {user ? formatCountdown(tokenMeta?.expirationTime, nowMs) : 'Idle'}
@@ -289,20 +289,20 @@ export const GoogleSsoMonitorView: React.FC = () => {
           <div className="flex items-center justify-between gap-2 pt-1 border-t border-light-outline-variant/40">
             <span className="font-body text-body-sm text-light-on-surface-variant truncate">
               {user
-                ? `${tokenMeta?.emailVerified ? 'Email verified' : 'Unverified'} · Memory-only`
-                : 'Sign in to inspect token claims'}
+                ? 'Email verified · Secure cookie'
+                : 'Sign in to inspect your session'}
             </span>
             {user ? (
               <button
                 type="button"
                 disabled={authLoading}
                 onClick={async () => {
-                  const fresh = await refreshSsoToken();
-                  if (fresh) setActionNotice('Google SSO ID token force-refreshed and verified.');
+                  const verified = await verifySsoSession();
+                  if (verified) setActionNotice('Newsroom session verified.');
                 }}
                 className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container whitespace-nowrap shrink-0"
               >
-                Refresh
+                Verify session
               </button>
             ) : null}
           </div>
@@ -551,7 +551,7 @@ export const GoogleSsoMonitorView: React.FC = () => {
                 Real-Time Authentication Logs
               </h2>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                Live stream of Google SSO sign-in attempts, token refreshes, profile syncs, and errors.
+                Google sign-in, session checks, and configuration events.
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">

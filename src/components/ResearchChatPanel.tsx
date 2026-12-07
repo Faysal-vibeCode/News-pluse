@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { fetchGemini } from '../lib/geminiApi';
+import { useNewsPulse } from '../context/NewsPulseContext';
 
 export type ResearchChatRoleKey = 'analyst' | 'verifier' | 'strategist' | 'wire';
 export type ResearchChatModelId =
@@ -27,7 +29,7 @@ interface ResearchChatPanelProps {
   onOpenInEditRoom: (headline: string, desk?: string) => void;
 }
 
-const STORAGE_KEY = 'newspulse_research_chat_v1';
+const STORAGE_KEY = 'newspulse_research_chat_v2';
 
 const ROLE_OPTIONS: Array<{
   key: ResearchChatRoleKey;
@@ -99,9 +101,10 @@ function formatClock(): string {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-function loadMessages(): ResearchChatMessage[] {
+function loadMessages(storageKey: string | null): ResearchChatMessage[] {
+  if (!storageKey) return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -129,7 +132,9 @@ export const ResearchChatPanel: React.FC<ResearchChatPanelProps> = ({
   onApplyToBrief,
   onOpenInEditRoom,
 }) => {
-  const [messages, setMessages] = useState<ResearchChatMessage[]>(() => loadMessages());
+  const { storageScope } = useNewsPulse();
+  const storageKey = storageScope ? `${STORAGE_KEY}:${storageScope}` : null;
+  const [messages, setMessages] = useState<ResearchChatMessage[]>(() => loadMessages(storageKey));
   const [input, setInput] = useState('');
   const [roleKey, setRoleKey] = useState<ResearchChatRoleKey>('analyst');
   const [modelId, setModelId] = useState<ResearchChatModelId>('gemini-4-hydrogen');
@@ -143,12 +148,15 @@ export const ResearchChatPanel: React.FC<ResearchChatPanelProps> = ({
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
+    if (!storageKey) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-40)));
+      localStorage.setItem(storageKey, JSON.stringify(messages.slice(-40)));
     } catch {
       // ignore quota errors
     }
-  }, [messages]);
+  }, [messages, storageKey]);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   useEffect(() => {
     threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -180,7 +188,8 @@ export const ResearchChatPanel: React.FC<ResearchChatPanelProps> = ({
 
     const historySnapshot = messages
       .filter((m) => m.text.trim().length > 0)
-      .map((m) => ({ role: m.role, text: m.text }));
+      .slice(-24)
+      .map((m) => ({ role: m.role, text: m.text.slice(0, 20_000) }));
 
     const userMsg: ResearchChatMessage = {
       id: `u-${Date.now()}`,
@@ -206,7 +215,7 @@ export const ResearchChatPanel: React.FC<ResearchChatPanelProps> = ({
     abortRef.current = controller;
 
     try {
-      const response = await fetch('/api/ai/research-chat', {
+      const response = await fetchGemini('/api/ai/research-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
@@ -217,10 +226,10 @@ export const ResearchChatPanel: React.FC<ResearchChatPanelProps> = ({
           roleKey,
           roomContext: includeRoomContext
             ? {
-                topic: currentTopic,
-                desk: currentDesk,
-                sourceUrls: currentSourceUrls,
-                queuedTopics,
+                topic: currentTopic.slice(0, 500),
+                desk: currentDesk.slice(0, 80),
+                sourceUrls: currentSourceUrls.slice(0, 6000),
+                queuedTopics: queuedTopics.slice(0, 8).map((topic) => topic.slice(0, 500)),
               }
             : undefined,
         }),
@@ -332,7 +341,7 @@ export const ResearchChatPanel: React.FC<ResearchChatPanelProps> = ({
     setMessages([]);
     setErrorMsg(null);
     try {
-      localStorage.removeItem(STORAGE_KEY);
+      if (storageKey) localStorage.removeItem(storageKey);
     } catch {
       // ignore
     }

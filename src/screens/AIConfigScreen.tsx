@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { PublicConfigUrlInput } from '../components/PublicConfigUrlInput';
 import { useNewsPulse } from '../context/NewsPulseContext';
 import { useAuth } from '../context/AuthContext';
 import { firebaseSsoConfig } from '../lib/firebase';
 import { AIProviderItem } from '../types/newspulse';
+import { normalizePublicConfigUrl, PUBLIC_CONFIG_URL_ERROR } from '../utils/publicConfigUrl';
 
 export const AIConfigScreen: React.FC = () => {
   const { state, setState } = useNewsPulse();
@@ -13,6 +15,7 @@ export const AIConfigScreen: React.FC = () => {
   const [addOpen, setAddOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newEndpoint, setNewEndpoint] = useState('');
+  const [endpointInvalid, setEndpointInvalid] = useState(false);
   const [newModel, setNewModel] = useState('');
 
   const updateProvider = (id: string, patch: Partial<AIProviderItem>) => {
@@ -39,10 +42,9 @@ export const AIConfigScreen: React.FC = () => {
       const cfg = (await configRes.json()) as {
         geminiConfigured?: boolean;
         ssoConfigured?: boolean;
-        routesCount?: number;
       };
       setStatusBanner(
-        `Backend verified in ${elapsed}ms · ${cfg.routesCount || 11} API routes online · Gemini ${
+        `Backend responded in ${elapsed}ms · Gemini ${
           cfg.geminiConfigured ? 'Ready' : 'Key Missing in Secrets'
         } · Google SSO ${cfg.ssoConfigured ? 'Configured' : 'Pending'}`
       );
@@ -55,12 +57,17 @@ export const AIConfigScreen: React.FC = () => {
 
   const handleSaveConfig = () => {
     setEditingId(null);
-    setStatusBanner('AI routing policy & provider credentials saved.');
+    setStatusBanner('AI provider settings saved.');
   };
 
   const handleAddProvider = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim()) return;
+    const endpoint = normalizePublicConfigUrl(newEndpoint);
+    if (endpoint === null) {
+      setEndpointInvalid(true);
+      return;
+    }
     const item: AIProviderItem = {
       id: `prov-${Date.now()}`,
       key: newTitle.trim(),
@@ -69,7 +76,7 @@ export const AIConfigScreen: React.FC = () => {
       badgeText: 'Connected',
       badgeVariant: 'success',
       field1Label: 'Endpoint URL',
-      field1Value: newEndpoint.trim() || 'https://api.custom-llm.internal/v1',
+      field1Value: endpoint || 'https://api.custom-llm.internal/v1',
       field1Type: 'url',
       field2Label: 'Default Model',
       field2Value: newModel.trim() || 'custom-editorial-v1',
@@ -141,6 +148,7 @@ export const AIConfigScreen: React.FC = () => {
         {state.aiProviders.map((prov) => {
           const isEditing = editingId === prov.id;
           const isSsoCard = prov.key.toLowerCase().includes('sso');
+          const isServerManaged = prov.field1Type === 'server-secret';
           const resolvedField1 = isSsoCard
             ? `https://${firebaseSsoConfig.authDomain}`
             : prov.field1Value;
@@ -149,7 +157,7 @@ export const AIConfigScreen: React.FC = () => {
               ? `${user.email} (${userRole})`
               : firebaseSsoConfig.oAuthClientId
             : prov.field2Value;
-          const resolvedBadge = isSsoCard ? (user ? 'Signed In' : 'Ready') : prov.badgeText;
+          const resolvedBadge = isSsoCard ? (user ? 'Signed In' : 'Ready') : isServerManaged ? 'Server-managed' : prov.badgeText;
           return (
             <article
               key={prov.id}
@@ -183,31 +191,67 @@ export const AIConfigScreen: React.FC = () => {
               </header>
 
               {prov.isJsonConfig ? (
-                <label className="flex flex-col gap-1">
-                  <span className="font-label text-label-md text-light-on-surface-variant">
-                    {prov.field1Label}
-                  </span>
-                  <textarea
-                    rows={4}
-                    value={prov.jsonValue || ''}
-                    onChange={(e) => updateProvider(prov.id, { jsonValue: e.target.value })}
-                    className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
-                  />
-                </label>
-              ) : (
                 <div className="flex flex-col gap-2">
-                  <label className="flex flex-col gap-1">
-                    <span className="font-label text-label-md text-light-on-surface-variant">
-                      {isSsoCard ? 'Google SSO Auth Domain' : prov.field1Label}
-                    </span>
+                  <label className="flex flex-col gap-1 font-label text-label-md text-light-on-surface-variant">
+                    Temperature
                     <input
-                      type={isEditing ? 'text' : prov.field1Type || 'text'}
-                      value={resolvedField1}
-                      readOnly={isSsoCard}
-                      onChange={(e) => updateProvider(prov.id, { field1Value: e.target.value })}
-                      className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+                      type="number"
+                      step="0.01"
+                      value={prov.parameters?.temperature ?? ''}
+                      readOnly={!isEditing}
+                      onChange={(e) => updateProvider(prov.id, { parameters: { ...prov.parameters, temperature: e.currentTarget.value === '' ? undefined : e.currentTarget.valueAsNumber } })}
+                      className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm"
                     />
                   </label>
+                  <label className="flex flex-col gap-1 font-label text-label-md text-light-on-surface-variant">
+                    Maximum tokens
+                    <input
+                      type="number"
+                      min="1"
+                      value={prov.parameters?.max_tokens ?? ''}
+                      readOnly={!isEditing}
+                      onChange={(e) => updateProvider(prov.id, { parameters: { ...prov.parameters, max_tokens: e.currentTarget.valueAsNumber || undefined } })}
+                      className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm"
+                    />
+                  </label>
+                  <label className="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant">
+                    <input
+                      type="checkbox"
+                      checked={prov.parameters?.citation_strict ?? false}
+                      disabled={!isEditing}
+                      onChange={(e) => updateProvider(prov.id, { parameters: { ...prov.parameters, citation_strict: e.currentTarget.checked } })}
+                    />
+                    Require citations
+                  </label>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  {isServerManaged ? (
+                    <p className="font-body text-body-sm text-light-on-surface-variant">
+                      Configure <code>GEMINI_API_KEY</code> in the server environment.
+                    </p>
+                  ) : (
+                    <label className="flex flex-col gap-1">
+                      <span className="font-label text-label-md text-light-on-surface-variant">
+                        {isSsoCard ? 'Google SSO Auth Domain' : prov.field1Label}
+                      </span>
+                      {prov.field1Type === 'url' ? (
+                        <PublicConfigUrlInput
+                          value={resolvedField1}
+                          readOnly={!isEditing}
+                          onCommit={(url) => updateProvider(prov.id, { field1Value: url })}
+                        />
+                      ) : (
+                        <input
+                          type="text"
+                          value={resolvedField1}
+                          readOnly={isSsoCard || !isEditing}
+                          onChange={(e) => updateProvider(prov.id, { field1Value: e.target.value })}
+                          className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
+                        />
+                      )}
+                    </label>
+                  )}
                   <label className="flex flex-col gap-1">
                     <span className="font-label text-label-md text-light-on-surface-variant">
                       {isSsoCard ? (user ? 'Active SSO Account' : 'OAuth Client ID') : prov.field2Label}
@@ -215,7 +259,7 @@ export const AIConfigScreen: React.FC = () => {
                     <input
                       type="text"
                       value={resolvedField2}
-                      readOnly={isSsoCard}
+                      readOnly={isSsoCard || !isEditing}
                       onChange={(e) => updateProvider(prov.id, { field2Value: e.target.value })}
                       className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"
                     />
@@ -290,10 +334,16 @@ export const AIConfigScreen: React.FC = () => {
               <input
                 type="url"
                 value={newEndpoint}
-                onChange={(e) => setNewEndpoint(e.target.value)}
+                aria-invalid={endpointInvalid || undefined}
+                aria-describedby={endpointInvalid ? 'new-provider-endpoint-error' : undefined}
+                onChange={(e) => {
+                  setNewEndpoint(e.target.value);
+                  setEndpointInvalid(false);
+                }}
                 placeholder="https://api.example.com/v1"
                 className="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm"
               />
+              {endpointInvalid && <span id="new-provider-endpoint-error" role="alert" className="font-body text-body-sm text-light-error">{PUBLIC_CONFIG_URL_ERROR}</span>}
             </label>
             <label className="flex flex-col gap-1">
               <span className="font-label text-label-md text-light-on-surface">Default Model</span>

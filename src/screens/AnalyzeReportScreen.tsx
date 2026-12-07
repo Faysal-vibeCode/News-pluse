@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { DESK_REPORTS } from '../data/initialData';
 import { useNewsPulse } from '../context/NewsPulseContext';
+import { fetchGemini } from '../lib/geminiApi';
 
 export const AnalyzeReportScreen: React.FC = () => {
   const { state, setState } = useNewsPulse();
@@ -20,7 +21,7 @@ export const AnalyzeReportScreen: React.FC = () => {
         (d) => `${d.desk}: ${d.published} stories, ${d.pageviews} views, ${d.citations} AI citations (${d.trend})`
       ).join('\n');
 
-      const res = await fetch('/api/ai/analyze', {
+      const res = await fetchGemini('/api/ai/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ timeframe, totalStories, desksSummary }),

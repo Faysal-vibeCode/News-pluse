@@ -3,8 +3,9 @@ import { useNewsPulse } from '../context/NewsPulseContext';
 import { PixelTagItem } from '../types/newspulse';
 import { ResilientImage } from '../components/ResilientImage';
 import { AioContentValidatorCard } from '../components/AioContentValidatorCard';
+import { normalizeHttpUrl, normalizeImageSrc } from '../utils/renderUrls';
+import { buildModeTemplate, type RankingMode } from '../utils/seoTemplate';
 
-type RankingMode = 'SEO/meta' | 'AEO' | 'GEO' | 'SXO' | 'AIO';
 type CheckSeverity = 'pass' | 'warn' | 'fail';
 
 interface ValidationCheck {
@@ -49,86 +50,6 @@ const MODE_DESCRIPTIONS: Record<RankingMode, { title: string; focus: string }> =
   },
 };
 
-function buildModeTemplate(mode: RankingMode, url: string, description: string, bannerSrc: string): string {
-  const safeUrl = url.trim() || 'https://newspulse.ai/tech/global-ai-compute-grid';
-  const safeDesc =
-    description.trim() ||
-    'Datacenters across Northern Europe and the Pacific Northwest cross 40% renewable energy milestone for AI inference.';
-  const safeImage = bannerSrc.startsWith('http')
-    ? bannerSrc
-    : `https://newspulse.ai${bannerSrc.startsWith('/') ? '' : '/'}${bannerSrc}`;
-
-  switch (mode) {
-    case 'SEO/meta':
-      return `<link rel="canonical" href="${safeUrl}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="description" content="${safeDesc}">
-<meta property="og:type" content="article">
-<meta property="og:url" content="${safeUrl}">
-<meta property="og:image" content="${safeImage}">`;
-    case 'AEO':
-      return `<meta name="robots" content="index, follow">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the key milestone covered in this report?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "${safeDesc.replace(/"/g, '\\"')}"
-      }
-    }
-  ]
-}
-</script>`;
-    case 'GEO':
-      return `<meta name="robots" content="index, follow">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "mainEntityOfPage": "${safeUrl}",
-  "description": "${safeDesc.replace(/"/g, '\\"')}",
-  "image": ["${safeImage}"],
-  "author": { "@type": "Person", "name": "Elena Vance" },
-  "publisher": {
-    "@type": "NewsMediaOrganization",
-    "name": "NewsPulse Media Group",
-    "sameAs": ["https://newspulse.ai"]
-  }
-}
-</script>`;
-    case 'SXO':
-      return `<meta property="og:type" content="article">
-<meta property="og:url" content="${safeUrl}">
-<meta property="og:description" content="${safeDesc}">
-<meta property="og:image" content="${safeImage}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${safeImage}">`;
-    case 'AIO':
-      return `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta property="og:type" content="article">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "mainEntityOfPage": "${safeUrl}",
-  "description": "${safeDesc.replace(/"/g, '\\"')}",
-  "image": ["${safeImage}"],
-  "author": { "@type": "Person", "name": "Elena Vance" },
-  "publisher": { "@type": "NewsMediaOrganization", "name": "NewsPulse Media Group" },
-  "speakable": {
-    "@type": "SpeakableSpecification",
-    "cssSelector": ["h1", ".lead-summary"]
-  }
-}
-</script>`;
-  }
-}
-
 function validateRankingForMode(
   mode: RankingMode,
   url: string,
@@ -140,14 +61,10 @@ function validateRankingForMode(
 
   // 1. Canonical URL check
   const trimmedUrl = url.trim();
-  let parsedUrl: URL | null = null;
-  try {
-    parsedUrl = new URL(trimmedUrl);
-  } catch {
-    parsedUrl = null;
-  }
+  const canonical = normalizeHttpUrl(trimmedUrl);
+  const parsedUrl = canonical ? new URL(canonical) : null;
 
-  if (!trimmedUrl || !parsedUrl) {
+  if (!parsedUrl) {
     checks.push({
       id: 'url',
       label: 'Canonical URL',
@@ -212,14 +129,14 @@ function validateRankingForMode(
   }
 
   // 3. Banner Image check
-  const trimmedBanner = bannerSrc.trim();
-  const validImageExt = /\.(webp|avif|jpe?g|png)(\?.*)?$/i.test(trimmedBanner) || trimmedBanner.startsWith('data:image/');
+  const trimmedBanner = normalizeImageSrc(bannerSrc);
+  const validImageExt = trimmedBanner && /\.(webp|avif|jpe?g|png)([?#].*)?$/i.test(trimmedBanner);
   if (!trimmedBanner) {
     checks.push({
       id: 'banner',
       label: 'Banner Image',
       status: 'fail',
-      detail: 'Banner image is missing. Required for rich previews, SXO, and AI Overviews.',
+      detail: 'Provide a valid banner image for rich previews, SXO, and AI Overviews.',
     });
   } else if (!validImageExt) {
     checks.push({

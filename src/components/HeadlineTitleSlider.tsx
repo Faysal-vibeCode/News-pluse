@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { NewsPost, SliderConfig } from '../types/newspulse';
 import { isTradeMarketHeadline } from '../services/tradeNewsFilter';
-import { isSafeHttpUrl } from '../services/portalSyncValidator';
+import { normalizeHttpUrl } from '../utils/renderUrls';
 
 interface SliderEntry {
   id: string;
@@ -50,7 +50,7 @@ export const HeadlineTitleSlider: React.FC<HeadlineTitleSliderProps> = ({
         text: item.text.trim(),
         badgeTag: tagParts[0] || 'OVERRIDE',
         impact: item.impact,
-        sourceUrl: item.sourceUrl && isSafeHttpUrl(item.sourceUrl) ? item.sourceUrl : undefined,
+        sourceUrl: normalizeHttpUrl(item.sourceUrl),
       });
     });
 
@@ -71,7 +71,7 @@ export const HeadlineTitleSlider: React.FC<HeadlineTitleSliderProps> = ({
         text: item.headline,
         badgeTag: item.symbol || item.market,
         impact: item.impact,
-        sourceUrl: item.sourceUrl && isSafeHttpUrl(item.sourceUrl) ? item.sourceUrl : undefined,
+        sourceUrl: normalizeHttpUrl(item.sourceUrl),
       });
     });
 

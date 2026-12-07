@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { EDITOR_AVATAR } from '../data/initialData';
+import { normalizeImageSrc } from '../utils/renderUrls';
 import { extractFaClass, useNewsPulse } from '../context/NewsPulseContext';
 import { useAuth } from '../context/AuthContext';
 import { NavSectionId } from '../types/newspulse';
@@ -86,7 +87,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     userRole,
     signInWithGoogleSSO,
     signOutSSO,
-    refreshSsoToken,
+    verifySsoSession,
     clearAuthError,
   } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(true);
@@ -210,7 +211,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             aria-label="Dashboard sections"
             className={`${mobileNavOpen ? 'flex' : 'hidden'} lg:flex flex-col gap-2`}
           >
-            {navItems.map((item) => {
+            {navItems.filter((item) => item.id !== 'user-access' || (user && userRole === 'Admin')).map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <button
@@ -389,7 +390,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/70 hover:border-light-primary transition-colors shrink-0"
               >
                 <ResilientImage
-                  src={user.photoURL || EDITOR_AVATAR}
+                  src={normalizeImageSrc(user.photoURL) ?? EDITOR_AVATAR}
+                  referrerPolicy="no-referrer"
                   alt={user.displayName || 'Signed in editorial user'}
                   fallbackLabel={(user.displayName || user.email || 'NP').slice(0, 2).toUpperCase()}
                   className="w-7 h-7 rounded-full object-cover border border-light-outline-variant shrink-0"
@@ -458,7 +460,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <p className="font-body text-body-md text-light-on-surface-variant">
               {user
                 ? 'Your editorial settings, CMS menus, and trade ticker overrides automatically sync to your cloud workspace while signed in.'
-                : 'Sign in with your Google account using popup authentication. ID tokens remain in memory only and are never written to browser storage.'}
+                : 'Sign in with your Google account to start a secure newsroom session.'}
             </p>
 
             <div className="flex flex-wrap items-center justify-end gap-gutter-sm pt-2">
@@ -475,9 +477,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                     type="button"
                     disabled={authLoading}
                     onClick={async () => {
-                      const token = await refreshSsoToken();
-                      if (token) {
-                        setSsoNotice('SSO session token refreshed and verified.');
+                      const verified = await verifySsoSession();
+                      if (verified) {
+                        setSsoNotice('Newsroom session verified.');
                       }
                     }}
                     className="px-4 py-2 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md disabled:opacity-50"
@@ -488,8 +490,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                     type="button"
                     disabled={authLoading}
                     onClick={async () => {
-                      await signOutSSO();
-                      setLogoutModalOpen(false);
+                      if (await signOutSSO()) setLogoutModalOpen(false);
                     }}
                     className="px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md disabled:opacity-50"
                   >

@@ -371,7 +371,9 @@ export const DashboardScreen: React.FC = () => {
                   {page.pageUrl ? page.pageUrl.replace(/^https?:\/\/[^/]+/, '') || page.pageUrl : page.title}
                 </span>
               </span>
-              <span className="font-label text-label-sm text-success shrink-0">{page.status}</span>
+              <span className="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                {page.pageUrl.trim() ? 'URL saved' : 'Setup Pending'}
+              </span>
             </div>
           ))}
         </div>

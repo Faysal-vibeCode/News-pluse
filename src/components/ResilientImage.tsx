@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { normalizeImageSrc } from '../utils/renderUrls';
 
-interface ResilientImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+interface ResilientImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'srcSet'> {
   fallbackLabel?: string;
 }
 
@@ -9,11 +10,13 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   alt,
   className = '',
   fallbackLabel,
+  onError,
   ...rest
 }) => {
-  const [failed, setFailed] = useState(false);
+  const safeSrc = normalizeImageSrc(src);
+  const [failedSrc, setFailedSrc] = useState<string>();
 
-  if (!src || failed) {
+  if (!safeSrc || failedSrc === safeSrc) {
     return (
       <div
         role="img"
@@ -34,12 +37,15 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
 
   return (
     <img
-      src={src}
+      {...rest}
+      src={safeSrc}
       alt={alt}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={(event) => {
+        setFailedSrc(safeSrc);
+        onError?.(event);
+      }}
       className={className}
-      {...rest}
     />
   );
 };

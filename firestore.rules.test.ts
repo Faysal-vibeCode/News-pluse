@@ -1,143 +1,94 @@
-/**
- * Phase 0 Security Specification Verification Suite for NewsPulse AI Firestore Rules.
- * Verifies the "Dirty Dozen" attack payloads against the blueprint & rules invariants.
- */
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { after, before, test } from 'node:test';
+import { deleteApp as deleteAdminApp, initializeApp as initializeAdminApp } from 'firebase-admin/app';
+import { getFirestore as getAdminFirestore } from 'firebase-admin/firestore';
+import { deleteApp, initializeApp } from 'firebase/app';
+import {
+  collection,
+  connectFirestoreEmulator,
+  doc,
+  getDocFromServer,
+  getDocsFromServer,
+  getFirestore,
+  limit,
+  query,
+  setDoc,
+  where,
+} from 'firebase/firestore';
 
-import blueprint from './firebase-blueprint.json';
-
-interface DirtyDozenCase {
-  id: number;
-  name: string;
-  collection: string;
-  docId: string;
-  operation: 'create' | 'update' | 'get' | 'list';
-  payload?: Record<string, unknown>;
-  expectedOutcome: 'PERMISSION_DENIED';
-  enforcedBy: string;
+const endpoint = /^(127\.0\.0\.1|localhost):([1-9]\d{0,4})$/.exec(process.env.FIRESTORE_EMULATOR_HOST ?? '');
+if (!endpoint || Number(endpoint[2]) > 65535) {
+  throw new Error('Set FIRESTORE_EMULATOR_HOST to the local Firestore Emulator before running the rules tests.');
 }
+const [, host, portText] = endpoint;
+const port = Number(portText);
+const projectId = 'demo-newspulse-rules';
+const fixture = randomUUID();
+const liveId = `live-${fixture}`;
+const draftId = `draft-${fixture}`;
+const workspaceId = `owner-${fixture}`;
+const fixturePaths = [`posts/${liveId}`, `posts/${draftId}`, `workspaces/${workspaceId}`];
 
-export const DIRTY_DOZEN_CASES: DirtyDozenCase[] = [
-  {
-    id: 1,
-    name: 'Shadow / Ghost Field Injection',
-    collection: 'posts',
-    docId: 'post-shadow-1',
-    operation: 'create',
-    payload: { ownerId: 'user-a', headline: 'Valid', isVerifiedAdmin: true },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'isValidPost() keys().hasOnly(...) strict allowlist',
-  },
-  {
-    id: 2,
-    name: 'Identity Spoofing on Create',
-    collection: 'posts',
-    docId: 'post-spoof-1',
-    operation: 'create',
-    payload: { ownerId: 'victim-uid', headline: 'Spoofed' },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'incoming().ownerId == request.auth.uid',
-  },
-  {
-    id: 3,
-    name: 'Immortal Field Mutation (ownerId / createdAt)',
-    collection: 'posts',
-    docId: 'post-1',
-    operation: 'update',
-    payload: { ownerId: 'attacker-uid', createdAt: '2020-01-01T00:00:00Z' },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'incoming().ownerId == existing().ownerId && incoming().createdAt == existing().createdAt',
-  },
-  {
-    id: 4,
-    name: 'Self-Assigned Admin Role on User Create',
-    collection: 'users',
-    docId: 'user-a',
-    operation: 'create',
-    payload: { uid: 'user-a', role: 'Admin' },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'non-admin role restricted to Editor/Researcher',
-  },
-  {
-    id: 5,
-    name: 'Privilege Escalation via User Role Update',
-    collection: 'users',
-    docId: 'user-a',
-    operation: 'update',
-    payload: { role: 'Admin' },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: "affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt'])",
-  },
-  {
-    id: 6,
-    name: 'Admin Email Spoofing without email_verified',
-    collection: 'admins',
-    docId: 'spoof-uid',
-    operation: 'create',
-    payload: { uid: 'spoof-uid', email: 'mdfaysalvibecoder@gmail.com' },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'isVerifiedUser() requires request.auth.token.email_verified == true',
-  },
-  {
-    id: 7,
-    name: 'Cross-User PII Read Attempt',
-    collection: 'users',
-    docId: 'victim-uid',
-    operation: 'get',
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'isOwner(userId) || isAdmin()',
-  },
-  {
-    id: 8,
-    name: 'Document ID Poisoning',
-    collection: 'posts',
-    docId: '../invalid$id',
-    operation: 'create',
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: "isValidId(postId) matches '^[a-zA-Z0-9_\\\\-]+$'",
-  },
-  {
-    id: 9,
-    name: 'Value Poisoning (Oversized Headline)',
-    collection: 'posts',
-    docId: 'post-1',
-    operation: 'update',
-    payload: { headline: 'X'.repeat(500) },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'isValidPost(incoming()) headline.size() <= 220',
-  },
-  {
-    id: 10,
-    name: 'Client-Forged Timestamp',
-    collection: 'workspaces',
-    docId: 'ws-user-a',
-    operation: 'create',
-    payload: { createdAt: '2020-01-01T00:00:00Z' },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'incoming().createdAt == request.time && incoming().updatedAt == request.time',
-  },
-  {
-    id: 11,
-    name: 'Unsafe Slug Injection',
-    collection: 'posts',
-    docId: 'post-slug-xss',
-    operation: 'create',
-    payload: { slug: 'javascript:alert(1)' },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: "slug.matches('^/[a-z0-9/_-]+$')",
-  },
-  {
-    id: 12,
-    name: 'Unbounded Array Resource Exhaustion',
-    collection: 'workspaces',
-    docId: 'ws-user-a',
-    operation: 'create',
-    payload: { cmsCategories: new Array(60).fill({ id: 'c', name: 'x', slug: '/x', postCount: 0 }) },
-    expectedOutcome: 'PERMISSION_DENIED',
-    enforcedBy: 'data.cmsCategories.size() <= 50',
-  },
-];
+const adminApp = initializeAdminApp({ projectId }, `rules-admin-${fixture}`);
+const admin = getAdminFirestore(adminApp);
+const guestApp = initializeApp({ projectId }, `rules-guest-${fixture}`);
+const guest = getFirestore(guestApp);
+connectFirestoreEmulator(guest, host, port);
+const ownerApp = initializeApp({ projectId }, `rules-owner-${fixture}`);
+const owner = getFirestore(ownerApp);
+connectFirestoreEmulator(owner, host, port, { mockUserToken: { sub: workspaceId } });
 
-export function verifyBlueprintCoverage(): boolean {
-  const requiredPaths = ['/users/{userId}', '/workspaces/{workspaceId}', '/posts/{postId}', '/admins/{userId}'];
-  return requiredPaths.every((p) => Object.prototype.hasOwnProperty.call(blueprint.firestore, p));
-}
+before(async () => {
+  const batch = admin.batch();
+  batch.set(admin.doc(`posts/${liveId}`), { status: 'Live', fixture });
+  batch.set(admin.doc(`posts/${draftId}`), { status: 'Draft', fixture });
+  batch.set(admin.doc(`workspaces/${workspaceId}`), { ownerId: workspaceId });
+  await batch.commit();
+});
+
+after(async () => {
+  try {
+    const batch = admin.batch();
+    for (const path of fixturePaths) batch.delete(admin.doc(path));
+    await batch.commit();
+  } finally {
+    await Promise.all([deleteApp(guestApp), deleteApp(ownerApp), deleteAdminApp(adminApp)]);
+  }
+});
+
+const posts = collection(guest, 'posts');
+const thisFixture = where('fixture', '==', fixture);
+const liveOnly = where('status', '==', 'Live');
+const permissionDenied = { code: 'permission-denied' };
+
+test('public readers can fetch a live article', async () => {
+  const snapshot = await getDocFromServer(doc(posts, liveId));
+  assert.equal(snapshot.data()?.status, 'Live');
+});
+
+test('public readers cannot fetch a draft article', async () => {
+  await assert.rejects(getDocFromServer(doc(posts, draftId)), permissionDenied);
+});
+
+test('a live-only query accepts both the minimum and maximum page size', async () => {
+  for (const pageSize of [1, 100]) {
+    const snapshot = await getDocsFromServer(query(posts, thisFixture, liveOnly, limit(pageSize)));
+    assert.deepEqual(snapshot.docs.map((item) => item.id), [liveId]);
+  }
+});
+
+test('a live-only query requires an explicit page size within the cap', async () => {
+  await assert.rejects(getDocsFromServer(query(posts, thisFixture, liveOnly)), permissionDenied);
+  await assert.rejects(getDocsFromServer(query(posts, thisFixture, liveOnly, limit(101))), permissionDenied);
+});
+
+test('a page size alone does not grant access to unpublished articles', async () => {
+  await assert.rejects(getDocsFromServer(query(posts, thisFixture, limit(100))), permissionDenied);
+});
+
+test('workspace owners cannot bypass Express by reading or writing Firestore directly', async () => {
+  const workspace = doc(owner, 'workspaces', workspaceId);
+  await assert.rejects(getDocFromServer(workspace), permissionDenied);
+  await assert.rejects(setDoc(workspace, { ownerId: workspaceId }), permissionDenied);
+});

@@ -4,83 +4,125 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { GoogleGenAI, Type } from '@google/genai';
-import { createServer as createViteServer } from 'vite';
+import type { z } from 'zod';
+import {
+  analyzeBody, editBody, humanizeBody, metaBody, portalSyncBody, researchBody, researchChatBody,
+  sessionLoginBody, slugBody, tradeNewsBody, validateAioBody, workspaceBody,
+} from './server/apiSchemas';
+import { jsonLimits, requireNoBody, validateJsonBody } from './server/apiValidation';
+import { assignRequestId, logServerFailure, RequestFailure, respondToError } from './server/httpErrors';
+import { apiCors, securityHeaders, trustedProxyHops } from './server/httpSecurity';
+import { createRateLimits } from './server/rateLimits';
+import { createSessionService } from './server/session';
+import { createWorkspaceHandlers } from './server/workspace';
 import { validateAioArticle } from './src/services/aioValidator';
-import { isSafeHttpUrl, PortalSyncPayload, validatePortalSync } from './src/services/portalSyncValidator';
+import { validatePortalSync } from './src/services/portalSyncValidator';
 import {
   isTradeMarketHeadline,
   normalizeTradeMarketCategory,
   TRADE_MARKET_CATEGORIES,
 } from './src/services/tradeNewsFilter';
 import { buildPageSlug, buildPostSlug, ensureSlugFromTitle } from './src/utils/slugify';
+import { normalizeHttpUrl } from './src/utils/renderUrls';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const firebaseConfigPath = path.resolve(__dirname, 'firebase-applet-config.json');
 
+const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
+if (!geminiApiKey || geminiApiKey === 'MY_GEMINI_API_KEY') {
+  throw new Error('Set GEMINI_API_KEY in the server environment before starting NewsPulse AI.');
+}
+
+const portSetting = process.env.PORT?.trim() || '3000';
+const port = Number(portSetting);
+if (!/^\d+$/.test(portSetting) || port < 1 || port > 65535) {
+  throw new Error('PORT must be an integer from 1 to 65535.');
+}
+
+const isProduction = process.argv.includes('--production') || process.env.NODE_ENV === 'production';
+if (isProduction && (process.env.FIREBASE_AUTH_EMULATOR_HOST || process.env.FIRESTORE_EMULATOR_HOST)) {
+  throw new Error('Unset Firebase emulator hosts before starting a production server.');
+}
+const host = process.env.HOST?.trim() || (isProduction ? '0.0.0.0' : '127.0.0.1');
 const app = express();
-app.use(express.json({ limit: '2mb' }));
-
-// Return clean JSON errors for malformed JSON payloads on API routes
-app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
-  if (
-    req.path.startsWith('/api/') &&
-    err instanceof SyntaxError &&
-    'status' in err &&
-    (err as { status?: number }).status === 400
-  ) {
-    res.status(400).json({ error: 'Invalid JSON request body.' });
-    return;
-  }
-  next(err);
+if (isProduction) app.set('env', 'production');
+app.disable('x-powered-by');
+app.set('trust proxy', trustedProxyHops());
+const sessions = createSessionService(firebaseConfigPath, isProduction);
+const requireSession = sessions.requireSession();
+const corsMiddleware = apiCors();
+const limits = await createRateLimits().catch((error: unknown) => {
+  logServerFailure('rate-limit.startup', error);
+  process.exit(1);
 });
+const requireGeminiAccess = (schema: z.ZodType, size: typeof jsonLimits[keyof typeof jsonLimits]) => [
+  limits.geminiAdmission, requireSession, sessions.requireOrigin, validateJsonBody(schema, size), limits.geminiUser,
+];
+const workspace = createWorkspaceHandlers(() => sessions.services().db);
+const adminRouter = express.Router();
 
-// Ensure POST /api/* endpoints receive a plain JSON object body
-app.use('/api', (req, res, next) => {
-  if (req.method === 'POST') {
-    if (req.body === undefined || req.body === null) {
-      req.body = {};
-    } else if (typeof req.body !== 'object' || Array.isArray(req.body)) {
-      res.status(400).json({ error: 'Request body must be a JSON object.' });
-      return;
-    }
+app.use(assignRequestId, securityHeaders(firebaseConfigPath, isProduction));
+app.use('/api', corsMiddleware, limits.global, (req, res, next) => {
+  if (req.method === 'OPTIONS' && req.get('Access-Control-Request-Method') && res.hasHeader('Access-Control-Allow-Origin')) {
+    res.status(204).end();
+    return;
   }
   next();
 });
 
-function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    throw new Error('GEMINI_API_KEY is not configured in environment secrets.');
+const privateSegments = [
+  /^(?:\.env(?:\..*)?|\.git|\.impeccable|\.npmrc|\.yarnrc(?:\.yml)?|id_(?:rsa|dsa|ecdsa|ed25519)|secrets?|backups?|logs?|server)$/i,
+  /^(?:server\.(?:ts|[cm]?js)|firebase-(?:applet-config|blueprint)\.json|firestore\.rules(?:\.test\.ts)?)$/i,
+  /^(?:(?:package(?:-lock)?|tsconfig(?:\.[^/]+)?)\.json|(?:bun|yarn|pnpm)\.lockb?)$/i,
+  /\.config\.[^.]+$|service[-_]?account[^/]*\.json$/i,
+  /(?:\.(?:pem|key|p12|pfx|jks|bak|backup|orig|old|sql|zip|tgz|tar|gz)|~)$/i,
+  /\.log(?:\.[^.]+)*$/i,
+];
+app.use((req, res, next) => {
+  let pathname: string;
+  try {
+    pathname = decodeURIComponent(req.path).replace(/\\/g, '/');
+  } catch {
+    if (/^\/api(?:\/|$)/i.test(req.path)) res.status(400).json({ error: 'Invalid request path.' });
+    else res.sendStatus(400);
+    return;
   }
+
+  const privatePath = pathname.split('/').some((segment) =>
+    privateSegments.some((pattern) => pattern.test(segment)) ||
+    (isProduction && (segment.startsWith('.') || /\.map$/i.test(segment)))
+  );
+  if (privatePath) {
+    if (/^\/api(?:\/|$)/i.test(pathname)) res.status(404).json({ error: 'API route not found.' });
+    else res.sendStatus(404);
+    return;
+  }
+
+  next();
+});
+
+app.use(sessions.adminApiPrefix, sessions.requireSession(true), sessions.requireAdmin, limits.admin, adminRouter);
+app.post('/api/session/login', sessions.requireOrigin, limits.login, validateJsonBody(sessionLoginBody), sessions.login);
+app.get('/api/session', limits.session, requireSession, requireNoBody, sessions.status);
+app.post('/api/session/logout', limits.session, sessions.requireOrigin, requireNoBody, sessions.logout);
+app.get('/api/workspace', limits.workspace, requireSession, requireNoBody, workspace.requireAccount, workspace.read);
+app.put('/api/workspace', limits.workspace, requireSession, sessions.requireOrigin, workspace.requireAccount, validateJsonBody(workspaceBody, jsonLimits.workspace), workspace.write);
+
+function getGeminiClient(): GoogleGenAI {
   return new GoogleGenAI({
-    apiKey,
+    apiKey: geminiApiKey,
     httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
   });
 }
 
 const MODEL_ID = 'gemini-4-hydrogen';
 
-app.post('/api/ai/edit', async (req, res) => {
+app.post('/api/ai/edit', ...requireGeminiAccess(editBody, jsonLimits.article), async (req, res) => {
   try {
-    const {
-      action,
-      headline,
-      body,
-      prompt,
-      newsType,
-      tone,
-      provider,
-    } = req.body as {
-      action: 'headline' | 'description' | 'section' | 'story' | 'factcheck';
-      headline?: string;
-      body?: string;
-      prompt?: string;
-      newsType?: string;
-      tone?: string;
-      provider?: string;
-    };
+    const { action, headline, body, prompt, newsType, tone, provider } = req.body as z.output<typeof editBody>;
 
     const ai = getGeminiClient();
 
@@ -141,19 +183,14 @@ app.post('/api/ai/edit', async (req, res) => {
     });
 
     res.json({ text: (response.text || '').trim() });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'AI generation failed';
-    res.status(500).json({ error: message });
+  } catch (error) {
+    throw new RequestFailure(500, 'gemini.edit', 'AI generation failed.', error);
   }
 });
 
-app.post('/api/ai/research', async (req, res) => {
+app.post('/api/ai/research', ...requireGeminiAccess(researchBody, jsonLimits.research), async (req, res) => {
   try {
-    const { source, query, provider } = req.body as {
-      source?: string;
-      query?: string;
-      provider?: string;
-    };
+    const { source, query, provider } = req.body as z.output<typeof researchBody>;
     const ai = getGeminiClient();
     const response = await ai.models.generateContent({
       model: MODEL_ID,
@@ -174,20 +211,14 @@ app.post('/api/ai/research', async (req, res) => {
       },
     });
     res.json(JSON.parse(response.text || '{}'));
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Research verification failed';
-    res.status(500).json({ error: message });
+  } catch (error) {
+    throw new RequestFailure(500, 'gemini.research', 'Research verification failed.', error);
   }
 });
 
-app.post('/api/ai/meta', async (req, res) => {
+app.post('/api/ai/meta', ...requireGeminiAccess(metaBody, jsonLimits.article), async (req, res) => {
   try {
-    const { headline, body, categories, catalogs } = req.body as {
-      headline?: string;
-      body?: string;
-      categories?: string[];
-      catalogs?: string[];
-    };
+    const { headline, body, categories, catalogs } = req.body as z.output<typeof metaBody>;
     const ai = getGeminiClient();
     const response = await ai.models.generateContent({
       model: MODEL_ID,
@@ -222,19 +253,14 @@ app.post('/api/ai/meta', async (req, res) => {
       typeof metaData.category === 'string' ? metaData.category : undefined
     );
     res.json(metaData);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'SEO metadata generation failed';
-    res.status(500).json({ error: message });
+  } catch (error) {
+    throw new RequestFailure(500, 'gemini.meta', 'SEO metadata generation failed.', error);
   }
 });
 
-app.post('/api/ai/analyze', async (req, res) => {
+app.post('/api/ai/analyze', ...requireGeminiAccess(analyzeBody, jsonLimits.article), async (req, res) => {
   try {
-    const { timeframe, totalStories, desksSummary } = req.body as {
-      timeframe?: string;
-      totalStories?: number;
-      desksSummary?: string;
-    };
+    const { timeframe, totalStories, desksSummary } = req.body as z.output<typeof analyzeBody>;
     const ai = getGeminiClient();
     const response = await ai.models.generateContent({
       model: MODEL_ID,
@@ -263,20 +289,12 @@ app.post('/api/ai/analyze', async (req, res) => {
       },
     });
     res.json(JSON.parse(response.text || '{}'));
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Diagnostic analysis failed';
-    res.status(500).json({ error: message });
+  } catch (error) {
+    throw new RequestFailure(500, 'gemini.analyze', 'Diagnostic analysis failed.', error);
   }
 });
 
-const ALLOWED_CHAT_MODELS = new Set([
-  'gemini-4-hydrogen',
-  'gemini-4-neon',
-  'gemini-4-carbon',
-  'gemini-3.1-flash-lite',
-]);
-
-const CHAT_ROLE_INSTRUCTIONS: Record<string, string> = {
+const CHAT_ROLE_INSTRUCTIONS: Record<NonNullable<z.output<typeof researchChatBody>['roleKey']>, string> = {
   analyst:
     'You are NewsPulse AI\'s Senior Investigative Research Analyst in the Research Room. Help journalists evaluate story angles, cross-check primary sources, identify key stakeholders, flag unsupported assertions, and structure crisp editorial briefs. Be concise, rigorous, and clear about what still requires primary verification.',
   verifier:
@@ -287,41 +305,10 @@ const CHAT_ROLE_INSTRUCTIONS: Record<string, string> = {
     'You are NewsPulse AI\'s Rapid Wire & Breaking Brief Desk. Deliver fast, scannable summaries, 3-bullet backgrounders, headline options, and immediate follow-up angles for time-sensitive coverage.',
 };
 
-app.post('/api/ai/research-chat', async (req, res) => {
+app.post('/api/ai/research-chat', ...requireGeminiAccess(researchChatBody, jsonLimits.large), async (req, res) => {
   try {
-    const {
-      message,
-      history,
-      model,
-      roleKey,
-      roomContext,
-    } = req.body as {
-      message?: string;
-      history?: Array<{ role: 'user' | 'model'; text: string }>;
-      model?: string;
-      roleKey?: string;
-      roomContext?: {
-        topic?: string;
-        desk?: string;
-        sourceUrls?: string;
-        queuedTopics?: string[];
-      };
-    };
-
-    const trimmedMessage = typeof message === 'string' ? message.trim() : '';
-    if (!trimmedMessage) {
-      res.status(400).json({ error: 'Message cannot be empty.' });
-      return;
-    }
-
-    const selectedModel =
-      typeof model === 'string' && ALLOWED_CHAT_MODELS.has(model)
-        ? model
-        : 'gemini-4-hydrogen';
-
-    const baseInstruction =
-      (typeof roleKey === 'string' && CHAT_ROLE_INSTRUCTIONS[roleKey]) ||
-      CHAT_ROLE_INSTRUCTIONS.analyst;
+    const { message, history = [], model = MODEL_ID, roleKey = 'analyst', roomContext } = req.body as z.output<typeof researchChatBody>;
+    const baseInstruction = CHAT_ROLE_INSTRUCTIONS[roleKey];
 
     const contextLines: string[] = [];
     if (roomContext?.desk) contextLines.push(`Active Desk: ${roomContext.desk}`);
@@ -329,9 +316,9 @@ app.post('/api/ai/research-chat', async (req, res) => {
     if (roomContext?.sourceUrls) {
       contextLines.push(`Draft Reference URLs:\n${roomContext.sourceUrls}`);
     }
-    if (Array.isArray(roomContext?.queuedTopics) && roomContext.queuedTopics.length > 0) {
+    if (roomContext?.queuedTopics?.length) {
       contextLines.push(
-        `Tomorrow's Scheduled Queue:\n- ${roomContext.queuedTopics.slice(0, 8).join('\n- ')}`
+        `Tomorrow's Scheduled Queue:\n- ${roomContext.queuedTopics.join('\n- ')}`
       );
     }
 
@@ -340,26 +327,14 @@ app.post('/api/ai/research-chat', async (req, res) => {
         ? `${baseInstruction}\n\nCurrent Research Room Context:\n${contextLines.join('\n')}`
         : baseInstruction;
 
-    const normalizedHistory = Array.isArray(history)
-      ? history
-          .filter(
-            (m): m is { role: 'user' | 'model'; text: string } =>
-              Boolean(m) &&
-              (m.role === 'user' || m.role === 'model') &&
-              typeof m.text === 'string' &&
-              m.text.trim().length > 0
-          )
-          .slice(-24)
-          .map((m) => ({
-            role: m.role,
-            parts: [{ text: m.text }],
-          }))
-      : [];
+    const normalizedHistory = history
+      .filter(({ text }) => text.trim().length > 0)
+      .map(({ role, text }) => ({ role, parts: [{ text }] }));
 
     const ai = getGeminiClient();
 
     const chat = ai.chats.create({
-      model: selectedModel,
+      model,
       config: {
         systemInstruction,
       },
@@ -367,11 +342,11 @@ app.post('/api/ai/research-chat', async (req, res) => {
     });
 
     const stream = await chat.sendMessageStream({
-      message: trimmedMessage,
+      message: message.trim(),
     });
 
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Cache-Control', 'no-store, no-transform');
     res.setHeader('Connection', 'keep-alive');
     res.flushHeaders();
 
@@ -385,8 +360,8 @@ app.post('/api/ai/research-chat', async (req, res) => {
     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
     res.end();
   } catch (err) {
-    const rawMessage = err instanceof Error ? err.message : 'Research chat request failed';
-    let friendlyMessage = rawMessage;
+    const rawMessage = err instanceof Error ? err.message : '';
+    let friendlyMessage = 'Research chat request failed.';
     if (rawMessage.includes('RESOURCE_EXHAUSTED') || rawMessage.includes('429')) {
       friendlyMessage =
         'Quota exceeded or this model tier requires a billing-enabled API key in Settings > Secrets. You can switch to General (Hydrogen) or Fast (Flash-Lite), or attach a paid key in Secrets.';
@@ -400,58 +375,28 @@ app.post('/api/ai/research-chat', async (req, res) => {
     }
 
     if (res.headersSent) {
-      res.write(`data: ${JSON.stringify({ error: friendlyMessage })}\n\n`);
-      res.end();
+      logServerFailure('gemini.chat-stream', err, res, 500);
+      if (!res.destroyed && !res.writableEnded) res.end(`data: ${JSON.stringify({ error: friendlyMessage })}\n\n`);
     } else {
-      res.status(500).json({ error: friendlyMessage });
+      throw new RequestFailure(500, 'gemini.chat', friendlyMessage, err);
     }
   }
 });
 
-app.post('/api/ai/validate-aio', (req, res) => {
-  try {
-    const { headline, body, tone, newsType, companyName } = req.body as {
-      headline?: string;
-      body?: string;
-      tone?: string;
-      newsType?: string;
-      companyName?: string;
-    };
-
-    if (typeof headline !== 'string' && typeof body !== 'string') {
-      res.status(400).json({ error: 'Provide headline or article body to validate.' });
-      return;
-    }
-
-    const report = validateAioArticle({
-      headline: headline || '',
-      body: body || '',
-      tone: tone || 'Objective',
-      newsType: newsType || 'Breaking News',
-      companyName: companyName || 'NewsPulse Media Group',
-    });
-
-    res.json(report);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'AIO content validation failed';
-    res.status(500).json({ error: message });
-  }
+app.post('/api/ai/validate-aio', limits.publicValidation, validateJsonBody(validateAioBody, jsonLimits.article), (req, res) => {
+  const { headline, body, tone, newsType, companyName } = req.body as z.output<typeof validateAioBody>;
+  res.json(validateAioArticle({
+    headline: headline || '',
+    body: body || '',
+    tone: tone || 'Objective',
+    newsType: newsType || 'Breaking News',
+    companyName: companyName || 'NewsPulse Media Group',
+  }));
 });
 
-app.post('/api/ai/humanize-aio', async (req, res) => {
+app.post('/api/ai/humanize-aio', ...requireGeminiAccess(humanizeBody, jsonLimits.article), async (req, res) => {
   try {
-    const { headline, body, tone, companyName, flaggedPhrases } = req.body as {
-      headline?: string;
-      body?: string;
-      tone?: string;
-      companyName?: string;
-      flaggedPhrases?: string[];
-    };
-
-    if (!body || !body.trim()) {
-      res.status(400).json({ error: 'Article body is required for humanization.' });
-      return;
-    }
+    const { headline, body, tone, companyName, flaggedPhrases } = req.body as z.output<typeof humanizeBody>;
 
     const ai = getGeminiClient();
     const response = await ai.models.generateContent({
@@ -483,13 +428,12 @@ app.post('/api/ai/humanize-aio', async (req, res) => {
       body: rewritten.body || body,
       report,
     });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'AI humanize rewrite failed';
-    res.status(500).json({ error: message });
+  } catch (error) {
+    throw new RequestFailure(500, 'gemini.humanize', 'AI humanize rewrite failed.', error);
   }
 });
 
-app.get('/api/health', (_req, res) => {
+app.get('/api/health', requireNoBody, (_req, res) => {
   res.json({
     ok: true,
     service: 'newspulse-editorial-os',
@@ -497,8 +441,18 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-app.get('/api/config/status', (_req, res) => {
-  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+app.get('/api/config/status', requireNoBody, (_req, res) => {
+  let ssoConfigured = false;
+  try {
+    const config = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf8'));
+    ssoConfigured = Boolean(config.projectId && config.projectId !== 'remixed-project-id' && config.authDomain);
+  } catch {
+    // The public readiness response contains only service flags.
+  }
+  res.set('Cache-Control', 'no-store').json({ ok: true, geminiConfigured: true, ssoConfigured });
+});
+
+adminRouter.get('/config/status', requireNoBody, (_req, res) => {
   const appUrl = (process.env.APP_URL || '').trim();
   const rawAllowedDomains = (process.env.SSO_ALLOWED_DOMAINS || '').trim();
   const ssoAllowedDomains = rawAllowedDomains
@@ -508,7 +462,6 @@ app.get('/api/config/status', (_req, res) => {
         .filter(Boolean)
     : [];
 
-  const configPath = path.resolve(__dirname, 'firebase-applet-config.json');
   const configIssues: Array<{
     code: string;
     severity: 'error' | 'warning';
@@ -523,7 +476,7 @@ app.get('/api/config/status', (_req, res) => {
   let oAuthClientIdPresent = false;
   let projectIdValid = false;
 
-  if (!fs.existsSync(configPath)) {
+  if (!fs.existsSync(firebaseConfigPath)) {
     configIssues.push({
       code: 'FIREBASE_CONFIG_MISSING',
       severity: 'error',
@@ -533,7 +486,7 @@ app.get('/api/config/status', (_req, res) => {
     });
   } else {
     try {
-      const raw = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as {
+      const raw = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8')) as {
         projectId?: string;
         authDomain?: string;
         oAuthClientId?: string;
@@ -616,35 +569,24 @@ app.get('/api/config/status', (_req, res) => {
 
   res.json({
     ok: true,
-    geminiConfigured: Boolean(geminiKey && geminiKey !== 'MY_GEMINI_API_KEY'),
+    geminiConfigured: true,
     appUrlConfigured,
     ssoConfigured,
     databaseConfigured,
     ssoAllowedDomains,
     configIssues,
-    routesCount: 12,
+    routesCount: 18,
     serverTimestamp: new Date().toISOString(),
   });
 });
 
-app.post('/api/utils/slug', (req, res) => {
-  const { title, category, type, currentSlug } = req.body as {
-    title?: string;
-    category?: string;
-    type?: 'post' | 'page';
-    currentSlug?: string;
-  };
-
-  if (typeof title !== 'string' || !title.trim()) {
-    res.status(400).json({ error: 'A non-empty title is required to generate a slug.' });
-    return;
-  }
-
-  const trimmedTitle = title.trim().slice(0, 240);
-  const trimmedCategory = typeof category === 'string' ? category.trim().slice(0, 80) : undefined;
+app.post('/api/utils/slug', limits.publicValidation, validateJsonBody(slugBody), (req, res) => {
+  const { title, category, type, currentSlug } = req.body as z.output<typeof slugBody>;
+  const trimmedTitle = title.trim();
+  const trimmedCategory = category?.trim();
 
   let slug: string;
-  if (typeof currentSlug === 'string' && currentSlug.trim()) {
+  if (currentSlug) {
     slug = ensureSlugFromTitle(currentSlug, trimmedTitle, type === 'page' ? undefined : trimmedCategory);
   } else if (type === 'page') {
     slug = buildPageSlug(trimmedTitle);
@@ -655,19 +597,10 @@ app.post('/api/utils/slug', (req, res) => {
   res.json({ slug });
 });
 
-app.post('/api/ai/trade-news', async (req, res) => {
+app.post('/api/ai/trade-news', ...requireGeminiAccess(tradeNewsBody, jsonLimits.small), async (req, res) => {
   try {
-    const { markets, count } = (req.body || {}) as {
-      markets?: string[];
-      count?: number;
-    };
-
-    const selectedMarkets =
-      Array.isArray(markets) && markets.length > 0
-        ? markets.filter((m): m is string => typeof m === 'string' && m.trim().length > 0)
-        : [...TRADE_MARKET_CATEGORIES];
-
-    const targetCount = Math.max(3, Math.min(12, Number(count) || 8));
+    const { markets, count: targetCount = 8 } = req.body as z.output<typeof tradeNewsBody>;
+    const selectedMarkets = markets?.length ? markets : TRADE_MARKET_CATEGORIES;
     const ai = getGeminiClient();
 
     const prompt = `Search the live web for the latest breaking FOREX TRADE and FINANCIAL TRADE MARKET news right now across these markets: ${selectedMarkets.join(', ')}.
@@ -715,9 +648,9 @@ STRICT RULES:
     const sources: Array<{ title: string; url: string }> = [];
     const seenUrls = new Set<string>();
     for (const chunk of groundingChunks) {
-      const uri = chunk.web?.uri;
+      const uri = normalizeHttpUrl(chunk.web?.uri);
       const title = chunk.web?.title || 'Market Source';
-      if (uri && isSafeHttpUrl(uri) && !seenUrls.has(uri)) {
+      if (uri && !seenUrls.has(uri)) {
         seenUrls.add(uri);
         sources.push({ title, url: uri });
       }
@@ -766,8 +699,8 @@ STRICT RULES:
       fetchedAt: new Date().toISOString(),
     });
   } catch (err) {
-    const rawMessage = err instanceof Error ? err.message : 'AI trade news discovery failed';
-    let friendlyMessage = rawMessage;
+    const rawMessage = err instanceof Error ? err.message : '';
+    let friendlyMessage = 'AI trade news discovery failed.';
     if (rawMessage.includes('GEMINI_API_KEY')) {
       friendlyMessage =
         'GEMINI_API_KEY is not configured yet in Settings > Secrets. Add your API key to enable live AI Forex & Trade Market search.';
@@ -778,33 +711,21 @@ STRICT RULES:
       friendlyMessage =
         'Invalid or unauthorized GEMINI_API_KEY. Please verify it in Settings > Secrets.';
     }
-    res.status(500).json({ error: friendlyMessage });
+    throw new RequestFailure(500, 'gemini.trade-news', friendlyMessage, err);
   }
 });
 
-app.post('/api/validate-portal-sync', (req, res) => {
-  try {
-    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
-      res.status(400).json({ error: 'Invalid portal configuration payload.' });
-      return;
-    }
-    const report = validatePortalSync(req.body as PortalSyncPayload);
-    res.json(report);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : 'Portal sync validation failed';
-    res.status(500).json({ error: message });
-  }
+app.post('/api/validate-portal-sync', limits.publicValidation, validateJsonBody(portalSyncBody, jsonLimits.large), (req, res) => {
+  res.json(validatePortalSync(req.body as z.output<typeof portalSyncBody>));
 });
 
-app.all('/api/{*splat}', (_req, res) => {
+app.all(['/api', '/api/{*splat}'], (_req, res) => {
   res.status(404).json({ error: 'API route not found.' });
 });
 
 async function startServer() {
-  const port = Number(process.env.PORT) || 3000;
-  const isProd = process.env.NODE_ENV === 'production';
-
-  if (!isProd) {
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -812,15 +733,42 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('/{*splat}', (_req, res) => {
+    const staticOptions = { dotfiles: 'deny' as const, index: false as const, redirect: false };
+    app.use('/assets', (req, res, next) => {
+      if (!/\.(?:[cm]?js|css|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|otf)$/i.test(req.path)) {
+        res.sendStatus(404);
+        return;
+      }
+      next();
+    }, express.static(path.join(distDir, 'assets'), staticOptions));
+    app.use('/src/assets/images', (req, res, next) => {
+      if (!/\.(?:png|jpe?g|webp|avif|gif)$/i.test(req.path)) {
+        res.sendStatus(404);
+        return;
+      }
+      next();
+    }, express.static(path.join(distDir, 'src/assets/images'), staticOptions));
+    app.get('/{*splat}', (req, res) => {
+      if (req.path !== '/index.html' && path.posix.extname(req.path)) {
+        res.sendStatus(404);
+        return;
+      }
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
 
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`NewsPulse AI Editorial OS listening on http://0.0.0.0:${port}`);
+  app.use(respondToError);
+
+  app.listen(port, host, (error) => {
+    if (error) {
+      logServerFailure('http.listen', error);
+      process.exit(1);
+    }
+    console.log(`NewsPulse AI Editorial OS listening on http://${host}:${port}`);
   });
 }
 
-startServer();
+void startServer().catch((error: unknown) => {
+  logServerFailure('http.startup', error);
+  process.exit(1);
+});

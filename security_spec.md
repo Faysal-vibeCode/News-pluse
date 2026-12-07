@@ -1,4 +1,14 @@
-# NewsPulse AI — Firestore Security Specification (Phase 0)
+# NewsPulse AI — Firestore Security Specification
+
+## Phase 2 access model
+
+Private Firestore documents are served by Express using its Firebase service identity. Workspace access uses the UID of the verified server session and rejects documents with a different owner. The browser rules allow public reads of `Live` articles. Public list queries must filter for `Live` and specify a limit between 1 and 100.
+
+The server authorizes administrator routes using `/admins/{uid}`. Provision the current administrator with `npm run admin:grant -- <firebase-uid>` using authorized Application Default Credentials before deploying the rules and server. Configure a Firestore TTL policy on `newspulseSessions.expiresAt` for automatic cleanup of expired session and exchange records. The server checks session expiration independently of that policy.
+
+## Phase 0 reference
+
+The original client-rule invariants below are historical. To verify the current rules, run `npm run test:rules` with `FIRESTORE_EMULATOR_HOST` pointing to a local Firestore Emulator loaded with `firestore.rules`.
 
 ## 1. Data Invariants
 1. **Default Deny**: All unmatched paths are explicitly denied (`allow read, write: if false;`).

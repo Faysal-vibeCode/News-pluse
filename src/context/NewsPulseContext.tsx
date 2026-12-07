@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import {
   AdSlotItem,
   AIProviderItem,
@@ -47,8 +46,10 @@ import {
   INITIAL_TEAM_MEMBERS,
 } from '../data/initialData';
 import { BUILTIN_LOCALES, resolveNestedKey } from '../data/locales';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { fetchGemini } from '../lib/geminiApi';
+import { sessionFetch } from '../lib/sessionApi';
 import { useAuth } from './AuthContext';
+import { normalizePublicConfigUrl } from '../utils/publicConfigUrl';
 import { buildPostSlug } from '../utils/slugify';
 
 export interface NewsPulsePersistentState {
@@ -95,7 +96,7 @@ export interface NewsPulsePersistentState {
   sliderConfig: SliderConfig;
 }
 
-const STORAGE_KEY = 'newspulse_editorial_os_v1';
+const STORAGE_KEY = 'newspulse_editorial_os_v2';
 
 function buildDefaultState(): NewsPulsePersistentState {
   return {
@@ -159,10 +160,43 @@ function buildDefaultState(): NewsPulsePersistentState {
   };
 }
 
-function loadState(): NewsPulsePersistentState {
+type StoredAIProvider = Omit<AIProviderItem, 'field1Type'> & {
+  field1Type?: AIProviderItem['field1Type'] | 'password';
+  jsonValue?: string;
+};
+
+function restoreAIProvider({ field1Type, jsonValue, parameters, ...provider }: StoredAIProvider): AIProviderItem {
+  const serverManaged = field1Type === 'password' || field1Type === 'server-secret';
+  const isEndpoint = field1Type === 'url' || provider.id === 'prov-omini';
+  let field1Value = provider.field1Value;
+  if (serverManaged) field1Value = '';
+  else if (isEndpoint) field1Value = normalizePublicConfigUrl(field1Value) ?? '';
+  let savedParameters = parameters;
+  if (provider.isJsonConfig && !savedParameters && jsonValue) {
+    try {
+      savedParameters = JSON.parse(jsonValue);
+    } catch {
+      savedParameters = undefined;
+    }
+  }
+
+  return {
+    ...provider,
+    field1Type: serverManaged ? 'server-secret' : isEndpoint ? 'url' : field1Type,
+    field1Value,
+    parameters: provider.isJsonConfig ? {
+      temperature: Number.isFinite(savedParameters?.temperature) ? savedParameters?.temperature : undefined,
+      max_tokens: Number.isSafeInteger(savedParameters?.max_tokens) ? savedParameters?.max_tokens : undefined,
+      citation_strict: typeof savedParameters?.citation_strict === 'boolean' ? savedParameters.citation_strict : undefined,
+    } : undefined,
+  };
+}
+
+function loadState(storageKey: string | null): NewsPulsePersistentState {
   const defaults = buildDefaultState();
+  if (!storageKey) return defaults;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) return defaults;
     const parsed = JSON.parse(raw) as Partial<NewsPulsePersistentState>;
     const rawSlider = parsed.sliderConfig;
@@ -190,6 +224,12 @@ function loadState(): NewsPulsePersistentState {
     return {
       ...defaults,
       ...parsed,
+      aiProviders: Array.isArray(parsed.aiProviders) ? parsed.aiProviders.map(restoreAIProvider) : defaults.aiProviders,
+      socialPages: Array.isArray(parsed.socialPages)
+        ? parsed.socialPages.map(({ id, title, icon, iconColorClass, pageUrl }) => ({
+            id, title, icon, iconColorClass, pageUrl: normalizePublicConfigUrl(pageUrl) ?? '',
+          }))
+        : defaults.socialPages,
       seoRanking: { ...defaults.seoRanking, ...(parsed.seoRanking || {}) },
       adSetup: { ...defaults.adSetup, ...(parsed.adSetup || {}) },
       sliderConfig: mergedSlider,
@@ -208,6 +248,7 @@ export function extractFaClass(raw: string): string {
 }
 
 interface NewsPulseContextValue {
+  storageScope: string | null;
   state: NewsPulsePersistentState;
   setState: React.Dispatch<React.SetStateAction<NewsPulsePersistentState>>;
   activeSection: NavSectionId;
@@ -234,7 +275,15 @@ const NewsPulseContext = createContext<NewsPulseContextValue | null>(null);
 
 export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, authReady } = useAuth();
-  const [state, setState] = useState<NewsPulsePersistentState>(() => loadState());
+  const storageScope = authReady ? (user ? `user:${user.uid}` : 'guest') : null;
+  return <ScopedNewsPulseProvider key={storageScope ?? 'pending'} storageScope={storageScope}>{children}</ScopedNewsPulseProvider>;
+};
+
+const ScopedNewsPulseProvider: React.FC<{ children: React.ReactNode; storageScope: string | null }> = ({ children, storageScope }) => {
+  const { user, authReady } = useAuth();
+  const userId = user?.uid;
+  const storageKey = storageScope ? `${STORAGE_KEY}:${storageScope}` : null;
+  const [state, setState] = useState<NewsPulsePersistentState>(() => loadState(storageKey));
   const [activeSection, setActiveSection] = useState<NavSectionId>('statistics');
   const [activeNewsRoomTab, setActiveNewsRoomTab] = useState<NewsRoomTabId>('edit-room');
   const [publicPreviewOpen, setPublicPreviewOpen] = useState(false);
@@ -244,38 +293,28 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [tradeNewsLoading, setTradeNewsLoading] = useState(false);
   const [tradeNewsError, setTradeNewsError] = useState<string | null>(null);
   const [tradeNewsSources, setTradeNewsSources] = useState<TradeNewsSource[]>([]);
-  const workspaceHydratedUidRef = useRef<string | null>(null);
+  const [workspaceHydrated, setWorkspaceHydrated] = useState(false);
   const lastSavedDigestRef = useRef<string>('');
-  const workspaceDocExistsRef = useRef<boolean>(false);
 
   useEffect(() => {
+    if (!storageKey) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
       // Ignore storage quota errors
     }
-  }, [state]);
+  }, [state, storageKey]);
 
-  // One-time Firestore workspace load when verified SSO user signs in
   useEffect(() => {
-    if (!authReady || !user || !user.emailVerified) {
-      workspaceHydratedUidRef.current = null;
-      workspaceDocExistsRef.current = false;
-      return;
-    }
-    if (workspaceHydratedUidRef.current === user.uid) return;
-
-    let cancelled = false;
-    const loadWorkspaceFromFirestore = async () => {
-      const path = `workspaces/${user.uid}`;
-      const wsRef = doc(db, 'workspaces', user.uid);
+    if (!userId) return;
+    const abort = new AbortController();
+    const loadWorkspace = async () => {
       try {
-        const snap = await getDoc(wsRef);
-        if (cancelled) return;
-        workspaceHydratedUidRef.current = user.uid;
-        if (snap.exists()) {
-          workspaceDocExistsRef.current = true;
-          const data = snap.data() as Partial<NewsPulsePersistentState>;
+        const response = await sessionFetch('/api/workspace', { signal: abort.signal, headers: { 'X-Workspace-Account': userId } });
+        if (!response.ok) return;
+        const { settings: data } = await response.json() as { settings: Partial<NewsPulsePersistentState> | null };
+        if (abort.signal.aborted) return;
+        if (data) {
           setState((prev) => ({
             ...prev,
             companyName: typeof data.companyName === 'string' && data.companyName.trim() ? data.companyName : prev.companyName,
@@ -290,26 +329,20 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             footerSocials: Array.isArray(data.footerSocials) ? data.footerSocials : prev.footerSocials,
             legalPages: Array.isArray(data.legalPages) ? data.legalPages : prev.legalPages,
           }));
-        } else {
-          workspaceDocExistsRef.current = false;
         }
-      } catch (error) {
-        if (!cancelled) {
-          console.warn('Firestore workspace read skipped:', error);
-        }
+        setWorkspaceHydrated(true);
+      } catch {
+        if (!abort.signal.aborted) console.warn('Unable to load the cloud workspace.');
       }
     };
 
-    void loadWorkspaceFromFirestore();
-    return () => {
-      cancelled = true;
-    };
-  }, [authReady, user]);
+    void loadWorkspace();
+    return () => abort.abort();
+  }, [userId]);
 
   // Debounced Firestore persistence (never on keystrokes; skips no-op writes)
   useEffect(() => {
-    if (!authReady || !user || !user.emailVerified) return;
-    if (workspaceHydratedUidRef.current !== user.uid) return;
+    if (!userId || !workspaceHydrated) return;
 
     const cleanPayload = {
       companyName: (state.companyName || 'NewsPulse Media Group').slice(0, 120),
@@ -328,38 +361,26 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const digest = JSON.stringify(cleanPayload);
     if (digest === lastSavedDigestRef.current) return;
 
+    const abort = new AbortController();
     const timer = window.setTimeout(async () => {
-      const path = `workspaces/${user.uid}`;
-      const wsRef = doc(db, 'workspaces', user.uid);
       try {
-        if (workspaceDocExistsRef.current) {
-          await updateDoc(wsRef, {
-            ...cleanPayload,
-            updatedAt: serverTimestamp(),
-          });
-        } else {
-          await setDoc(wsRef, {
-            ownerId: user.uid,
-            ...cleanPayload,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          });
-          workspaceDocExistsRef.current = true;
-        }
-        lastSavedDigestRef.current = digest;
-      } catch (error) {
-        try {
-          handleFirestoreError(error, OperationType.WRITE, path);
-        } catch (wrappedErr) {
-          console.warn('Workspace cloud sync paused:', wrappedErr);
-        }
+        const response = await sessionFetch('/api/workspace', {
+          method: 'PUT', signal: abort.signal, body: digest,
+          headers: { 'Content-Type': 'application/json', 'X-Workspace-Account': userId },
+        });
+        if (response.ok && !abort.signal.aborted) lastSavedDigestRef.current = digest;
+      } catch {
+        if (!abort.signal.aborted) console.warn('Unable to sync the cloud workspace.');
       }
     }, 1800);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      abort.abort();
+    };
   }, [
-    authReady,
-    user,
+    userId,
+    workspaceHydrated,
     state.companyName,
     state.globalLanguage,
     state.footerTagline,
@@ -394,7 +415,7 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setTradeNewsLoading(true);
     if (manual) setTradeNewsError(null);
     try {
-      const res = await fetch('/api/ai/trade-news', {
+      const res = await fetchGemini('/api/ai/trade-news', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -431,15 +452,15 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       } else {
         setTradeNewsError('AI search returned no verified trade market headlines. Try refreshing.');
       }
-    } catch {
-      setTradeNewsError('Unable to reach the AI Trade News endpoint on the server.');
+    } catch (error) {
+      setTradeNewsError(error instanceof Error ? error.message : 'Unable to reach the AI Trade News endpoint.');
     } finally {
       setTradeNewsLoading(false);
     }
   };
 
   useEffect(() => {
-    if (!state.sliderConfig.autoFetchTradeNews || state.sliderConfig.manualOverrideOnly) return;
+    if (!authReady || !user?.emailVerified || !state.sliderConfig.autoFetchTradeNews || state.sliderConfig.manualOverrideOnly) return;
     // Automatically run AI Trade News discovery on mount and on the configured interval
     void fetchTradeNews(false);
     const intervalMs = Math.max(1, Number(state.sliderConfig.tradeRefreshMinutes) || 5) * 60 * 1000;
@@ -447,8 +468,10 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       void fetchTradeNews(false);
     }, intervalMs);
     return () => window.clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    authReady,
+    user?.uid,
+    user?.emailVerified,
     state.sliderConfig.autoFetchTradeNews,
     state.sliderConfig.manualOverrideOnly,
     state.sliderConfig.tradeRefreshMinutes,
@@ -525,6 +548,7 @@ export const NewsPulseProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   return (
     <NewsPulseContext.Provider
       value={{
+        storageScope,
         state,
         setState,
         activeSection,

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useNewsPulse } from '../context/NewsPulseContext';
 import { NewsRoomTabs } from '../components/NewsRoomTabs';
 import { HeadlineTitleSlider } from '../components/HeadlineTitleSlider';
+import { TradeNewsSourceLinks } from '../components/TradeNewsSourceLinks';
 import {
   SliderConfig,
   SliderTitleItem,
@@ -810,22 +811,7 @@ export const TradeNewsRoomView: React.FC = () => {
           </div>
         ) : null}
 
-        {tradeNewsSources.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 text-xs text-light-on-surface-variant">
-            <span className="font-label text-label-sm">Live AI Sources:</span>
-            {tradeNewsSources.map((src) => (
-              <a
-                key={src.url}
-                href={src.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 hover:border-light-primary text-light-primary truncate max-w-[200px]"
-              >
-                {src.title}
-              </a>
-            ))}
-          </div>
-        ) : null}
+        <TradeNewsSourceLinks sources={tradeNewsSources} />
 
         <div
           className={`grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[300px] overflow-y-auto pr-1 ${
